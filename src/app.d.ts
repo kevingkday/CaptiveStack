@@ -14,6 +14,8 @@ declare global {
 				R2_ENDPOINT?: string;
 				AZURE_STORAGE_CONNECTION_STRING?: string;
 				SESSION_SECRET?: string;
+				OPENAI_API_KEY?: string;
+				NOTIFICATION_WEBHOOK_URL?: string;
 			};
 			ctx: ExecutionContext;
 			caches: CacheStorage;

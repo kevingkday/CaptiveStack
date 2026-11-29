@@ -1,0 +1,90 @@
+CREATE TABLE `document_extractions` (
+	`id` text PRIMARY KEY NOT NULL,
+	`lead_id` text,
+	`r2_key` text,
+	`file_name` text NOT NULL,
+	`file_type` text NOT NULL,
+	`named_insured` text,
+	`industry_slug` text DEFAULT 'other' NOT NULL,
+	`jurisdiction` text DEFAULT 'OTHER' NOT NULL,
+	`current_carrier` text,
+	`policy_expiration_date` text,
+	`days_to_renewal` integer,
+	`coverage_lines` text,
+	`annual_premium` real,
+	`five_year_claim_count` integer,
+	`five_year_incurred_losses` real,
+	`largest_single_claim` real,
+	`calculated_loss_ratio` real,
+	`extraction_confidence` real,
+	`extraction_notes` text,
+	`extraction_raw_json` text,
+	`cohort_key` text NOT NULL,
+	`brokerage_opportunity` integer DEFAULT false NOT NULL,
+	`created_at` text NOT NULL,
+	FOREIGN KEY (`lead_id`) REFERENCES `leads`(`id`) ON UPDATE no action ON DELETE set null
+);
+--> statement-breakpoint
+CREATE TABLE `funnel_events` (
+	`id` text PRIMARY KEY NOT NULL,
+	`lead_id` text,
+	`session_id` text NOT NULL,
+	`event_name` text NOT NULL,
+	`step_number` integer,
+	`metadata` text,
+	`created_at` text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE `leads` (
+	`id` text PRIMARY KEY NOT NULL,
+	`lead_type` text DEFAULT 'association' NOT NULL,
+	`name` text DEFAULT '' NOT NULL,
+	`email` text DEFAULT '' NOT NULL,
+	`phone` text,
+	`company_name` text,
+	`association_name` text DEFAULT '' NOT NULL,
+	`member_count` integer DEFAULT 0 NOT NULL,
+	`size` integer DEFAULT 0,
+	`line_of_coverage` text DEFAULT '' NOT NULL,
+	`annual_premium_size` text DEFAULT '' NOT NULL,
+	`industry` text,
+	`loss_history` text,
+	`renewal_date` text,
+	`days_to_renewal` integer,
+	`region` text,
+	`industry_slug` text,
+	`jurisdiction` text,
+	`extracted_annual_premium` real,
+	`five_year_incurred_losses` real,
+	`five_year_claim_count` integer,
+	`calculated_loss_ratio` real,
+	`extraction_confidence` real,
+	`extraction_raw_json` text,
+	`cohort_key` text,
+	`brokerage_opportunity` integer DEFAULT false NOT NULL,
+	`source_utm` text,
+	`score` integer DEFAULT 0,
+	`stage` text DEFAULT 'QuizStarted' NOT NULL,
+	`second_opinion_requested` integer DEFAULT false NOT NULL,
+	`current_carrier` text,
+	`notes` text,
+	`status` text DEFAULT 'New' NOT NULL,
+	`created_at` text NOT NULL,
+	`updated_at` text NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE `member_prospects` (
+	`id` text PRIMARY KEY NOT NULL,
+	`association_lead_id` text,
+	`survey_token` text,
+	`company_name` text NOT NULL,
+	`contact_name` text,
+	`contact_email` text NOT NULL,
+	`annual_premium` real,
+	`lines` text,
+	`loss_ratio` real,
+	`status` text DEFAULT 'Invited' NOT NULL,
+	`created_at` text NOT NULL
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `member_prospects_survey_token_unique` ON `member_prospects` (`survey_token`);

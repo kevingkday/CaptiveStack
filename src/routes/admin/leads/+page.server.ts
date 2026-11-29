@@ -1,8 +1,24 @@
 import { redirect, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { getDb } from '$lib/server/db';
-import { leads, funnelEvents, auditLogs } from '$lib/server/db/schema';
+import {
+	leads,
+	funnelEvents,
+	auditLogs,
+	associations,
+	projects,
+	memberProspects
+} from '$lib/server/db/schema';
 import { eq, desc } from 'drizzle-orm';
+import {
+	buildCohortRadars,
+	formatCohortLabel,
+	normalizeIndustrySlug,
+	normalizeJurisdiction,
+	type CohortRadarItem
+} from '$lib/cohorts';
+import { createSurveyToken } from '$lib/server/survey/token';
+import { parsePremiumBandToAmount } from '$lib/readiness/scoring';
 
 export interface AdminLeadItem {
 	id: string;
@@ -30,6 +46,15 @@ export interface AdminLeadItem {
 	createdAt: string;
 	updatedAt: string;
 	daysUntilRenewal?: number | null;
+	industrySlug?: string | null;
+	jurisdiction?: string | null;
+	daysToRenewal?: number | null;
+	extractedAnnualPremium?: number | null;
+	fiveYearIncurredLosses?: number | null;
+	fiveYearClaimCount?: number | null;
+	calculatedLossRatio?: number | null;
+	cohortKey?: string | null;
+	brokerageOpportunity?: boolean;
 }
 
 // Sample fallback leads for development / demo preview when database has zero leads
@@ -213,6 +238,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 
 	let leadList: AdminLeadItem[] = [];
 	let funnelAnalytics: any[] = [];
+	let launchedAssociationSlugs = new Set<string>();
 	let isUsingSampleFallback = false;
 
 	if (platform?.env?.DB) {
@@ -221,6 +247,13 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 			const rawLeads = await db.query.leads.findMany({
 				orderBy: [desc(leads.createdAt)]
 			});
+
+			const existingAssocs = await db.query.associations.findMany({
+				columns: { industrySlug: true }
+			});
+			for (const a of existingAssocs) {
+				if (a.industrySlug) launchedAssociationSlugs.add(a.industrySlug);
+			}
 
 			if (rawLeads && rawLeads.length > 0) {
 				leadList = rawLeads.map((l) => ({
@@ -292,8 +325,11 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 		ReviewBooked: leadList.filter((l) => l.stage === 'ReviewBooked').length
 	};
 
+	const cohorts: CohortRadarItem[] = buildCohortRadars(leadList, launchedAssociationSlugs);
+
 	return {
 		leads: leadList,
+		cohorts,
 		isUsingSampleFallback,
 		metrics: {
 			totalLeads,
@@ -349,5 +385,128 @@ export const actions: Actions = {
 		}
 
 		return { success: true, message: 'Updated in-memory / simulated' };
+	},
+
+	launchCohort: async ({ request, platform, locals }) => {
+		if (!locals.user || !['Admin', 'CaptiveStackAdministrator'].includes(locals.user.role)) {
+			return fail(403, { error: 'Unauthorized' });
+		}
+
+		const formData = await request.formData();
+		const cohortKey = formData.get('cohortKey')?.toString() || '';
+		const rawIndustry = formData.get('industrySlug')?.toString() || '';
+		const rawJurisdiction = formData.get('jurisdiction')?.toString() || '';
+
+		if (!cohortKey || !rawIndustry) {
+			return fail(400, { error: 'Missing cohort parameters' });
+		}
+
+		const industrySlug = normalizeIndustrySlug(rawIndustry);
+		const jurisdiction = normalizeJurisdiction(rawJurisdiction);
+		const label = formatCohortLabel(industrySlug, jurisdiction);
+		const associationName = `CaptiveStack ${label} Risk Association`;
+		const assocIndustrySlug = `${industrySlug}-${jurisdiction.toLowerCase()}`;
+		const timestamp = new Date().toISOString();
+
+		if (platform?.env?.DB) {
+			try {
+				const db = getDb(platform.env.DB);
+
+				let existingAssoc = await db.query.associations.findFirst({
+					where: eq(associations.industrySlug, assocIndustrySlug)
+				});
+
+				const associationId = existingAssoc?.id || crypto.randomUUID();
+				if (!existingAssoc) {
+					await db.insert(associations).values({
+						id: associationId,
+						name: associationName,
+						legalEntityType: 'Group Captive Coalition',
+						industrySlug: assocIndustrySlug,
+						contactEmail: 'kevin@oceanfallsblockchain.com',
+						createdAt: timestamp
+					});
+				}
+
+				const projectId = crypto.randomUUID();
+				await db.insert(projects).values({
+					id: projectId,
+					associationId,
+					name: `${label} Captive Formation`,
+					stage: 'Intake',
+					combinedRatioTarget: 0.85,
+					createdAt: timestamp
+				});
+
+				const allLeads = await db.query.leads.findMany();
+				const matchingLeads = allLeads.filter((l) => {
+					if (l.leadType !== 'business' || l.status === 'CohortLaunched') return false;
+					const key =
+						l.cohortKey ||
+						`${normalizeIndustrySlug(l.industrySlug || l.industry)}:${normalizeJurisdiction(l.jurisdiction || l.region)}`;
+					return key === cohortKey;
+				});
+
+				for (const lead of matchingLeads) {
+					await db.insert(memberProspects).values({
+						id: crypto.randomUUID(),
+						associationLeadId: associationId,
+						surveyToken: createSurveyToken(),
+						companyName: lead.companyName || lead.name || 'Cohort Member',
+						contactName: lead.name || null,
+						contactEmail: lead.email || `pending-${lead.id.slice(0, 6)}@captivestack.com`,
+						annualPremium:
+							lead.extractedAnnualPremium ||
+							parsePremiumBandToAmount(lead.annualPremiumSize),
+						lines: lead.lineOfCoverage || 'Commercial General Liability',
+						lossRatio: lead.calculatedLossRatio ?? null,
+						status: 'Invited',
+						createdAt: timestamp
+					});
+
+					await db
+						.update(leads)
+						.set({
+							associationName,
+							status: 'CohortLaunched',
+							updatedAt: timestamp
+						})
+						.where(eq(leads.id, lead.id));
+				}
+
+				await db.insert(auditLogs).values({
+					id: crypto.randomUUID(),
+					userId: locals.user.id,
+					action: 'COHORT_ASSOCIATION_LAUNCHED',
+					targetEntity: 'Association',
+					details: JSON.stringify({
+						cohortKey,
+						associationId,
+						associationName,
+						projectId,
+						linkedLeadsCount: matchingLeads.length
+					}),
+					timestamp
+				});
+
+				return {
+					success: true,
+					launchedCohortKey: cohortKey,
+					associationName,
+					linkedCount: matchingLeads.length
+				};
+			} catch (err: any) {
+				console.error('[Launch Cohort Error]', err);
+				return fail(500, { error: err.message || 'Failed to launch cohort association' });
+			}
+		}
+
+		return {
+			success: true,
+			launchedCohortKey: cohortKey,
+			associationName,
+			linkedCount: 1,
+			simulated: true
+		};
 	}
 };

@@ -22,13 +22,11 @@
 	let mobileMenuOpen = $state(false);
 
 	const navItems = [
-		{ label: 'For Associations', href: '/for-associations' },
-		{ label: 'For Businesses', href: '/for-business-owners' },
-		{ label: 'Readiness Quiz', href: '/readiness' },
+		{ label: 'Associations', href: '/for-associations' },
+		{ label: 'Businesses', href: '/for-business-owners' },
 		{ label: 'Industries', href: '/industries' },
 		{ label: 'Feasibility', href: '/feasibility' },
-		{ label: 'Domiciles', href: '/domiciles' },
-		{ label: 'About', href: '/about' }
+		{ label: 'Domiciles', href: '/domiciles' }
 	];
 
 	function closeMenu() {
@@ -88,9 +86,9 @@
 	<!-- Main Responsive Navigation Header (TwinFlow Style) -->
 	<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="flex items-center justify-between h-16">
+			<div class="flex items-center justify-between gap-4 h-16">
 				<!-- Brand Identity -->
-				<div class="flex items-center space-x-3">
+				<div class="flex items-center shrink-0">
 					<a href="/" class="flex items-center space-x-2.5 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl p-1">
 						<div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:bg-blue-700 transition-colors">
 							<Shield class="w-5 h-5" />
@@ -100,7 +98,7 @@
 								<span class="font-extrabold text-xl tracking-tight text-slate-900">
 									Captive<span class="text-blue-600">Stack</span>
 								</span>
-								<span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+								<span class="hidden xl:inline-flex text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
 									Group Captives
 								</span>
 							</div>
@@ -112,11 +110,11 @@
 				</div>
 
 				<!-- Desktop Navigation Links -->
-				<nav class="hidden md:flex items-center space-x-1">
+				<nav class="hidden lg:flex items-center space-x-1">
 					{#each navItems as item}
 						<a
 							href={item.href}
-							class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all"
+							class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all whitespace-nowrap"
 						>
 							{item.label}
 						</a>
@@ -124,7 +122,7 @@
 				</nav>
 
 				<!-- Header Right Actions & Identity -->
-				<div class="hidden sm:flex items-center space-x-2.5">
+				<div class="hidden sm:flex items-center space-x-2.5 shrink-0">
 					{#if data?.currentUser}
 						{#if data.currentUser.role === 'Admin' || data.currentUser.role === 'CaptiveStackAdministrator'}
 							<a
@@ -155,14 +153,14 @@
 					{:else}
 						<a
 							href="/login"
-							class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-2xs transition-all"
+							class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-2xs transition-all whitespace-nowrap"
 						>
 							<LogIn class="w-3.5 h-3.5 text-slate-500" />
 							<span>Sign In</span>
 						</a>
 						<a
 							href="/readiness"
-							class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-all"
+							class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-all whitespace-nowrap"
 						>
 							<Sparkles class="w-3.5 h-3.5 text-blue-200" />
 							<span>Readiness Score</span>
@@ -171,7 +169,7 @@
 				</div>
 
 				<!-- Mobile Hamburger Button -->
-				<div class="flex md:hidden items-center space-x-2">
+				<div class="flex lg:hidden items-center space-x-2">
 					<button
 						type="button"
 						onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
@@ -190,7 +188,7 @@
 
 		<!-- Mobile Navigation Drawer -->
 		{#if mobileMenuOpen}
-			<div class="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
+			<div class="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
 				<div class="space-y-1">
 					{#each navItems as item}
 						<a

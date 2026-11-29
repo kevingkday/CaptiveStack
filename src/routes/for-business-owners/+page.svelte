@@ -15,6 +15,7 @@
 		ChevronRight,
 		Lock
 	} from 'lucide-svelte';
+	import AuditDropzone, { type ExtractionAuditResponse } from '$lib/components/AuditDropzone.svelte';
 
 	let { data }: { data: PageData } = $props();
 
@@ -29,6 +30,18 @@
 	let annualPremium = $state('$100k - $250k');
 	let isSubmitting = $state(false);
 	let submitted = $state(false);
+
+	function handleAuditExtracted(result: ExtractionAuditResponse) {
+		if (result.extracted.namedInsured && !companyName) {
+			companyName = result.extracted.namedInsured;
+		}
+		if (result.extracted.currentCarrier && !currentCarrier) {
+			currentCarrier = result.extracted.currentCarrier;
+		}
+		if (result.extracted.policyExpirationDate) {
+			renewalWindow = result.extracted.policyExpirationDate;
+		}
+	}
 
 	async function handleSubmitSecondOpinion(e: SubmitEvent) {
 		e.preventDefault();
@@ -115,6 +128,11 @@
 				<span>Free Renewal Second Opinion</span>
 				<ChevronRight class="w-4 h-4 text-slate-400" />
 			</a>
+		</div>
+
+		<!-- Primary Hero Action Panel: Zero-Friction AI Policy & Loss-Run Audit -->
+		<div class="pt-4">
+			<AuditDropzone onExtracted={handleAuditExtracted} />
 		</div>
 	</header>
 

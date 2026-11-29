@@ -25,6 +25,7 @@
 		FileText
 	} from 'lucide-svelte';
 	import { calculateReadinessScore, type ReadinessScoreResult } from '$lib/readiness/scoring';
+	import AuditDropzone, { type ExtractionAuditResponse } from '$lib/components/AuditDropzone.svelte';
 
 	let { data }: { data: PageData } = $props();
 	const initialData = untrack(() => data);
@@ -71,6 +72,37 @@
 	// Association track invite link state
 	let generatedSurveyToken = $state('');
 	let copiedLink = $state(false);
+	let verifiedExtraction = $state<ExtractionAuditResponse | null>(null);
+
+	function handleDocumentUpgrade(result: ExtractionAuditResponse) {
+		verifiedExtraction = result;
+		if (result.leadId) leadId = result.leadId;
+		if (result.extracted.namedInsured && !companyOrAssocName) {
+			companyOrAssocName = result.extracted.namedInsured;
+		}
+		if (result.extracted.currentCarrier) {
+			currentCarrier = result.extracted.currentCarrier;
+		}
+		if (result.extracted.policyExpirationDate) {
+			renewalDate = result.extracted.policyExpirationDate;
+		}
+		if (result.extracted.coverageLines?.length > 0) {
+			selectedLines = result.extracted.coverageLines;
+		}
+		if (result.extracted.industrySlug && result.extracted.industrySlug !== 'other') {
+			industry = result.extracted.industrySlug;
+		}
+		const lr = result.metrics.calculatedLossRatio;
+		lossHistory = lr <= 0.4 ? 'Good' : lr <= 0.6 ? 'Average' : 'High';
+		const prem = result.extracted.annualPremium;
+		if (prem >= 10000000) annualPremiumBand = '$10M - $25M';
+		else if (prem >= 5000000) annualPremiumBand = '$5M - $10M';
+		else if (prem >= 2500000) annualPremiumBand = '$2.5M - $5M';
+		else if (prem >= 1000000) annualPremiumBand = '$1M - $2.5M';
+		else if (prem >= 500000) annualPremiumBand = '$500k - $1M';
+		else if (prem >= 250000) annualPremiumBand = '$250k - $500k';
+		else annualPremiumBand = '$100k - $250k';
+	}
 
 	// Instant calculated results
 	let scoreResult = $derived(
@@ -619,10 +651,18 @@
 			<div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
 				<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
 					<div class="space-y-2">
-						<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold {scoreResult.tier === 'Optimal' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
-							<CheckCircle2 class="w-3.5 h-3.5" />
-							<span>{scoreResult.tierTitle}</span>
-						</span>
+						<div class="flex flex-wrap items-center gap-2">
+							<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold {scoreResult.tier === 'Optimal' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
+								<CheckCircle2 class="w-3.5 h-3.5" />
+								<span>{scoreResult.tierTitle}</span>
+							</span>
+							{#if verifiedExtraction}
+								<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-600 text-white">
+									<Sparkles class="w-3 h-3" />
+									<span>Verified via Policy Audit</span>
+								</span>
+							{/if}
+						</div>
 						<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
 							Your Group Captive Readiness Score
 						</h2>
@@ -668,6 +708,19 @@
 					<span><strong>Notice:</strong> {scoreResult.disclaimerNotice}</span>
 				</div>
 			</div>
+
+			<!-- OPTIONAL DOCUMENT UPGRADE DROPZONE -->
+			<AuditDropzone
+				compact={true}
+				title="Accelerate Your Score: Drop Loss Runs or Policy Dec Page"
+				subtitle="Upgrade your self-reported quiz estimates with verified policy & 5-year loss-run data. Instantly recalculates your readiness score, loss ratio, and active industry cohort standing."
+				{leadId}
+				defaultIndustrySlug={industry}
+				defaultJurisdiction={region}
+				defaultCompanyName={companyOrAssocName}
+				defaultEmail={contactEmail}
+				onExtracted={handleDocumentUpgrade}
+			/>
 
 			<!-- GATED REPORT SECTION -->
 			{#if !reportUnlocked}

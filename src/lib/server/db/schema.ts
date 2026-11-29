@@ -146,7 +146,18 @@ export const leads = sqliteTable('leads', {
 	industry: text('industry'),
 	lossHistory: text('loss_history'), // 'Good' | 'Average' | 'High'
 	renewalDate: text('renewal_date'), // YYYY-MM or YYYY-MM-DD
+	daysToRenewal: integer('days_to_renewal'),
 	region: text('region'),
+	industrySlug: text('industry_slug'), // 'contractors' | 'transportation' | 'healthcare' | 'it-msp' | 'hospitality' | 'real-estate' | 'other'
+	jurisdiction: text('jurisdiction'), // 'BC' | 'AB' | 'ON' | 'VT' | 'UT' | 'DE' | 'OTHER'
+	extractedAnnualPremium: real('extracted_annual_premium'),
+	fiveYearIncurredLosses: real('five_year_incurred_losses'),
+	fiveYearClaimCount: integer('five_year_claim_count'),
+	calculatedLossRatio: real('calculated_loss_ratio'),
+	extractionConfidence: real('extraction_confidence'),
+	extractionRawJson: text('extraction_raw_json'),
+	cohortKey: text('cohort_key'), // `${industrySlug}:${jurisdiction}`
+	brokerageOpportunity: integer('brokerage_opportunity', { mode: 'boolean' }).notNull().default(false),
 	sourceUtm: text('source_utm'), // JSON: { utm_source, utm_medium, utm_campaign, utm_term, utm_content, referrer }
 	score: integer('score').default(0), // 0-100
 	stage: text('stage').notNull().default('QuizStarted'), // 'QuizStarted' | 'Partial' | 'ScoreGenerated' | 'ReportGated' | 'ReviewBooked' | 'SecondOpinionRequested'
@@ -264,6 +275,40 @@ export const documentRecords = sqliteTable('document_records', {
 });
 
 // ==========================================
+// ==========================================
+// 8b. Document Extractions Table (AI Policy & Loss-Run Audit)
+// ==========================================
+export const documentExtractions = sqliteTable('document_extractions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	leadId: text('lead_id').references(() => leads.id, { onDelete: 'set null' }),
+	r2Key: text('r2_key'),
+	fileName: text('file_name').notNull(),
+	fileType: text('file_type').notNull(),
+	namedInsured: text('named_insured'),
+	industrySlug: text('industry_slug').notNull().default('other'),
+	jurisdiction: text('jurisdiction').notNull().default('OTHER'),
+	currentCarrier: text('current_carrier'),
+	policyExpirationDate: text('policy_expiration_date'),
+	daysToRenewal: integer('days_to_renewal'),
+	coverageLines: text('coverage_lines'), // JSON string array
+	annualPremium: real('annual_premium'),
+	fiveYearClaimCount: integer('five_year_claim_count'),
+	fiveYearIncurredLosses: real('five_year_incurred_losses'),
+	largestSingleClaim: real('largest_single_claim'),
+	calculatedLossRatio: real('calculated_loss_ratio'),
+	extractionConfidence: real('extraction_confidence'),
+	extractionNotes: text('extraction_notes'),
+	extractionRawJson: text('extraction_raw_json'),
+	cohortKey: text('cohort_key').notNull(),
+	brokerageOpportunity: integer('brokerage_opportunity', { mode: 'boolean' }).notNull().default(false),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
 // 9. Audit Logs Table
 // ==========================================
 export const auditLogs = sqliteTable('audit_logs', {
@@ -369,3 +414,6 @@ export type NewMemberProspect = typeof memberProspects.$inferInsert;
 
 export type FunnelEvent = typeof funnelEvents.$inferSelect;
 export type NewFunnelEvent = typeof funnelEvents.$inferInsert;
+
+export type DocumentExtraction = typeof documentExtractions.$inferSelect;
+export type NewDocumentExtraction = typeof documentExtractions.$inferInsert;
