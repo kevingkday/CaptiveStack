@@ -12,6 +12,7 @@ export const GET: RequestHandler = async () => {
 		{ loc: `${siteUrl}/readiness`, changefreq: 'weekly', priority: '0.9' },
 		{ loc: `${siteUrl}/feasibility`, changefreq: 'weekly', priority: '0.9' },
 		{ loc: `${siteUrl}/capital`, changefreq: 'weekly', priority: '0.8' },
+		{ loc: `${siteUrl}/cyber-captive`, changefreq: 'weekly', priority: '0.8' },
 		{ loc: `${siteUrl}/domiciles`, changefreq: 'monthly', priority: '0.8' },
 		{ loc: `${siteUrl}/industries`, changefreq: 'weekly', priority: '0.8' },
 		{ loc: `${siteUrl}/about`, changefreq: 'monthly', priority: '0.7' },

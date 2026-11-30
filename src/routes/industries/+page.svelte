@@ -87,4 +87,22 @@
 			</div>
 		{/each}
 	</div>
+
+	<!-- Subtle Cyber & Tech Standby LOC Spotlight -->
+	<div class="max-w-6xl mx-auto p-6 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+		<div class="space-y-1">
+			<span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Tech, SaaS &amp; MSP Program</span>
+			<h2 class="text-base font-bold text-slate-900">Facing 25–40% Cyber Insurance Renewal Hikes?</h2>
+			<p class="text-xs text-slate-600">
+				Explore our Cyber &amp; Tech Group Captive backed by an accredited stablecoin Standby LOC reserve.
+			</p>
+		</div>
+		<a
+			href="/cyber-captive"
+			class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
+		>
+			<span>Explore Cyber Captive</span>
+			<ArrowRight class="w-3.5 h-3.5" />
+		</a>
+	</div>
 </div>

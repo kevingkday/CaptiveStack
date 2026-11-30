@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import type { PageData, ActionData } from './$types';
+	import ReserveContractDemo from '$lib/components/ReserveContractDemo.svelte';
 	import {
 		Landmark,
 		Shield,
@@ -23,6 +24,8 @@
 	} from 'lucide-svelte';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
+
+	let activeCapitalTab = $state<'waterfall' | 'smart-contract'>('waterfall');
 
 	// Select active project
 	let selectedProjectId = $state('proj-eagle1-2026');
@@ -183,6 +186,33 @@
 		</div>
 	{/if}
 
+	<!-- Capital View Switcher -->
+	<div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-200/80 border border-slate-200">
+		<button
+			type="button"
+			onclick={() => (activeCapitalTab = 'waterfall')}
+			class="px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 {activeCapitalTab === 'waterfall'
+				? 'bg-white text-slate-900 shadow-xs'
+				: 'text-slate-600 hover:text-slate-900'}"
+		>
+			<Sliders class="w-3.5 h-3.5 text-blue-600" />
+			<span>Pooled Capital &amp; Loss Waterfall</span>
+		</button>
+		<button
+			type="button"
+			onclick={() => (activeCapitalTab = 'smart-contract')}
+			class="px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 {activeCapitalTab === 'smart-contract'
+				? 'bg-white text-slate-900 shadow-xs'
+				: 'text-slate-600 hover:text-slate-900'}"
+		>
+			<Coins class="w-3.5 h-3.5 text-emerald-600" />
+			<span>Smart Contract Reserve (Testnet Demo)</span>
+		</button>
+	</div>
+
+	{#if activeCapitalTab === 'smart-contract'}
+		<ReserveContractDemo />
+	{:else}
 	<!-- Active Program Summary Bar -->
 	<section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
 		<div class="p-5 rounded-xl bg-white border border-slate-200 shadow-xs">
@@ -525,5 +555,6 @@
 				</form>
 			</div>
 		</div>
+	{/if}
 	{/if}
 </div>

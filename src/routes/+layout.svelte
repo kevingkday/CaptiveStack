@@ -322,6 +322,11 @@
 							</a>
 						</li>
 						<li>
+							<a href="/cyber-captive" class="hover:text-blue-600 transition-colors">
+								Cyber &amp; Tech Captive (Standby LOC)
+							</a>
+						</li>
+						<li>
 							<a href="/domiciles" class="hover:text-blue-600 transition-colors">
 								Supported Domiciles
 							</a>

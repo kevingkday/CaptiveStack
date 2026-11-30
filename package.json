@@ -14,7 +14,7 @@
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
-		"test": "tsx --test src/lib/auth/rbac.test.ts src/lib/server/auth/demo.test.ts src/lib/server/survey/token.test.ts src/lib/server/public-payload.test.ts src/lib/server/security-surface.test.ts src/lib/server/compliance-and-leads.test.ts src/lib/server/extraction-and-cohorts.test.ts"
+		"test": "tsx --test src/lib/auth/rbac.test.ts src/lib/server/auth/demo.test.ts src/lib/server/survey/token.test.ts src/lib/server/public-payload.test.ts src/lib/server/security-surface.test.ts src/lib/server/compliance-and-leads.test.ts src/lib/server/extraction-and-cohorts.test.ts src/lib/capital/reserve-math.test.ts"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^4.20250408.0",
@@ -38,6 +38,7 @@
 		"clsx": "^2.1.1",
 		"drizzle-orm": "^0.38.4",
 		"lucide-svelte": "^0.474.0",
-		"tailwind-merge": "^2.6.0"
+		"tailwind-merge": "^2.6.0",
+		"viem": "^2.58.8"
 	}
 }
