@@ -186,8 +186,16 @@ describe('seo and static assets', () => {
 	it('links favicon and open graph tags in layout', () => {
 		const layout = readRepo('src/routes/+layout.svelte');
 		assert.match(layout, /rel="icon"/);
+		assert.match(layout, /rel="canonical"/);
+		assert.match(layout, /og:url/);
 		assert.match(layout, /og:image/);
 		assert.match(layout, /twitter:card/);
+	});
+
+	it('redirects apex captivestack.com to canonical www host in hooks', () => {
+		const hooks = readRepo('src/hooks.server.ts');
+		assert.match(hooks, /hostname === 'captivestack\.com'/);
+		assert.match(hooks, /redirect\(301,\s*`https:\/\/www\.captivestack\.com/);
 	});
 });
 

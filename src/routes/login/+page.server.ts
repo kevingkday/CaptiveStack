@@ -38,6 +38,7 @@ export const actions: Actions = {
 		const password = formData.get('password')?.toString() || '';
 		const redirectTo = url.searchParams.get('redirectTo') || '/portal';
 		const demoMode = isDemoMode(platform?.env);
+		const isSecureRequest = url.protocol === 'https:';
 
 		if (!email || !password) {
 			return fail(400, {
@@ -60,7 +61,7 @@ export const actions: Actions = {
 				if (decision === 'ok') {
 					matchedUser = userRecord;
 					const session = await createSession(db, userRecord.id);
-					setSessionCookie(cookies, session.id, session.expiresAt);
+					setSessionCookie(cookies, session.id, session.expiresAt, isSecureRequest);
 				}
 			}
 		} else if (demoMode) {
@@ -76,7 +77,8 @@ export const actions: Actions = {
 					setSessionCookie(
 						cookies,
 						`demo_${seedUser.id}`,
-						new Date(Date.now() + 1000 * 60 * 60 * 24 * 30)
+						new Date(Date.now() + 1000 * 60 * 60 * 24 * 30),
+						isSecureRequest
 					);
 				}
 			}
@@ -101,6 +103,7 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		const role = formData.get('role')?.toString();
 		const redirectTo = url.searchParams.get('redirectTo') || '/portal';
+		const isSecureRequest = url.protocol === 'https:';
 
 		const targetSeed = seedData.users.find((u) => u.role === role) || seedData.users[0];
 
@@ -124,12 +127,13 @@ export const actions: Actions = {
 			}
 
 			const session = await createSession(db, user.id);
-			setSessionCookie(cookies, session.id, session.expiresAt);
+			setSessionCookie(cookies, session.id, session.expiresAt, isSecureRequest);
 		} else {
 			setSessionCookie(
 				cookies,
 				`demo_${targetSeed.id}`,
-				new Date(Date.now() + 1000 * 60 * 60 * 24 * 30)
+				new Date(Date.now() + 1000 * 60 * 60 * 24 * 30),
+				isSecureRequest
 			);
 		}
 

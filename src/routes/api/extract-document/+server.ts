@@ -5,6 +5,7 @@ import { getDb } from '$lib/server/db';
 import {
 	leads,
 	documentExtractions,
+	documentRecords,
 	feasibilityAssessments,
 	funnelEvents
 } from '$lib/server/db/schema';
@@ -15,6 +16,8 @@ import {
 	mapLossRatioToHistory
 } from '$lib/server/extraction/audit';
 import { notifyLeadToKevin } from '$lib/server/notifications/lead';
+import { canAccessOrganization, isPlatformAdminRole } from '$lib/server/auth/tenancy';
+import { isAllowedDocumentType, isSafeBlobKey } from '$lib/server/storage/signing';
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5MB
 
@@ -28,14 +31,16 @@ function decodeBase64ToBytes(base64: string): Uint8Array {
 	return bytes;
 }
 
-export const POST: RequestHandler = async ({ request, platform, cookies }) => {
+export const POST: RequestHandler = async ({ request, platform, cookies, locals }) => {
 	const contentType = request.headers.get('content-type') || '';
 
 	let bytes: Uint8Array | null = null;
 	let fileName = 'policy-document.pdf';
 	let fileType = 'application/pdf';
 	let r2Key: string | null = null;
-	let leadId = cookies.get('cs_lead_id') || '';
+	const cookieLeadId = cookies.get('cs_lead_id') || '';
+	let requestedLeadId = '';
+	let leadId = cookieLeadId;
 	let email = '';
 	let name = '';
 	let phone = '';
@@ -48,7 +53,7 @@ export const POST: RequestHandler = async ({ request, platform, cookies }) => {
 			const formData = await request.formData();
 			const file = formData.get('file');
 			r2Key = formData.get('r2Key')?.toString() || null;
-			leadId = formData.get('leadId')?.toString() || leadId;
+			requestedLeadId = formData.get('leadId')?.toString() || '';
 			email = formData.get('email')?.toString().trim() || '';
 			name = formData.get('name')?.toString().trim() || '';
 			phone = formData.get('phone')?.toString().trim() || '';
@@ -72,7 +77,7 @@ export const POST: RequestHandler = async ({ request, platform, cookies }) => {
 			r2Key = body.r2Key || null;
 			fileName = body.fileName || fileName;
 			fileType = body.fileType || fileType;
-			leadId = body.leadId || leadId;
+			requestedLeadId = body.leadId || '';
 			email = (body.email || '').trim();
 			name = (body.name || '').trim();
 			phone = (body.phone || '').trim();
@@ -91,8 +96,36 @@ export const POST: RequestHandler = async ({ request, platform, cookies }) => {
 		return json({ error: err?.message || 'Invalid upload payload' }, { status: 400 });
 	}
 
-	// Fetch from R2 if r2Key provided and bytes not already loaded
+	// Only platform admins may override leadId from request body; public callers are bound to HttpOnly cookie
+	if (requestedLeadId && isPlatformAdminRole(locals.user?.role)) {
+		leadId = requestedLeadId;
+	}
+
+	// Fetch from R2 if r2Key provided and bytes not already loaded:
+	// Strictly require authenticated session + tenant authorization to prevent arbitrary R2 object reads.
 	if (!bytes && r2Key) {
+		if (!locals.user) {
+			return json({ error: 'Authentication is required to extract documents from R2 storage.' }, { status: 401 });
+		}
+		if (!isSafeBlobKey(r2Key)) {
+			return json({ error: 'Invalid storage key.' }, { status: 400 });
+		}
+
+		if (platform?.env?.DB) {
+			const db = getDb(platform.env.DB);
+			const docRecord = await db.query.documentRecords.findFirst({
+				where: eq(documentRecords.blobKey, r2Key)
+			});
+			if (!docRecord) {
+				return json({ error: 'Document record not found.' }, { status: 404 });
+			}
+			if (!canAccessOrganization(locals.user, docRecord.organizationId)) {
+				return json({ error: 'Forbidden: you do not have access to this document.' }, { status: 403 });
+			}
+		} else if (!isPlatformAdminRole(locals.user.role)) {
+			return json({ error: 'Forbidden: R2 extraction requires verified document ownership.' }, { status: 403 });
+		}
+
 		if (platform?.env?.DOCUMENTS_BUCKET) {
 			try {
 				const obj = await platform.env.DOCUMENTS_BUCKET.get(r2Key);
@@ -109,15 +142,21 @@ export const POST: RequestHandler = async ({ request, platform, cookies }) => {
 				return json({ error: 'Failed to retrieve document from R2' }, { status: 500 });
 			}
 		} else {
-			// Local dev without R2 binding: synthesize minimal buffer from key name
-			bytes = new TextEncoder().encode(`R2 Object Key: ${r2Key}`);
+			return json({ error: 'Document storage bucket (DOCUMENTS_BUCKET) is not configured.' }, { status: 503 });
 		}
 	}
 
 	if (!bytes || bytes.byteLength === 0) {
 		return json(
-			{ error: 'Please provide a PDF, CSV, or Excel policy/loss-run document (or r2Key).' },
+			{ error: 'Please provide a PDF, CSV, or Excel policy/loss-run document.' },
 			{ status: 400 }
+		);
+	}
+
+	if (!isAllowedDocumentType(fileName, fileType)) {
+		return json(
+			{ error: 'Unsupported document format. Allowed: PDF, CSV, XLS, XLSX, DOCX, TXT.' },
+			{ status: 415 }
 		);
 	}
 

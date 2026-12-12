@@ -81,7 +81,7 @@ export const load: PageServerLoad = async ({ params, platform }) => {
 			fileType: d.fileType,
 			uploadedAt: d.createdAt,
 			status: d.status as any,
-			downloadUrl: `/api/documents/download?key=${encodeURIComponent(d.blobKey)}`
+			downloadUrl: `/api/documents/download?docId=${encodeURIComponent(d.id)}&surveyToken=${encodeURIComponent(surveyRecord.token)}`
 		}));
 	}
 

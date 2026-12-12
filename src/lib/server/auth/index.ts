@@ -83,11 +83,16 @@ export async function invalidateSession(db: Database, sessionId: string): Promis
 /**
  * Sets the HTTP-only secure session cookie.
  */
-export function setSessionCookie(cookies: Cookies, sessionId: string, expiresAt: Date): void {
+export function setSessionCookie(
+	cookies: Cookies,
+	sessionId: string,
+	expiresAt: Date,
+	secure = true
+): void {
 	cookies.set(SESSION_COOKIE_NAME, sessionId, {
 		httpOnly: true,
 		path: '/',
-		secure: false, // Allows local http preview and production https
+		secure,
 		sameSite: 'lax',
 		expires: expiresAt
 	});

@@ -11,10 +11,9 @@ database_id = "4f9c4fbc-cf82-4e11-ab2e-f1cdf915e052"
 migrations_dir = "drizzle"
 
 # Cloudflare R2 Bucket for Risk Documents & Loss Runs (PDF/XLS)
-# Note: Enable R2 in the Cloudflare Dashboard to bind the live bucket
-# [[r2_buckets]]
-# binding = "DOCUMENTS_BUCKET"
-# bucket_name = "captivestack-documents"
+[[r2_buckets]]
+binding = "DOCUMENTS_BUCKET"
+bucket_name = "captivestack-documents"
 
 # Environment Variables
 [vars]

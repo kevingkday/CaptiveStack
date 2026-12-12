@@ -14,7 +14,8 @@ export const POST: RequestHandler = async ({ request, platform, cookies, getClie
 		return json({ error: 'Invalid JSON request' }, { status: 400 });
 	}
 
-	let leadId = body.leadId || cookies.get('cs_lead_id') || crypto.randomUUID();
+	// Always bind public quiz updates to the HttpOnly cookie; never allow anonymous body.leadId overrides
+	let leadId = cookies.get('cs_lead_id') || crypto.randomUUID();
 	cookies.set('cs_lead_id', leadId, {
 		path: '/',
 		httpOnly: true,
@@ -49,68 +50,6 @@ export const POST: RequestHandler = async ({ request, platform, cookies, getClie
 
 	if (platform?.env?.DB) {
 		const db = getDb(platform.env.DB);
-
-		// Ensure schema tables exist on edge D1
-		try {
-			await platform.env.DB.prepare(`
-				CREATE TABLE IF NOT EXISTS leads (
-					id TEXT PRIMARY KEY,
-					lead_type TEXT NOT NULL DEFAULT 'association',
-					name TEXT NOT NULL DEFAULT '',
-					email TEXT NOT NULL DEFAULT '',
-					phone TEXT,
-					company_name TEXT,
-					association_name TEXT NOT NULL DEFAULT '',
-					member_count INTEGER NOT NULL DEFAULT 0,
-					size INTEGER DEFAULT 0,
-					line_of_coverage TEXT NOT NULL DEFAULT '',
-					annual_premium_size TEXT NOT NULL DEFAULT '',
-					industry TEXT,
-					loss_history TEXT,
-					renewal_date TEXT,
-					region TEXT,
-					source_utm TEXT,
-					score INTEGER DEFAULT 0,
-					stage TEXT NOT NULL DEFAULT 'QuizStarted',
-					second_opinion_requested INTEGER NOT NULL DEFAULT 0,
-					current_carrier TEXT,
-					notes TEXT,
-					status TEXT NOT NULL DEFAULT 'New',
-					created_at TEXT NOT NULL,
-					updated_at TEXT NOT NULL
-				);
-			`).run();
-
-			await platform.env.DB.prepare(`
-				CREATE TABLE IF NOT EXISTS funnel_events (
-					id TEXT PRIMARY KEY,
-					lead_id TEXT,
-					session_id TEXT NOT NULL,
-					event_name TEXT NOT NULL,
-					step_number INTEGER,
-					metadata TEXT,
-					created_at TEXT NOT NULL
-				);
-			`).run();
-
-			await platform.env.DB.prepare(`
-				CREATE TABLE IF NOT EXISTS member_prospects (
-					id TEXT PRIMARY KEY,
-					association_lead_id TEXT,
-					survey_token TEXT UNIQUE,
-					company_name TEXT NOT NULL,
-					contact_name TEXT,
-					contact_email TEXT NOT NULL,
-					annual_premium REAL,
-					lines TEXT,
-					loss_ratio REAL,
-					status TEXT NOT NULL DEFAULT 'Invited',
-					created_at TEXT NOT NULL
-				);
-			`).run();
-		} catch (dbInitErr) {
-			console.error('[D1 Funnel Tables Init Error]', dbInitErr);
-		}
 
 		// Check if lead already exists
 		try {

@@ -1,5 +1,6 @@
 import type { Database } from '$lib/server/db';
-import { documentRecords, type DocumentRecord, type NewDocumentRecord } from '$lib/server/db/schema';
+import { documentRecords } from '$lib/server/db/schema';
+import { signUploadPayload, UPLOAD_URL_TTL_SECONDS } from './signing';
 
 export interface PresignedUploadResult {
 	uploadUrl: string;
@@ -8,6 +9,7 @@ export interface PresignedUploadResult {
 	documentId: string;
 	method: 'PUT' | 'POST';
 	headers: Record<string, string>;
+	expiresAt: string;
 }
 
 function sanitizeFileName(name: string): string {
@@ -15,33 +17,47 @@ function sanitizeFileName(name: string): string {
 }
 
 /**
- * Generates an edge-compatible upload destination and records the pending document in D1.
- * Zero local disk storage: files route directly to Cloudflare R2 / Azure Blob storage.
+ * Generates an HMAC-signed edge upload destination and records the pending document in D1.
+ * Zero local disk storage: files route directly to Cloudflare R2 storage.
  */
 export async function createPresignedDocumentUpload(
 	db: Database | null,
 	options: {
 		parentEntityType: 'Project' | 'MemberSurvey' | 'Association' | 'FeasibilityAssessment';
 		parentId: string;
+		organizationId?: string | null;
 		fileName: string;
 		fileType: string;
 		fileSize?: number;
-		r2Endpoint?: string;
+		signingSecret: string;
+		surveyToken?: string;
 	}
 ): Promise<PresignedUploadResult> {
 	const documentId = crypto.randomUUID();
 	const safeName = sanitizeFileName(options.fileName);
-	const blobKey = `${options.parentEntityType.toLowerCase()}s/${options.parentId}/${documentId}_${safeName}`;
+	const tenantPrefix = options.organizationId ? `orgs/${options.organizationId}/` : '';
+	const blobKey = `${tenantPrefix}${options.parentEntityType.toLowerCase()}s/${options.parentId}/${documentId}_${safeName}`;
 
-	// When running on Cloudflare Pages / Workers, upload routes through the serverless edge endpoint
-	// or directly to R2 S3-compatible storage.
-	const uploadUrl = `/api/documents/upload?key=${encodeURIComponent(blobKey)}&docId=${documentId}&type=${encodeURIComponent(options.fileType)}`;
-	const downloadUrl = `/api/documents/download?key=${encodeURIComponent(blobKey)}`;
+	const exp = Math.floor(Date.now() / 1000) + UPLOAD_URL_TTL_SECONDS;
+	const sig = await signUploadPayload(
+		{
+			key: blobKey,
+			docId: documentId,
+			contentType: options.fileType,
+			exp
+		},
+		options.signingSecret
+	);
 
-	// Insert pending document record in D1 SQLite if database is provided
+	const uploadUrl = `/api/documents/upload?key=${encodeURIComponent(blobKey)}&docId=${encodeURIComponent(documentId)}&type=${encodeURIComponent(options.fileType)}&exp=${exp}&sig=${sig}`;
+	const downloadUrl = options.surveyToken
+		? `/api/documents/download?docId=${encodeURIComponent(documentId)}&surveyToken=${encodeURIComponent(options.surveyToken)}`
+		: `/api/documents/download?docId=${encodeURIComponent(documentId)}`;
+
 	if (db) {
 		await db.insert(documentRecords).values({
 			id: documentId,
+			organizationId: options.organizationId ?? null,
 			parentEntityType: options.parentEntityType,
 			parentId: options.parentId,
 			fileName: options.fileName,
@@ -60,6 +76,7 @@ export async function createPresignedDocumentUpload(
 		method: 'PUT',
 		headers: {
 			'Content-Type': options.fileType
-		}
+		},
+		expiresAt: new Date(exp * 1000).toISOString()
 	};
 }

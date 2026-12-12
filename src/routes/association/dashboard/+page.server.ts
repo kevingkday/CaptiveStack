@@ -1,9 +1,10 @@
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { getDb } from '$lib/server/db';
-import { memberProspects, memberSurveys, leads } from '$lib/server/db/schema';
-import { eq, desc } from 'drizzle-orm';
-import { seedData } from '$lib/server/db/seed-data';
+import { memberProspects, associations } from '$lib/server/db/schema';
+import { eq, desc, inArray } from 'drizzle-orm';
+import { isDemoMode } from '$lib/server/auth/demo';
+import { isPlatformAdminRole } from '$lib/server/auth/tenancy';
 
 export interface CampaignProspect {
 	id: string;
@@ -83,39 +84,59 @@ export const load: PageServerLoad = async ({ url, locals, platform }) => {
 	let associationName = 'Member Association';
 	let isSample = false;
 
+	const demoMode = isDemoMode(platform?.env);
+
 	if (platform?.env?.DB) {
-		try {
-			const db = getDb(platform.env.DB);
+		const db = getDb(platform.env.DB);
 
-			if (token) {
-				const dbProspects = await db.query.memberProspects.findMany({
-					where: eq(memberProspects.surveyToken, token),
-					orderBy: [desc(memberProspects.createdAt)]
-				});
+		if (token) {
+			const dbProspects = await db.query.memberProspects.findMany({
+				where: eq(memberProspects.surveyToken, token),
+				orderBy: [desc(memberProspects.createdAt)]
+			});
 
-				if (dbProspects && dbProspects.length > 0) {
-					prospects = dbProspects;
-				} else {
-					prospects = SAMPLE_CAMPAIGN_PROSPECTS;
-					isSample = true;
-				}
+			if (dbProspects && dbProspects.length > 0) {
+				prospects = dbProspects;
+			} else if (demoMode) {
+				prospects = SAMPLE_CAMPAIGN_PROSPECTS;
+				isSample = true;
 			} else {
-				// Query all prospects for logged in association administrator
-				const dbProspects = await db.query.memberProspects.findMany({
+				throw error(404, 'Campaign dashboard not found.');
+			}
+		} else if (isPlatformAdminRole(locals.user?.role)) {
+			const dbProspects = await db.query.memberProspects.findMany({
+				limit: 50,
+				orderBy: [desc(memberProspects.createdAt)]
+			});
+			prospects = dbProspects.length > 0 ? dbProspects : demoMode ? SAMPLE_CAMPAIGN_PROSPECTS : [];
+			isSample = dbProspects.length === 0 && demoMode;
+		} else {
+			// Tenant-scoped query for AssociationAdministrator
+			const userOrgId = locals.user?.organizationId ?? null;
+			const orgAssocs = userOrgId
+				? await db.query.associations.findMany({
+						where: eq(associations.organizationId, userOrgId),
+						columns: { id: true, name: true }
+					})
+				: [];
+
+			if (orgAssocs.length > 0) {
+				associationName = orgAssocs[0].name;
+				const assocIds = orgAssocs.map((a) => a.id);
+				prospects = await db.query.memberProspects.findMany({
+					where: inArray(memberProspects.associationLeadId, assocIds),
 					limit: 50,
 					orderBy: [desc(memberProspects.createdAt)]
 				});
-				prospects = dbProspects.length > 0 ? dbProspects : SAMPLE_CAMPAIGN_PROSPECTS;
-				isSample = dbProspects.length === 0;
+			} else {
+				prospects = [];
 			}
-		} catch (e) {
-			console.error('[Association Dashboard Load Error]', e);
-			prospects = SAMPLE_CAMPAIGN_PROSPECTS;
-			isSample = true;
 		}
-	} else {
+	} else if (demoMode) {
 		prospects = SAMPLE_CAMPAIGN_PROSPECTS;
 		isSample = true;
+	} else if (token) {
+		throw error(404, 'Campaign dashboard not found.');
 	}
 
 	// Calculate Aggregate Metrics
@@ -139,7 +160,7 @@ export const load: PageServerLoad = async ({ url, locals, platform }) => {
 	const potentialNonDuesRevenueMin = Math.round(aggregatePremium * 0.015);
 	const potentialNonDuesRevenueMax = Math.round(aggregatePremium * 0.025);
 
-	const activeToken = token || 'eagle1_holeinone_token';
+	const activeToken = token || '';
 
 	return {
 		token: activeToken,

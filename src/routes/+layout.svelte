@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import type { LayoutProps } from './$types';
+	import { page } from '$app/state';
 	import {
 		Shield,
 		Layers,
@@ -20,6 +21,10 @@
 	let { children, data }: LayoutProps = $props();
 
 	let mobileMenuOpen = $state(false);
+
+	const canonicalUrl = $derived(
+		`https://www.captivestack.com${page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/+$/, '')}`
+	);
 
 	const navItems = [
 		{ label: 'Associations', href: '/for-associations' },
@@ -48,6 +53,8 @@
 		rel="stylesheet"
 	/>
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="canonical" href={canonicalUrl} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:site_name" content="CaptiveStack" />
 	<meta property="og:title" content="CaptiveStack | Member-Owned Group Captive Insurance" />
 	<meta property="og:description" content="CaptiveStack makes it easy for groups and associations to setup their own insurance company to insure the risks of their members." />
@@ -344,7 +351,7 @@
 							</a>
 						</li>
 						<li>
-							<a href="/review" class="hover:text-blue-600 transition-colors">
+							<a href="/review" rel="nofollow" class="hover:text-blue-600 transition-colors">
 								Actuarial Review Queue
 							</a>
 						</li>

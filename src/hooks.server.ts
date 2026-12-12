@@ -7,6 +7,16 @@ import { isDemoMode } from '$lib/server/auth/demo';
 import { seedData } from '$lib/server/db/seed-data';
 
 export const handle: Handle = async ({ event, resolve }) => {
+	// Canonical host & trailing-slash normalization (prevents apex vs www duplicates)
+	const { hostname, pathname: reqPath, search } = event.url;
+	const normalizedPath = reqPath.length > 1 ? reqPath.replace(/\/+$/, '') : reqPath;
+	if (hostname === 'captivestack.com') {
+		throw redirect(301, `https://www.captivestack.com${normalizedPath}${search}`);
+	}
+	if (hostname === 'www.captivestack.com' && reqPath !== normalizedPath) {
+		throw redirect(301, `https://www.captivestack.com${normalizedPath}${search}`);
+	}
+
 	const sessionId = event.cookies.get(SESSION_COOKIE_NAME);
 
 	event.locals.user = null;
@@ -34,6 +44,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			if (matchedUser) {
 				event.locals.user = toSessionUser({
 					...matchedUser,
+					organizationId: null,
 					createdAt: matchedUser.createdAt
 				});
 				event.locals.session = {

@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /portal
 Disallow: /review
+Disallow: /admin
+Disallow: /association
+Disallow: /logout
 Disallow: /survey/
 Disallow: /api/
 

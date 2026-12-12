@@ -6,31 +6,37 @@ import { seedData } from '$lib/server/db/seed-data';
 import { notifyLeadToKevin } from '$lib/server/notifications/lead';
 
 export const load: PageServerLoad = async ({ platform, locals }) => {
-	let assessments: any[] = [];
+	const isPlatformAdmin =
+		locals.user?.role === 'Admin' || locals.user?.role === 'CaptiveStackAdministrator';
+
+	// Public visitors only receive sanitized illustrative sample records (never live client D1 records).
+	const sanitizedSampleAssessments = seedData.feasibilityAssessments.map(
+		({ email: _redactedEmail, ...rest }) => ({
+			...rest,
+			email: 'sample@captivestack.example'
+		})
+	);
+
+	let assessments: any[] = sanitizedSampleAssessments;
 	let projects: any[] = [];
 
-	if (platform?.env?.DB) {
+	if (isPlatformAdmin && platform?.env?.DB) {
 		const db = getDb(platform.env.DB);
 		const [aList, pList] = await Promise.all([
 			db.query.feasibilityAssessments.findMany({
-				orderBy: (table, { desc }) => [desc(table.createdAt)]
+				orderBy: (table, { desc }) => [desc(table.createdAt)],
+				limit: 50
 			}),
 			db.query.projects.findMany({
 				with: {
 					association: true,
 					capitalReserves: true
-				}
+				},
+				limit: 50
 			})
 		]);
-		assessments = aList;
+		assessments = aList.length > 0 ? aList : sanitizedSampleAssessments;
 		projects = pList;
-	} else {
-		assessments = seedData.feasibilityAssessments;
-		projects = seedData.projects.map((p) => ({
-			...p,
-			association: seedData.associations.find((a) => a.id === p.associationId),
-			capitalReserves: seedData.capitalReserves.filter((r) => r.projectId === p.id)
-		}));
 	}
 
 	return {
@@ -166,22 +172,6 @@ export const actions: Actions = {
 		if (platform?.env?.DB) {
 			const db = getDb(platform.env.DB);
 			try {
-				await platform.env.DB.prepare(`
-					CREATE TABLE IF NOT EXISTS leads (
-						id TEXT PRIMARY KEY,
-						name TEXT NOT NULL,
-						association_name TEXT NOT NULL,
-						member_count INTEGER NOT NULL,
-						line_of_coverage TEXT NOT NULL,
-						annual_premium_size TEXT NOT NULL,
-						email TEXT NOT NULL,
-						phone TEXT,
-						notes TEXT,
-						status TEXT NOT NULL DEFAULT 'New',
-						created_at TEXT NOT NULL
-					)
-				`).run();
-
 				await db.insert(leads).values({
 					id: leadId,
 					name,
@@ -193,7 +183,8 @@ export const actions: Actions = {
 					phone: phone || null,
 					notes: notes || null,
 					status: 'New',
-					createdAt: timestamp
+					createdAt: timestamp,
+					updatedAt: timestamp
 				});
 
 				await db.insert(auditLogs).values({

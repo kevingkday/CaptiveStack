@@ -38,9 +38,37 @@ export type ReserveStatus = (typeof RESERVE_STATUSES)[number];
 export const DOCUMENT_STATUSES = ['PendingUpload', 'Verified', 'Archived', 'Rejected'] as const;
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 
+// Organization Types (Multi-Tenant Isolation)
+export const ORGANIZATION_TYPES = [
+	'business',
+	'association',
+	'broker',
+	'consultant',
+	'platform'
+] as const;
+export type OrganizationType = (typeof ORGANIZATION_TYPES)[number];
+
 // Feasibility Statuses
 export const FEASIBILITY_STATUSES = ['Draft', 'Submitted', 'UnderReview', 'Approved', 'Rejected'] as const;
 export type FeasibilityStatus = (typeof FEASIBILITY_STATUSES)[number];
+
+// ==========================================
+// 0. Organizations Table (Tenant Boundary)
+// ==========================================
+export const organizations = sqliteTable('organizations', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	name: text('name').notNull(),
+	organizationType: text('organization_type', { enum: ORGANIZATION_TYPES })
+		.notNull()
+		.default('business'),
+	industrySlug: text('industry_slug'),
+	jurisdiction: text('jurisdiction'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
 
 // ==========================================
 // 1. Users Table
@@ -49,10 +77,30 @@ export const users = sqliteTable('users', {
 	id: text('id')
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
 	email: text('email').notNull().unique(),
 	name: text('name').notNull(),
 	role: text('role', { enum: USER_ROLES }).notNull().default('AssociationMember'),
 	passwordHash: text('password_hash').notNull(),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
+// 1b. Organization Memberships Table
+// ==========================================
+export const organizationMemberships = sqliteTable('organization_memberships', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id')
+		.notNull()
+		.references(() => organizations.id, { onDelete: 'cascade' }),
+	userId: text('user_id')
+		.notNull()
+		.references(() => users.id, { onDelete: 'cascade' }),
+	membershipRole: text('membership_role').notNull().default('member'),
 	createdAt: text('created_at')
 		.notNull()
 		.$defaultFn(() => new Date().toISOString())
@@ -79,6 +127,7 @@ export const associations = sqliteTable('associations', {
 	id: text('id')
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
 	name: text('name').notNull(),
 	legalEntityType: text('legal_entity_type').notNull(),
 	industrySlug: text('industry_slug').notNull().unique(),
@@ -95,6 +144,7 @@ export const projects = sqliteTable('projects', {
 	id: text('id')
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
 	associationId: text('association_id')
 		.notNull()
 		.references(() => associations.id, { onDelete: 'cascade' }),
@@ -261,6 +311,7 @@ export const documentRecords = sqliteTable('document_records', {
 	id: text('id')
 		.primaryKey()
 		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
 	parentEntityType: text('parent_entity_type', {
 		enum: ['Project', 'MemberSurvey', 'Association', 'FeasibilityAssessment']
 	}).notNull(),
@@ -417,3 +468,9 @@ export type NewFunnelEvent = typeof funnelEvents.$inferInsert;
 
 export type DocumentExtraction = typeof documentExtractions.$inferSelect;
 export type NewDocumentExtraction = typeof documentExtractions.$inferInsert;
+
+export type Organization = typeof organizations.$inferSelect;
+export type NewOrganization = typeof organizations.$inferInsert;
+
+export type OrganizationMembership = typeof organizationMemberships.$inferSelect;
+export type NewOrganizationMembership = typeof organizationMemberships.$inferInsert;

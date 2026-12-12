@@ -100,6 +100,7 @@
 				body: JSON.stringify({
 					parentEntityType: 'MemberSurvey',
 					parentId: data.survey.id,
+					surveyToken: data.survey.token,
 					fileName: file.name,
 					fileType: file.type || 'application/octet-stream',
 					fileSize: file.size

@@ -5,11 +5,16 @@ import { projects, auditLogs } from '$lib/server/db/schema';
 import { seedData } from '$lib/server/db/seed-data';
 import { eq } from 'drizzle-orm';
 import { canPerformReviewAction } from '$lib/server/auth/rbac';
+import { isValidProjectStage } from '$lib/server/auth/tenancy';
+import { isDemoMode } from '$lib/server/auth/demo';
+import { redactSurveyToken } from '$lib/server/survey/token';
 
 export const load: PageServerLoad = async ({ platform, locals }) => {
 	if (!locals.user || !canPerformReviewAction(locals.user.role)) {
 		throw redirect(303, '/login?redirectTo=/review');
 	}
+
+	const demoMode = isDemoMode(platform?.env);
 
 	let projectList: any[] = [];
 	let surveyList: any[] = [];
@@ -45,8 +50,11 @@ export const load: PageServerLoad = async ({ platform, locals }) => {
 				orderBy: (table, { desc }) => [desc(table.timestamp)]
 			})
 		]);
-		projectList = p;
-		surveyList = s;
+		projectList = p.map((project) => ({
+			...project,
+			memberSurveys: (project.memberSurveys ?? []).map((survey) => redactSurveyToken(survey, demoMode))
+		}));
+		surveyList = s.map((survey) => redactSurveyToken(survey, demoMode));
 		docList = d;
 		logs = a;
 	} else {
@@ -94,13 +102,17 @@ export const actions: Actions = {
 			return fail(400, { error: 'Project ID required.' });
 		}
 
+		if (!isValidProjectStage(nextStage)) {
+			return fail(400, { error: 'Invalid target project stage.' });
+		}
+
 		if (platform?.env?.DB) {
 			const db = getDb(platform.env.DB);
 
 			await db
 				.update(projects)
 				.set({
-					stage: nextStage as any,
+					stage: nextStage,
 					combinedRatioTarget
 				})
 				.where(eq(projects.id, projectId));
