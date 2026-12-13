@@ -398,6 +398,10 @@
 
 			<div class="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
 				<p>&copy; {new Date().getFullYear()} CaptiveStack Inc. All rights reserved.</p>
+				<div class="flex items-center gap-4">
+					<a href="/privacy" class="hover:text-blue-600 transition-colors">Privacy Policy</a>
+					<a href="/terms" class="hover:text-blue-600 transition-colors">Terms of Service</a>
+				</div>
 				<p class="text-slate-500">
 					Member-Owned Group Captives &bull; Alternative Risk Financing &bull; Standby Capital Reserves
 				</p>
