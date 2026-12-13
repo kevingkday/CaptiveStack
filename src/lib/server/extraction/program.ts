@@ -6,6 +6,7 @@ import {
 	type FileAttachmentInput,
 	type ProviderEnv
 } from '$lib/server/ai/router';
+import { resolveAgentConfig } from '$lib/server/agents/registry';
 import { extractReadableText } from './audit';
 
 export interface ExtractedCoverageItem {
@@ -335,9 +336,13 @@ export async function analyzeInsuranceProgramDocument(options: {
 		documentTextBlock = wrapUntrustedDocumentContent(options.fileName, text);
 	}
 
+	const agentConfig = await resolveAgentConfig(options.db ?? null, 'insurance_coverage', options.env);
+	if (!agentConfig.enabled) {
+		throw new Error('Insurance Coverage Agent is currently disabled in Agent Configuration.');
+	}
+
 	const systemPrompt = [
-		'You are the CaptiveStack Insurance Coverage Agent working under the Lead Captive Consultant.',
-		'Your objective is Stage 2 — Insurance Program Analysis: build a structured, evidence-backed representation of the client’s existing commercial insurance program.',
+		agentConfig.systemPrompt,
 		'CRITICAL RULES:',
 		'1. NEVER invent policy numbers, premiums, limits, deductibles, exclusions, or claims. Use null when a numeric figure is absent.',
 		'2. Distinguish VERIFIED_PROVISION (explicitly stated in the document with a verbatim excerpt and page reference) from AI_INTERPRETATION (inferred gap, overlap, or risk implication) and NEEDS_BROKER_REVIEW (ambiguous or incomplete clause).',
@@ -354,13 +359,17 @@ export async function analyzeInsuranceProgramDocument(options: {
 		documentTextBlock
 	].join('\n');
 
-	// Use orchestrator (gpt-6.3-astra) for comprehensive program synthesis & gap analysis
 	const completion = await runStructuredCompletion<InsuranceProgramExtractionResult>({
-		taskTier: 'orchestrator',
+		taskTier: agentConfig.taskTier,
 		systemPrompt,
 		userPrompt,
 		jsonSchema: INSURANCE_PROGRAM_JSON_SCHEMA,
 		attachments,
+		routeOverride: {
+			provider: agentConfig.provider,
+			model: agentConfig.model,
+			reasoningEffort: agentConfig.reasoningEffort
+		},
 		env: options.env,
 		db: options.db,
 		engagementId: options.engagementId

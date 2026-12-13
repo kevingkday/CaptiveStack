@@ -121,6 +121,7 @@ export interface StructuredCompletionRequest {
 	};
 	attachments?: FileAttachmentInput[];
 	preferredProvider?: ModelProvider;
+	routeOverride?: ModelRouteSelection;
 	env?: ProviderEnv;
 	db?: Database | null;
 	engagementId?: string | null;
@@ -206,7 +207,7 @@ export function buildOpenAIResponsesPayload(
 export async function runStructuredCompletion<T = unknown>(
 	req: StructuredCompletionRequest
 ): Promise<StructuredCompletionResult<T>> {
-	const route = selectModelRoute(req.taskTier, req.env, req.preferredProvider);
+	const route = req.routeOverride ?? selectModelRoute(req.taskTier, req.env, req.preferredProvider);
 	if (!route) {
 		throw new Error(
 			'No AI provider credentials configured. Set OPENAI_API_KEY (recommended: gpt-6.3-astra / gpt-6.2-sol), GEMINI_API_KEY, ANTHROPIC_API_KEY, or OLLAMA_BASE_URL.'

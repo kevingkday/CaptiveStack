@@ -139,6 +139,12 @@
 						</a>
 						{#if data.currentUser.role === 'Admin' || data.currentUser.role === 'CaptiveStackAdministrator'}
 							<a
+								href="/admin/agents"
+								class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition-colors shadow-2xs"
+							>
+								AI Agents
+							</a>
+							<a
 								href="/admin/leads"
 								class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition-colors shadow-2xs"
 							>

@@ -29,6 +29,13 @@
       "when": 1797144000000,
       "tag": "0003_phase1_client_intake_program",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797177600000,
+      "tag": "0004_phase2_agents_claims_suitability",
+      "breakpoints": true
     }
   ]
 }

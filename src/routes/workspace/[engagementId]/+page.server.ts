@@ -3,16 +3,24 @@ import type { Actions, PageServerLoad } from './$types';
 import { desc, eq } from 'drizzle-orm';
 import { getDb } from '$lib/server/db';
 import {
+	agentRuns,
 	auditLogs,
+	claims,
+	claimsAnalysisSnapshots,
+	DECISION_GATE_STATUSES,
 	DOCUMENT_CATEGORIES,
 	documentRecords,
 	engagementDocuments,
 	engagements,
 	insurancePolicies,
+	lossRuns,
 	missingInfoRequests,
 	modelUsageLogs,
 	policyCoverages,
 	policyProvisions,
+	riskLayerAssessments,
+	suitabilityDecisions,
+	type DecisionGateStatus,
 	type DocumentCategory
 } from '$lib/server/db/schema';
 import { canAccessOrganization } from '$lib/server/auth/tenancy';
@@ -21,6 +29,9 @@ import {
 	MAX_DOCUMENT_UPLOAD_BYTES
 } from '$lib/server/storage/signing';
 import { analyzeInsuranceProgramDocument } from '$lib/server/extraction/program';
+import { runClaimsAnalysisAgent } from '$lib/server/agents/claims-analysis';
+import { computeDeterministicClaimsAnalytics } from '$lib/server/analytics/claims';
+import { runPreliminarySuitabilityOrchestration } from '$lib/server/agents/lead-consultant';
 
 function sanitizeFileName(name: string): string {
 	return name.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -53,6 +64,21 @@ export const load: PageServerLoad = async ({ params, locals, platform, url }) =>
 			provisions: true,
 			missingInfoRequests: {
 				orderBy: [desc(missingInfoRequests.createdAt)]
+			},
+			lossRuns: {
+				orderBy: [desc(lossRuns.createdAt)]
+			},
+			claims: true,
+			claimsSnapshots: {
+				orderBy: [desc(claimsAnalysisSnapshots.createdAt)],
+				limit: 5
+			},
+			riskLayerAssessments: {
+				orderBy: [desc(riskLayerAssessments.createdAt)]
+			},
+			suitabilityDecisions: {
+				orderBy: [desc(suitabilityDecisions.createdAt)],
+				limit: 5
 			}
 		}
 	});
@@ -72,11 +98,19 @@ export const load: PageServerLoad = async ({ params, locals, platform, url }) =>
 	});
 
 	const programWideFindings = (engagement.provisions || []).filter((p) => !p.policyId);
+	const latestClaimsSnapshot = engagement.claimsSnapshots?.[0] ?? null;
+	const latestClaimsMetrics = latestClaimsSnapshot
+		? JSON.parse(latestClaimsSnapshot.metricsJson)
+		: null;
+	const latestSuitability = engagement.suitabilityDecisions?.[0] ?? null;
 
 	return {
 		user: locals.user,
 		engagement,
 		programWideFindings,
+		latestClaimsSnapshot,
+		latestClaimsMetrics,
+		latestSuitability,
 		usageLogs,
 		documentCategories: [...DOCUMENT_CATEGORIES],
 		hasOpenAiKey: Boolean(platform.env.OPENAI_API_KEY),
@@ -375,5 +409,392 @@ export const actions: Actions = {
 			.where(eq(missingInfoRequests.id, requestId));
 
 		return { missingInfoUpdated: true };
+	},
+
+	normalizeLossRun: async ({ request, params, platform, locals }) => {
+		if (!locals.user) return fail(401, { error: 'Authentication required.' });
+		if (!platform?.env?.DB) return fail(503, { error: 'Database binding unavailable.' });
+
+		const db = getDb(platform.env.DB);
+		const engagement = await db.query.engagements.findFirst({
+			where: eq(engagements.id, params.engagementId),
+			with: { policies: true }
+		});
+		if (!engagement) return fail(404, { error: 'Engagement not found.' });
+		if (!canAccessOrganization(locals.user, engagement.organizationId)) {
+			return fail(403, { error: 'Forbidden.' });
+		}
+
+		const formData = await request.formData();
+		const documentId = formData.get('documentId')?.toString() || '';
+		if (!documentId) return fail(400, { error: 'Missing loss run documentId.' });
+
+		const doc = await db.query.engagementDocuments.findFirst({
+			where: eq(engagementDocuments.id, documentId)
+		});
+		if (!doc || doc.engagementId !== engagement.id) {
+			return fail(404, { error: 'Document not found in this engagement.' });
+		}
+
+		if (!platform.env.DOCUMENTS_BUCKET) {
+			return fail(503, { error: 'Cloudflare R2 bucket (DOCUMENTS_BUCKET) is not bound.' });
+		}
+
+		const obj = await platform.env.DOCUMENTS_BUCKET.get(doc.blobKey);
+		if (!obj) return fail(404, { error: 'Loss run file not found in R2 storage.' });
+
+		const bytes = new Uint8Array(await obj.arrayBuffer());
+		const runId = crypto.randomUUID();
+		const now = new Date().toISOString();
+
+		await db.insert(agentRuns).values({
+			id: runId,
+			engagementId: engagement.id,
+			workflowType: 'claims_normalization',
+			status: 'Running',
+			triggeredByUserId: locals.user.id,
+			startedAt: now
+		});
+
+		try {
+			const res = await runClaimsAnalysisAgent({
+				db,
+				env: platform.env,
+				runId,
+				engagementId: engagement.id,
+				bytes,
+				fileName: doc.fileName,
+				mimeType: doc.fileType
+			});
+
+			const lossRunId = crypto.randomUUID();
+			const totalIncurred = res.claims.reduce((acc, c) => acc + (c.incurredLoss || 0), 0);
+
+			await db.insert(lossRuns).values({
+				id: lossRunId,
+				engagementId: engagement.id,
+				sourceDocumentId: doc.id,
+				carrierName: res.carrierName,
+				valuationDate: res.valuationDate,
+				policyPeriodStart: res.policyPeriodStart,
+				policyPeriodEnd: res.policyPeriodEnd,
+				lineOfBusiness: res.lineOfBusiness,
+				claimCount: res.claims.length,
+				totalIncurred,
+				dataQualityNotes: res.dataQualityNotes,
+				createdAt: now
+			});
+
+			for (const c of res.claims) {
+				await db.insert(claims).values({
+					id: crypto.randomUUID(),
+					lossRunId,
+					engagementId: engagement.id,
+					sourceDocumentId: doc.id,
+					sourcePageRef: c.sourcePageRef || null,
+					claimNumber: c.claimNumber || null,
+					policyYear: c.policyYear ?? null,
+					lossDate: c.lossDate || null,
+					reportDate: c.reportDate || null,
+					lineOfBusiness: c.lineOfBusiness,
+					claimStatus: c.claimStatus,
+					paidLoss: c.paidLoss,
+					outstandingReserve: c.outstandingReserve,
+					lae: c.lae,
+					incurredLoss: c.incurredLoss,
+					recoveries: c.recoveries,
+					deductibleAmount: c.deductibleAmount ?? null,
+					exposureBasis: c.exposureBasis || null,
+					description: c.description || null,
+					verificationStatus: 'VERIFIED_PROVISION'
+				});
+			}
+
+			// Recompute deterministic snapshot across ALL normalized claims in the engagement
+			const allClaims = await db.query.claims.findMany({
+				where: eq(claims.engagementId, engagement.id)
+			});
+
+			const totalAnnualPremium = (engagement.policies || []).reduce(
+				(acc, p) => acc + (p.annualPremium || 0),
+				0
+			);
+
+			const analytics = computeDeterministicClaimsAnalytics(
+				allClaims.map((c) => ({
+					claimNumber: c.claimNumber,
+					policyYear: c.policyYear,
+					lossDate: c.lossDate,
+					reportDate: c.reportDate,
+					lineOfBusiness: c.lineOfBusiness,
+					claimStatus: c.claimStatus as 'Open' | 'Closed' | 'Reopened' | 'Unknown',
+					paidLoss: c.paidLoss,
+					outstandingReserve: c.outstandingReserve,
+					lae: c.lae,
+					incurredLoss: c.incurredLoss,
+					recoveries: c.recoveries,
+					deductibleAmount: c.deductibleAmount,
+					exposureBasis: c.exposureBasis,
+					description: c.description,
+					sourcePageRef: c.sourcePageRef
+				})),
+				{ annualPremium: totalAnnualPremium > 0 ? totalAnnualPremium : null }
+			);
+
+			await db.insert(claimsAnalysisSnapshots).values({
+				id: crypto.randomUUID(),
+				engagementId: engagement.id,
+				engineVersion: analytics.engineVersion,
+				totalClaims: analytics.totalClaims,
+				openClaims: analytics.openClaims,
+				totalPaid: analytics.totalPaid,
+				totalReserve: analytics.totalReserve,
+				totalLae: analytics.totalLae,
+				totalIncurred: analytics.totalIncurred,
+				averageSeverity: analytics.averageSeverity,
+				medianSeverity: analytics.medianSeverity,
+				largestClaim: analytics.largestClaim,
+				largeLossCount: analytics.largeLossCount,
+				largeLossThreshold: analytics.largeLossThreshold,
+				top3ConcentrationPct: analytics.top3ConcentrationPct,
+				historicalLossRatio: analytics.historicalLossRatio,
+				yearsAnalyzed: analytics.yearsAnalyzed,
+				credibilityLevel: analytics.credibilityLevel,
+				metricsJson: JSON.stringify(analytics),
+				createdAt: now
+			});
+
+			await db
+				.update(engagementDocuments)
+				.set({ parseStatus: 'Parsed', extractedSummary: res.dataQualityNotes })
+				.where(eq(engagementDocuments.id, doc.id));
+
+			await db
+				.update(agentRuns)
+				.set({
+					status: 'Completed',
+					summary: `Normalized ${res.claims.length} claims via ${res.modelUsed}`,
+					completedAt: new Date().toISOString()
+				})
+				.where(eq(agentRuns.id, runId));
+
+			await db
+				.update(engagements)
+				.set({ status: 'ClaimsAnalysis', updatedAt: now })
+				.where(eq(engagements.id, engagement.id));
+
+			return {
+				claimsSuccess: true,
+				claimsNormalized: res.claims.length,
+				claimsMethod: res.modelUsed
+			};
+		} catch (err: any) {
+			await db
+				.update(agentRuns)
+				.set({
+					status: 'Failed',
+					summary: err?.message || 'Claims normalization failed',
+					completedAt: new Date().toISOString()
+				})
+				.where(eq(agentRuns.id, runId));
+			return fail(502, { error: err?.message || 'Claims normalization failed.' });
+		}
+	},
+
+	runSuitability: async ({ params, platform, locals }) => {
+		if (!locals.user) return fail(401, { error: 'Authentication required.' });
+		if (!platform?.env?.DB) return fail(503, { error: 'Database binding unavailable.' });
+
+		const db = getDb(platform.env.DB);
+		const engagement = await db.query.engagements.findFirst({
+			where: eq(engagements.id, params.engagementId),
+			with: {
+				client: true,
+				policies: { with: { coverages: true, provisions: true } },
+				claimsSnapshots: { orderBy: [desc(claimsAnalysisSnapshots.createdAt)], limit: 1 },
+				missingInfoRequests: true
+			}
+		});
+		if (!engagement) return fail(404, { error: 'Engagement not found.' });
+		if (!canAccessOrganization(locals.user, engagement.organizationId)) {
+			return fail(403, { error: 'Forbidden.' });
+		}
+
+		const runId = crypto.randomUUID();
+		const now = new Date().toISOString();
+
+		await db.insert(agentRuns).values({
+			id: runId,
+			engagementId: engagement.id,
+			workflowType: 'preliminary_suitability',
+			status: 'Running',
+			triggeredByUserId: locals.user.id,
+			startedAt: now
+		});
+
+		try {
+			const latestSnapshot = engagement.claimsSnapshots?.[0];
+			const clientContext = {
+				client: {
+					name: engagement.client?.name,
+					industrySlug: engagement.client?.industrySlug,
+					jurisdiction: engagement.client?.jurisdiction
+				},
+				insuranceProgram: (engagement.policies || []).map((p) => ({
+					carrierName: p.carrierName,
+					lineOfBusiness: p.lineOfBusiness,
+					annualPremium: p.annualPremium,
+					coverageTrigger: p.coverageTrigger,
+					verificationStatus: p.verificationStatus,
+					coverages: (p.coverages || []).map((c) => ({
+						coverageName: c.coverageName,
+						limitAmount: c.limitAmount,
+						deductibleAmount: c.deductibleAmount,
+						sirAmount: c.sirAmount,
+						aggregateLimit: c.aggregateLimit
+					})),
+					keyProvisions: (p.provisions || []).map((pr) => ({
+						type: pr.provisionType,
+						title: pr.title,
+						severity: pr.impactSeverity
+					}))
+				})),
+				deterministicClaimsAnalytics: latestSnapshot
+					? JSON.parse(latestSnapshot.metricsJson)
+					: { note: 'No loss runs normalized yet.' },
+				openMissingInfoCount: (engagement.missingInfoRequests || []).filter((r) => r.status === 'Open').length
+			};
+
+			const { structuring, lead } = await runPreliminarySuitabilityOrchestration({
+				db,
+				env: platform.env,
+				runId,
+				engagementId: engagement.id,
+				clientContext
+			});
+
+			for (const layer of lead.data.riskLayerAssessments || []) {
+				await db.insert(riskLayerAssessments).values({
+					id: crypto.randomUUID(),
+					engagementId: engagement.id,
+					runId,
+					lineOfBusiness: layer.lineOfBusiness,
+					proposedLayerDescription: layer.proposedLayerDescription,
+					attachmentPoint: layer.attachmentPoint,
+					layerLimit: layer.layerLimit,
+					aggregateCapNote: layer.aggregateCapNote,
+					suitabilityCategory: layer.suitabilityCategory,
+					recommendedStructureHint: layer.recommendedStructureHint,
+					rationale: layer.rationale,
+					keyRisks: layer.keyRisks,
+					missingDataFlags: layer.missingDataFlags,
+					confidence: layer.confidence,
+					createdAt: now
+				});
+			}
+
+			await db.insert(suitabilityDecisions).values({
+				id: crypto.randomUUID(),
+				engagementId: engagement.id,
+				runId,
+				overallRecommendation: lead.data.overallRecommendation,
+				executiveSummary: lead.data.executiveSummary,
+				structureComparisonNotes: lead.data.structureComparisonNotes,
+				keyAssumptionsJson: JSON.stringify(lead.data.keyAssumptions || []),
+				unresolvedIssuesJson: JSON.stringify(lead.data.unresolvedIssues || []),
+				decisionStatus: 'PENDING',
+				createdAt: now
+			});
+
+			await db
+				.update(agentRuns)
+				.set({
+					status: 'Completed',
+					summary: `Structuring (${structuring.config.model}) -> Lead Consultant (${lead.config.model})`,
+					completedAt: new Date().toISOString()
+				})
+				.where(eq(agentRuns.id, runId));
+
+			await db
+				.update(engagements)
+				.set({ status: 'SuitabilityReview', updatedAt: now })
+				.where(eq(engagements.id, engagement.id));
+
+			return {
+				suitabilitySuccess: true,
+				leadModel: `${lead.config.provider}/${lead.config.model}`,
+				structuringModel: `${structuring.config.provider}/${structuring.config.model}`,
+				layersEvaluated: lead.data.riskLayerAssessments.length
+			};
+		} catch (err: any) {
+			await db
+				.update(agentRuns)
+				.set({
+					status: 'Failed',
+					summary: err?.message || 'Suitability orchestration failed',
+					completedAt: new Date().toISOString()
+				})
+				.where(eq(agentRuns.id, runId));
+			return fail(502, { error: err?.message || 'Suitability orchestration failed.' });
+		}
+	},
+
+	recordDecisionGate: async ({ request, params, platform, locals }) => {
+		if (!locals.user) return fail(401, { error: 'Authentication required.' });
+		if (!platform?.env?.DB) return fail(503, { error: 'Database binding unavailable.' });
+
+		const db = getDb(platform.env.DB);
+		const engagement = await db.query.engagements.findFirst({
+			where: eq(engagements.id, params.engagementId)
+		});
+		if (!engagement) return fail(404, { error: 'Engagement not found.' });
+		if (!canAccessOrganization(locals.user, engagement.organizationId)) {
+			return fail(403, { error: 'Forbidden.' });
+		}
+
+		const formData = await request.formData();
+		const decisionId = formData.get('decisionId')?.toString() || '';
+		const rawStatus = formData.get('decisionStatus')?.toString() || '';
+		const decisionRationale = formData.get('decisionRationale')?.toString().trim() || null;
+
+		if (!decisionId || !(DECISION_GATE_STATUSES as readonly string[]).includes(rawStatus)) {
+			return fail(400, { error: 'Invalid decision gate parameters.' });
+		}
+
+		const decisionStatus = rawStatus as DecisionGateStatus;
+		const now = new Date().toISOString();
+
+		await db
+			.update(suitabilityDecisions)
+			.set({
+				decisionStatus,
+				decisionRationale,
+				decidedByUserId: locals.user.id,
+				decidedAt: now
+			})
+			.where(eq(suitabilityDecisions.id, decisionId));
+
+		const nextEngagementStatus =
+			decisionStatus === 'PROCEED_TO_FEASIBILITY'
+				? 'FeasibilityStudy'
+				: decisionStatus === 'NOT_APPROPRIATE'
+					? 'Closed'
+					: 'SuitabilityReview';
+
+		await db
+			.update(engagements)
+			.set({ status: nextEngagementStatus, updatedAt: now })
+			.where(eq(engagements.id, engagement.id));
+
+		await db.insert(auditLogs).values({
+			id: crypto.randomUUID(),
+			userId: locals.user.id,
+			action: 'SUITABILITY_DECISION_GATE_RECORDED',
+			targetEntity: `Engagement:${engagement.id}`,
+			details: JSON.stringify({ decisionId, decisionStatus, decisionRationale }),
+			timestamp: now
+		});
+
+		return { decisionRecorded: decisionStatus };
 	}
 };

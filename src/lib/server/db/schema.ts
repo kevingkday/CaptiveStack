@@ -91,6 +91,23 @@ export const PROVISION_TYPES = [
 ] as const;
 export type ProvisionType = (typeof PROVISION_TYPES)[number];
 
+// Phase 2: Suitability & Decision Gate Enums
+export const SUITABILITY_CATEGORIES = [
+	'SUITABLE',
+	'PARTIAL',
+	'TRADITIONAL',
+	'INSUFFICIENT_INFO'
+] as const;
+export type SuitabilityCategory = (typeof SUITABILITY_CATEGORIES)[number];
+
+export const DECISION_GATE_STATUSES = [
+	'PENDING',
+	'PROCEED_TO_FEASIBILITY',
+	'REQUEST_MORE_INFO',
+	'NOT_APPROPRIATE'
+] as const;
+export type DecisionGateStatus = (typeof DECISION_GATE_STATUSES)[number];
+
 // Feasibility Statuses
 export const FEASIBILITY_STATUSES = ['Draft', 'Submitted', 'UnderReview', 'Approved', 'Rejected'] as const;
 export type FeasibilityStatus = (typeof FEASIBILITY_STATUSES)[number];
@@ -591,6 +608,195 @@ export const modelUsageLogs = sqliteTable('model_usage_logs', {
 });
 
 // ==========================================
+// 11. Phase 2: Independent Agent Configs, Runs, Claims & Suitability
+// ==========================================
+export const agentConfigs = sqliteTable('agent_configs', {
+	agentId: text('agent_id').primaryKey(),
+	enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
+	provider: text('provider').notNull().default('openai'),
+	model: text('model').notNull(),
+	reasoningEffort: text('reasoning_effort'), // 'low' | 'medium' | 'high' | null
+	systemPromptOverride: text('system_prompt_override'),
+	promptVersion: text('prompt_version').notNull().default('v1'),
+	notes: text('notes'),
+	updatedByUserId: text('updated_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const agentRuns = sqliteTable('agent_runs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	workflowType: text('workflow_type').notNull(), // 'program_extraction' | 'claims_normalization' | 'preliminary_suitability' | 'full_feasibility'
+	status: text('status').notNull().default('Running'), // 'Running' | 'Completed' | 'Failed' | 'Paused'
+	triggeredByUserId: text('triggered_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	summary: text('summary'),
+	startedAt: text('started_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	completedAt: text('completed_at')
+});
+
+export const agentTasks = sqliteTable('agent_tasks', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	runId: text('run_id')
+		.notNull()
+		.references(() => agentRuns.id, { onDelete: 'cascade' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	agentId: text('agent_id').notNull(),
+	provider: text('provider').notNull(),
+	model: text('model').notNull(),
+	promptVersion: text('prompt_version').notNull().default('v1'),
+	status: text('status').notNull().default('Running'), // 'Running' | 'Completed' | 'Failed'
+	inputTokens: integer('input_tokens').notNull().default(0),
+	outputTokens: integer('output_tokens').notNull().default(0),
+	latencyMs: integer('latency_ms').notNull().default(0),
+	outputJson: text('output_json'),
+	errorMessage: text('error_message'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const lossRuns = sqliteTable('loss_runs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, { onDelete: 'set null' }),
+	carrierName: text('carrier_name'),
+	valuationDate: text('valuation_date'),
+	policyPeriodStart: text('policy_period_start'),
+	policyPeriodEnd: text('policy_period_end'),
+	lineOfBusiness: text('line_of_business'),
+	claimCount: integer('claim_count').notNull().default(0),
+	totalIncurred: real('total_incurred').notNull().default(0),
+	dataQualityNotes: text('data_quality_notes'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const claims = sqliteTable('claims', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	lossRunId: text('loss_run_id')
+		.notNull()
+		.references(() => lossRuns.id, { onDelete: 'cascade' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, { onDelete: 'set null' }),
+	sourcePageRef: text('source_page_ref'),
+	claimNumber: text('claim_number'),
+	policyYear: integer('policy_year'),
+	lossDate: text('loss_date'),
+	reportDate: text('report_date'),
+	lineOfBusiness: text('line_of_business').notNull().default('Unknown'),
+	claimStatus: text('claim_status').notNull().default('Unknown'), // 'Open' | 'Closed' | 'Reopened' | 'Unknown'
+	paidLoss: real('paid_loss').notNull().default(0),
+	outstandingReserve: real('outstanding_reserve').notNull().default(0),
+	lae: real('lae').notNull().default(0),
+	incurredLoss: real('incurred_loss').notNull().default(0),
+	recoveries: real('recoveries').notNull().default(0),
+	deductibleAmount: real('deductible_amount'),
+	exposureBasis: text('exposure_basis'),
+	description: text('description'),
+	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
+		.notNull()
+		.default('VERIFIED_PROVISION')
+});
+
+export const claimsAnalysisSnapshots = sqliteTable('claims_analysis_snapshots', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	engineVersion: text('engine_version').notNull().default('deterministic-claims-v1'),
+	totalClaims: integer('total_claims').notNull().default(0),
+	openClaims: integer('open_claims').notNull().default(0),
+	totalPaid: real('total_paid').notNull().default(0),
+	totalReserve: real('total_reserve').notNull().default(0),
+	totalLae: real('total_lae').notNull().default(0),
+	totalIncurred: real('total_incurred').notNull().default(0),
+	averageSeverity: real('average_severity').notNull().default(0),
+	medianSeverity: real('median_severity').notNull().default(0),
+	largestClaim: real('largest_claim').notNull().default(0),
+	largeLossCount: integer('large_loss_count').notNull().default(0),
+	largeLossThreshold: real('large_loss_threshold').notNull().default(100000),
+	top3ConcentrationPct: real('top3_concentration_pct').notNull().default(0),
+	historicalLossRatio: real('historical_loss_ratio'),
+	yearsAnalyzed: integer('years_analyzed').notNull().default(0),
+	credibilityLevel: text('credibility_level').notNull().default('Low'), // 'Low' | 'Moderate' | 'High'
+	metricsJson: text('metrics_json').notNull(),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const riskLayerAssessments = sqliteTable('risk_layer_assessments', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	runId: text('run_id').references(() => agentRuns.id, { onDelete: 'set null' }),
+	lineOfBusiness: text('line_of_business').notNull(),
+	proposedLayerDescription: text('proposed_layer_description').notNull(), // e.g., "$25k - $250k per occurrence"
+	attachmentPoint: real('attachment_point'),
+	layerLimit: real('layer_limit'),
+	aggregateCapNote: text('aggregate_cap_note'),
+	suitabilityCategory: text('suitability_category', { enum: SUITABILITY_CATEGORIES }).notNull(),
+	recommendedStructureHint: text('recommended_structure_hint'), // e.g., "Group Captive", "Higher Deductible", "Traditional"
+	rationale: text('rationale').notNull(),
+	keyRisks: text('key_risks'),
+	missingDataFlags: text('missing_data_flags'),
+	confidence: real('confidence').notNull().default(0.75),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const suitabilityDecisions = sqliteTable('suitability_decisions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	runId: text('run_id').references(() => agentRuns.id, { onDelete: 'set null' }),
+	overallRecommendation: text('overall_recommendation', { enum: SUITABILITY_CATEGORIES }).notNull(),
+	executiveSummary: text('executive_summary').notNull(),
+	structureComparisonNotes: text('structure_comparison_notes'),
+	keyAssumptionsJson: text('key_assumptions_json'),
+	unresolvedIssuesJson: text('unresolved_issues_json'),
+	decisionStatus: text('decision_status', { enum: DECISION_GATE_STATUSES })
+		.notNull()
+		.default('PENDING'),
+	decisionRationale: text('decision_rationale'),
+	decidedByUserId: text('decided_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	decidedAt: text('decided_at'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
 // Relations Definitions
 // ==========================================
 export const usersRelations = relations(users, ({ many }) => ({
@@ -700,7 +906,13 @@ export const engagementsRelations = relations(engagements, ({ one, many }) => ({
 	policies: many(insurancePolicies),
 	coverages: many(policyCoverages),
 	provisions: many(policyProvisions),
-	missingInfoRequests: many(missingInfoRequests)
+	missingInfoRequests: many(missingInfoRequests),
+	lossRuns: many(lossRuns),
+	claims: many(claims),
+	claimsSnapshots: many(claimsAnalysisSnapshots),
+	riskLayerAssessments: many(riskLayerAssessments),
+	suitabilityDecisions: many(suitabilityDecisions),
+	agentRuns: many(agentRuns)
 }));
 
 export const insurancePoliciesRelations = relations(insurancePolicies, ({ one, many }) => ({
@@ -752,3 +964,12 @@ export type NewMissingInfoRequest = typeof missingInfoRequests.$inferInsert;
 
 export type ModelUsageLog = typeof modelUsageLogs.$inferSelect;
 export type NewModelUsageLog = typeof modelUsageLogs.$inferInsert;
+
+export type AgentConfigRow = typeof agentConfigs.$inferSelect;
+export type AgentRun = typeof agentRuns.$inferSelect;
+export type AgentTask = typeof agentTasks.$inferSelect;
+export type LossRun = typeof lossRuns.$inferSelect;
+export type ClaimRecord = typeof claims.$inferSelect;
+export type ClaimsAnalysisSnapshot = typeof claimsAnalysisSnapshots.$inferSelect;
+export type RiskLayerAssessment = typeof riskLayerAssessments.$inferSelect;
+export type SuitabilityDecision = typeof suitabilityDecisions.$inferSelect;
