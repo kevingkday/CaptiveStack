@@ -74,7 +74,7 @@
 		<section class="space-y-2">
 			<h2 class="text-lg font-bold text-slate-900">7. Contact</h2>
 			<p>
-				For privacy inquiries, data access requests, or security disclosures, contact us at <a href="mailto:kevin@oceanfallsinsurance.com" class="text-blue-600 hover:underline font-medium">kevin@oceanfallsinsurance.com</a>.
+				For privacy inquiries, data access requests, or security disclosures, contact us at <a href="mailto:privacy@oceanfallsinsurance.com" class="text-blue-600 hover:underline font-medium">privacy@oceanfallsinsurance.com</a>.
 			</p>
 		</section>
 	</div>

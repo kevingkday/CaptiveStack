@@ -64,7 +64,7 @@
 		<section class="space-y-2">
 			<h2 class="text-lg font-bold text-slate-900">6. Changes &amp; Contact</h2>
 			<p>
-				We may update these Terms of Service from time to time by posting a revised effective date on this page. Questions regarding these Terms may be directed to <a href="mailto:kevin@oceanfallsinsurance.com" class="text-blue-600 hover:underline font-medium">kevin@oceanfallsinsurance.com</a>.
+				We may update these Terms of Service from time to time by posting a revised effective date on this page. Questions regarding these Terms may be directed to <a href="mailto:terms@oceanfallsinsurance.com" class="text-blue-600 hover:underline font-medium">terms@oceanfallsinsurance.com</a>.
 			</p>
 		</section>
 	</div>
