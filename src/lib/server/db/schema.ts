@@ -48,6 +48,49 @@ export const ORGANIZATION_TYPES = [
 ] as const;
 export type OrganizationType = (typeof ORGANIZATION_TYPES)[number];
 
+// Phase 1: Engagement & Program Analysis Enums
+export const ENGAGEMENT_STATUSES = [
+	'Intake',
+	'ProgramAnalysis',
+	'ClaimsAnalysis',
+	'SuitabilityReview',
+	'FeasibilityStudy',
+	'ProfessionalReview',
+	'Closed'
+] as const;
+export type EngagementStatus = (typeof ENGAGEMENT_STATUSES)[number];
+
+export const DOCUMENT_CATEGORIES = [
+	'policy',
+	'endorsement',
+	'loss_run',
+	'premium_history',
+	'quotation',
+	'financial_statement',
+	'exposure_schedule',
+	'risk_management',
+	'captive_agreement',
+	'other'
+] as const;
+export type DocumentCategory = (typeof DOCUMENT_CATEGORIES)[number];
+
+export const VERIFICATION_STATUSES = [
+	'VERIFIED_PROVISION',
+	'AI_INTERPRETATION',
+	'NEEDS_BROKER_REVIEW'
+] as const;
+export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
+
+export const PROVISION_TYPES = [
+	'Exclusion',
+	'Endorsement',
+	'ClaimsReporting',
+	'RiskFinancing',
+	'Gap',
+	'Overlap'
+] as const;
+export type ProvisionType = (typeof PROVISION_TYPES)[number];
+
 // Feasibility Statuses
 export const FEASIBILITY_STATUSES = ['Draft', 'Submitted', 'UnderReview', 'Approved', 'Rejected'] as const;
 export type FeasibilityStatus = (typeof FEASIBILITY_STATUSES)[number];
@@ -376,6 +419,178 @@ export const auditLogs = sqliteTable('audit_logs', {
 });
 
 // ==========================================
+// 10. Phase 1: Clients, Engagements & Insurance Program Analysis
+// ==========================================
+export const clients = sqliteTable('clients', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
+	name: text('name').notNull(),
+	industrySlug: text('industry_slug').notNull().default('other'),
+	jurisdiction: text('jurisdiction').notNull().default('OTHER'),
+	primaryContactName: text('primary_contact_name'),
+	primaryContactEmail: text('primary_contact_email'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const engagements = sqliteTable('engagements', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
+	clientId: text('client_id')
+		.notNull()
+		.references(() => clients.id, { onDelete: 'cascade' }),
+	title: text('title').notNull(),
+	status: text('status', { enum: ENGAGEMENT_STATUSES }).notNull().default('Intake'),
+	leadConsultantUserId: text('lead_consultant_user_id').references(() => users.id, { onDelete: 'set null' }),
+	summaryNotes: text('summary_notes'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const engagementDocuments = sqliteTable('engagement_documents', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	documentRecordId: text('document_record_id').references(() => documentRecords.id, { onDelete: 'set null' }),
+	documentCategory: text('document_category', { enum: DOCUMENT_CATEGORIES }).notNull().default('policy'),
+	fileName: text('file_name').notNull(),
+	fileType: text('file_type').notNull(),
+	blobKey: text('blob_key').notNull(),
+	pageCount: integer('page_count'),
+	parseStatus: text('parse_status').notNull().default('Pending'), // 'Pending' | 'Parsed' | 'Failed'
+	extractedSummary: text('extracted_summary'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const insurancePolicies = sqliteTable('insurance_policies', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, { onDelete: 'set null' }),
+	sourcePageRef: text('source_page_ref'),
+	carrierName: text('carrier_name').notNull(),
+	policyNumber: text('policy_number'),
+	lineOfBusiness: text('line_of_business').notNull(),
+	policyPeriodStart: text('policy_period_start'),
+	policyPeriodEnd: text('policy_period_end'),
+	annualPremium: real('annual_premium'),
+	currency: text('currency').notNull().default('USD'),
+	coverageTrigger: text('coverage_trigger').notNull().default('Unknown'), // 'Occurrence' | 'ClaimsMade' | 'Unknown'
+	namedInsuredsJson: text('named_insureds_json'),
+	exposuresJson: text('exposures_json'),
+	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
+		.notNull()
+		.default('AI_INTERPRETATION'),
+	confidence: real('confidence').notNull().default(0.8),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const policyCoverages = sqliteTable('policy_coverages', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	policyId: text('policy_id')
+		.notNull()
+		.references(() => insurancePolicies.id, { onDelete: 'cascade' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, { onDelete: 'set null' }),
+	sourcePageRef: text('source_page_ref'),
+	coverageName: text('coverage_name').notNull(),
+	limitAmount: real('limit_amount'),
+	sublimitAmount: real('sublimit_amount'),
+	deductibleAmount: real('deductible_amount'),
+	sirAmount: real('sir_amount'),
+	aggregateLimit: real('aggregate_limit'),
+	retentionNotes: text('retention_notes'),
+	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
+		.notNull()
+		.default('AI_INTERPRETATION'),
+	sourceExcerpt: text('source_excerpt')
+});
+
+export const policyProvisions = sqliteTable('policy_provisions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	policyId: text('policy_id').references(() => insurancePolicies.id, { onDelete: 'cascade' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, { onDelete: 'set null' }),
+	sourcePageRef: text('source_page_ref'),
+	provisionType: text('provision_type', { enum: PROVISION_TYPES }).notNull(),
+	title: text('title').notNull(),
+	summary: text('summary').notNull(),
+	impactSeverity: text('impact_severity').notNull().default('Medium'), // 'High' | 'Medium' | 'Low'
+	requiresBrokerReview: integer('requires_broker_review', { mode: 'boolean' }).notNull().default(false),
+	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
+		.notNull()
+		.default('AI_INTERPRETATION'),
+	sourceExcerpt: text('source_excerpt')
+});
+
+export const missingInfoRequests = sqliteTable('missing_info_requests', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	category: text('category').notNull(),
+	question: text('question').notNull(),
+	rationale: text('rationale').notNull(),
+	priority: text('priority').notNull().default('Required'), // 'Required' | 'Recommended' | 'Optional'
+	status: text('status').notNull().default('Open'), // 'Open' | 'Answered' | 'Dismissed'
+	clientResponse: text('client_response'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	resolvedAt: text('resolved_at')
+});
+
+export const modelUsageLogs = sqliteTable('model_usage_logs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id').references(() => engagements.id, { onDelete: 'set null' }),
+	provider: text('provider').notNull(),
+	model: text('model').notNull(),
+	taskType: text('task_type').notNull(),
+	inputTokens: integer('input_tokens').notNull().default(0),
+	outputTokens: integer('output_tokens').notNull().default(0),
+	latencyMs: integer('latency_ms').notNull().default(0),
+	status: text('status').notNull().default('Success'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
 // Relations Definitions
 // ==========================================
 export const usersRelations = relations(users, ({ many }) => ({
@@ -472,5 +687,68 @@ export type NewDocumentExtraction = typeof documentExtractions.$inferInsert;
 export type Organization = typeof organizations.$inferSelect;
 export type NewOrganization = typeof organizations.$inferInsert;
 
+export const clientsRelations = relations(clients, ({ many }) => ({
+	engagements: many(engagements)
+}));
+
+export const engagementsRelations = relations(engagements, ({ one, many }) => ({
+	client: one(clients, {
+		fields: [engagements.clientId],
+		references: [clients.id]
+	}),
+	documents: many(engagementDocuments),
+	policies: many(insurancePolicies),
+	coverages: many(policyCoverages),
+	provisions: many(policyProvisions),
+	missingInfoRequests: many(missingInfoRequests)
+}));
+
+export const insurancePoliciesRelations = relations(insurancePolicies, ({ one, many }) => ({
+	engagement: one(engagements, {
+		fields: [insurancePolicies.engagementId],
+		references: [engagements.id]
+	}),
+	coverages: many(policyCoverages),
+	provisions: many(policyProvisions)
+}));
+
+export const policyCoveragesRelations = relations(policyCoverages, ({ one }) => ({
+	policy: one(insurancePolicies, {
+		fields: [policyCoverages.policyId],
+		references: [insurancePolicies.id]
+	})
+}));
+
+export const policyProvisionsRelations = relations(policyProvisions, ({ one }) => ({
+	policy: one(insurancePolicies, {
+		fields: [policyProvisions.policyId],
+		references: [insurancePolicies.id]
+	})
+}));
+
 export type OrganizationMembership = typeof organizationMemberships.$inferSelect;
 export type NewOrganizationMembership = typeof organizationMemberships.$inferInsert;
+
+export type Client = typeof clients.$inferSelect;
+export type NewClient = typeof clients.$inferInsert;
+
+export type Engagement = typeof engagements.$inferSelect;
+export type NewEngagement = typeof engagements.$inferInsert;
+
+export type EngagementDocument = typeof engagementDocuments.$inferSelect;
+export type NewEngagementDocument = typeof engagementDocuments.$inferInsert;
+
+export type InsurancePolicy = typeof insurancePolicies.$inferSelect;
+export type NewInsurancePolicy = typeof insurancePolicies.$inferInsert;
+
+export type PolicyCoverage = typeof policyCoverages.$inferSelect;
+export type NewPolicyCoverage = typeof policyCoverages.$inferInsert;
+
+export type PolicyProvision = typeof policyProvisions.$inferSelect;
+export type NewPolicyProvision = typeof policyProvisions.$inferInsert;
+
+export type MissingInfoRequest = typeof missingInfoRequests.$inferSelect;
+export type NewMissingInfoRequest = typeof missingInfoRequests.$inferInsert;
+
+export type ModelUsageLog = typeof modelUsageLogs.$inferSelect;
+export type NewModelUsageLog = typeof modelUsageLogs.$inferInsert;

@@ -61,7 +61,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	// RBAC Route Protection Guards
 	const pathname = event.url.pathname;
-	const protectedPrefixes = ['/portal', '/admin', '/association', '/review'];
+	const protectedPrefixes = ['/portal', '/admin', '/association', '/review', '/workspace'];
 	const isProtected = protectedPrefixes.some((p) => pathname.startsWith(p));
 
 	if (isProtected) {

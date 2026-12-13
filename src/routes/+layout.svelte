@@ -131,6 +131,12 @@
 				<!-- Header Right Actions & Identity -->
 				<div class="hidden sm:flex items-center space-x-2.5 shrink-0">
 					{#if data?.currentUser}
+						<a
+							href="/workspace"
+							class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition-colors shadow-2xs"
+						>
+							Client Workspace
+						</a>
 						{#if data.currentUser.role === 'Admin' || data.currentUser.role === 'CaptiveStackAdministrator'}
 							<a
 								href="/admin/leads"

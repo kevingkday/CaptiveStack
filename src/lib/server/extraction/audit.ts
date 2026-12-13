@@ -9,6 +9,10 @@ import {
 	type JurisdictionCode
 } from '$lib/cohorts';
 import { calculateReadinessScore, type ReadinessScoreResult } from '$lib/readiness/scoring';
+import {
+	runStructuredCompletion,
+	wrapUntrustedDocumentContent
+} from '$lib/server/ai/router';
 
 export interface ExtractedPolicyData {
 	namedInsured: string;
@@ -366,43 +370,18 @@ export async function extractPolicyAndLossRun(options: {
 	const userPrompt = `File name: ${options.fileName} (${options.mimeType})
 Applicant hints: ${JSON.stringify(options.hints || {})}
 
-Document text content:
-${readableText}`;
+${wrapUntrustedDocumentContent(options.fileName, readableText)}`;
 
-	const response = await fetch('https://api.openai.com/v1/chat/completions', {
-		method: 'POST',
-		headers: {
-			'Content-Type': 'application/json',
-			Authorization: `Bearer ${options.openAiApiKey}`
-		},
-		body: JSON.stringify({
-			model: 'gpt-4o-mini',
-			temperature: 0.1,
-			messages: [
-				{ role: 'system', content: systemPrompt },
-				{ role: 'user', content: userPrompt }
-			],
-			response_format: {
-				type: 'json_schema',
-				json_schema: EXTRACTION_JSON_SCHEMA
-			}
-		})
+	const completion = await runStructuredCompletion({
+		taskTier: 'document_extraction',
+		systemPrompt,
+		userPrompt,
+		jsonSchema: EXTRACTION_JSON_SCHEMA,
+		env: { OPENAI_API_KEY: options.openAiApiKey }
 	});
 
-	if (!response.ok) {
-		const errText = await response.text().catch(() => '');
-		throw new Error(`OpenAI extraction failed (${response.status}): ${errText.slice(0, 200)}`);
-	}
-
-	const data: any = await response.json();
-	const content = data?.choices?.[0]?.message?.content;
-	if (!content) {
-		throw new Error('OpenAI returned empty extraction payload');
-	}
-
-	const parsed = JSON.parse(content);
 	return {
-		extracted: normalizeExtractedPayload(parsed),
+		extracted: normalizeExtractedPayload(completion.data),
 		usedAi: true
 	};
 }

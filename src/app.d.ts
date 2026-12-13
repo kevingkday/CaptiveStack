@@ -15,6 +15,11 @@ declare global {
 				AZURE_STORAGE_CONNECTION_STRING?: string;
 				SESSION_SECRET?: string;
 				OPENAI_API_KEY?: string;
+				GEMINI_API_KEY?: string;
+				ANTHROPIC_API_KEY?: string;
+				OLLAMA_BASE_URL?: string;
+				DOC_PARSER_URL?: string;
+				DOC_PARSER_TOKEN?: string;
 				NOTIFICATION_WEBHOOK_URL?: string;
 			};
 			ctx: ExecutionContext;
