@@ -24,7 +24,9 @@ export const load: PageServerLoad = async ({ locals, url, platform }) => {
 	const demoMode = isDemoMode(platform?.env);
 
 	return {
-		redirectTo: url.searchParams.get('redirectTo') || '/portal',
+		redirectTo: url.searchParams.get('redirectTo') || '/workspace',
+		oauthError: url.searchParams.get('oauthError') || null,
+		googleAuthEnabled: Boolean(platform?.env?.GOOGLE_CLIENT_ID && platform?.env?.GOOGLE_CLIENT_SECRET),
 		demoMode,
 		demoPasswordHint: demoMode ? DEMO_PASSWORD_LABEL : null,
 		demoRoles: demoMode ? demoPersonas : []

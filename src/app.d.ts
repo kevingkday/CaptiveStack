@@ -14,6 +14,9 @@ declare global {
 				R2_ENDPOINT?: string;
 				AZURE_STORAGE_CONNECTION_STRING?: string;
 				SESSION_SECRET?: string;
+				GOOGLE_CLIENT_ID?: string;
+				GOOGLE_CLIENT_SECRET?: string;
+				ADMIN_EMAILS?: string;
 				OPENAI_API_KEY?: string;
 				GEMINI_API_KEY?: string;
 				ANTHROPIC_API_KEY?: string;
