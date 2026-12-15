@@ -30,13 +30,16 @@
 
 	// Agent Testing Lab state
 	let labAgentId = $state<string>('actuarial_research');
-	let labDatasetPreset = $state<string>('prize_indemnity');
+	let labDatasetPreset = $state<string>('custom_assignment');
+	let labCustomAssignment = $state<string>('');
+	let labUseAuthorizedTools = $state<boolean>(true);
 	let labProvider = $state<'openai' | 'gemini' | 'ollama'>('openai');
 	let labModel = $state<string>('gpt-6.3-astra');
 	let labReasoning = $state<'low' | 'medium' | 'high'>('high');
 	let labInstructions = $state<string>('');
 	let labInputJson = $state<string>('');
 	let labRunning = $state(false);
+	let labStatusText = $state<string>('');
 	let labResult = $state<any | null>(null);
 	let labError = $state<string | null>(null);
 
@@ -141,7 +144,7 @@
 		if (def && !labInstructions) {
 			labInstructions = def.defaultSystemPrompt;
 		}
-		if (!labInputJson) {
+		if (!labInputJson && labDatasetPreset !== 'custom_assignment' && LAB_PRESETS[labDatasetPreset]) {
 			labInputJson = LAB_PRESETS[labDatasetPreset].json;
 		}
 	});
@@ -194,34 +197,57 @@
 	const versionObjA = $derived(versionsForConfigAgent.find((v) => v.id === compareVersionA));
 	const versionObjB = $derived(versionsForConfigAgent.find((v) => v.id === compareVersionB));
 
+	function monitorLabInGraph() {
+		selectedAgentId = labAgentId;
+		selectedEdgeData = null;
+		activeTab = 'graph';
+		if (!livePolling) toggleLivePolling();
+		refreshGraph(null);
+	}
+
 	async function runIsolatedLabTest() {
 		labRunning = true;
 		labError = null;
 		labResult = null;
+		const isCustom = labDatasetPreset === 'custom_assignment';
+		labStatusText = isCustom
+			? 'Agent is planning authorized research/calculation tools, searching Knowledge Library, SERPAPI, and Firecrawl…'
+			: 'Executing isolated benchmark run…';
+		// Poll live graph events while the agent works so live activity appears in real time
+		const labPoll = setInterval(() => refreshGraph(null), 2500);
 		try {
 			const res = await fetch('/api/admin/control-centre/lab', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					agentId: labAgentId,
-					datasetLabel: LAB_PRESETS[labDatasetPreset]?.label || 'Custom Snapshot',
+					mode: isCustom ? 'custom_assignment' : 'benchmark',
+					customAssignment: isCustom ? labCustomAssignment : undefined,
+					useAuthorizedTools: labUseAuthorizedTools,
+					datasetLabel: isCustom
+						? 'Custom Assignment'
+						: LAB_PRESETS[labDatasetPreset]?.label || 'Custom Snapshot',
 					provider: labProvider,
 					model: labModel,
 					reasoningEffort: labReasoning,
 					draftInstructions: labInstructions,
-					inputSnapshotJson: labInputJson
+					inputSnapshotJson: labInputJson || '{}',
+					engagementId: data.selectedEngagementId
 				})
 			});
 			const body = await res.json();
 			if (!res.ok) {
-				labError = body.error || 'Lab test failed.';
+				labError = body.error || 'Agent execution failed.';
 			} else {
 				labResult = body;
 			}
+			await refreshGraph(null);
 		} catch {
-			labError = 'Network error running lab test.';
+			labError = 'Network error running agent.';
 		} finally {
+			clearInterval(labPoll);
 			labRunning = false;
+			labStatusText = '';
 		}
 	}
 </script>
@@ -641,76 +667,237 @@
 		<!-- ========================================================= -->
 		{#if activeTab === 'lab'}
 			<section class="grid gap-6 lg:grid-cols-2">
-				<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3 text-xs">
-					<h2 class="text-base font-semibold text-slate-900">Isolated Agent Testing Laboratory</h2>
-					<p class="text-slate-500">
-						Test draft prompts and compare local vs. frontier models against synthetic benchmarks without touching active client engagements.
-					</p>
+				<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4 text-xs">
+					<div class="flex flex-wrap items-start justify-between gap-2">
+						<div>
+							<h2 class="text-base font-semibold text-slate-900">Agent Testing Laboratory</h2>
+							<p class="mt-0.5 text-slate-500">
+								Assign a plain-English task or run a synthetic benchmark independently without modifying permanent instructions or active client records.
+							</p>
+						</div>
+						<button
+							type="button"
+							onclick={monitorLabInGraph}
+							class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 font-semibold text-indigo-800 hover:bg-indigo-100"
+						>
+							Monitor in Live Agent Graph
+						</button>
+					</div>
+
 					<div class="grid gap-3 sm:grid-cols-2">
-						<label class="font-medium text-slate-700">Agent to Test
+						<label class="font-medium text-slate-700">Agent
 							<select
 								bind:value={labAgentId}
 								onchange={() => {
 									const def = (data.agentCatalog as Record<string, any>)[labAgentId];
 									if (def) labInstructions = def.defaultSystemPrompt;
 								}}
-								class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
+								class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
 							>
 								{#each data.agentIds as aid}
 									<option value={aid}>{aid}</option>
 								{/each}
 							</select>
 						</label>
-						<label class="font-medium text-slate-700">Benchmark Dataset
+						<label class="font-medium text-slate-700">Benchmark / Mode
 							<select
 								bind:value={labDatasetPreset}
-								onchange={() => (labInputJson = LAB_PRESETS[labDatasetPreset].json)}
-								class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5"
+								onchange={() => {
+									if (labDatasetPreset !== 'custom_assignment' && LAB_PRESETS[labDatasetPreset]) {
+										labInputJson = LAB_PRESETS[labDatasetPreset].json;
+									}
+								}}
+								class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
 							>
+								<option value="custom_assignment">Custom Assignment</option>
 								{#each Object.entries(LAB_PRESETS) as [key, p]}
 									<option value={key}>{p.label}</option>
 								{/each}
 							</select>
 						</label>
-						<label class="font-medium text-slate-700">Provider
-							<select bind:value={labProvider} class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
-								<option value="openai">openai (frontier)</option>
-								<option value="gemini">gemini (frontier)</option>
-								<option value="ollama">ollama (local)</option>
-							</select>
-						</label>
-						<label class="font-medium text-slate-700">Model
-							<input bind:value={labModel} class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-						</label>
 					</div>
-					<label class="block font-medium text-slate-700">Draft System Instructions
-						<textarea bind:value={labInstructions} rows="4" class="mt-1 w-full rounded-lg border border-slate-300 p-2 font-mono text-[11px]"></textarea>
-					</label>
-					<label class="block font-medium text-slate-700">Test Input Snapshot (JSON)
-						<textarea bind:value={labInputJson} rows="5" class="mt-1 w-full rounded-lg border border-slate-300 p-2 font-mono text-[11px]"></textarea>
-					</label>
-					<button
-						type="button"
-						disabled={labRunning}
-						onclick={runIsolatedLabTest}
-						class="w-full rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
-					>
-						{labRunning ? 'Executing Isolated Lab Run…' : 'Run Independent Agent Test'}
-					</button>
+
+					{#if labDatasetPreset === 'custom_assignment'}
+						<div>
+							<label for="labCustomAssignment" class="block text-sm font-semibold text-slate-900">
+								Task / Assignment
+							</label>
+							<p class="mt-0.5 text-[11px] text-slate-500">
+								Enter a plain-English assignment for the selected agent. Kept separate from permanent system instructions.
+							</p>
+							<textarea
+								id="labCustomAssignment"
+								bind:value={labCustomAssignment}
+								rows="6"
+								placeholder="Example: Research current British Columbia captive insurance licensing minimum capital requirements and evaluate whether a $950k premium civil contractor should consider a BC single-parent captive vs. a group captive."
+								class="mt-2 w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed text-slate-900 focus:border-indigo-600 focus:outline-none"
+							></textarea>
+							<label class="mt-2 flex items-center gap-2 text-xs text-slate-700">
+								<input type="checkbox" bind:checked={labUseAuthorizedTools} />
+								Allow agent to use its authorized tools (Insurance Knowledge Library, SERPAPI, Firecrawl, and Python Actuarial Engine)
+							</label>
+						</div>
+					{/if}
+
+					<!-- Collapsible Advanced Settings (Draft Instructions, Model & JSON Input) -->
+					<details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+						<summary class="cursor-pointer font-semibold text-slate-800">
+							Advanced Settings (Model, Draft System Instructions &amp; JSON Input)
+						</summary>
+						<div class="mt-3 space-y-3">
+							<div class="grid gap-3 sm:grid-cols-3">
+								<label class="font-medium text-slate-700">Provider
+									<select bind:value={labProvider} class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5">
+										<option value="openai">openai (frontier)</option>
+										<option value="gemini">gemini (frontier)</option>
+										<option value="ollama">ollama (local)</option>
+									</select>
+								</label>
+								<label class="font-medium text-slate-700">Model
+									<input bind:value={labModel} class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5" />
+								</label>
+								<label class="font-medium text-slate-700">Reasoning
+									<select bind:value={labReasoning} class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5">
+										<option value="low">low</option>
+										<option value="medium">medium</option>
+										<option value="high">high</option>
+									</select>
+								</label>
+							</div>
+							<label class="block font-medium text-slate-700">Draft System Instructions (optional override — does not alter permanent config)
+								<textarea bind:value={labInstructions} rows="4" class="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 font-mono text-[11px]"></textarea>
+							</label>
+							<label class="block font-medium text-slate-700">JSON Input Snapshot {labDatasetPreset === 'custom_assignment' ? '(optional supplemental context)' : '(benchmark input)'}
+								<textarea bind:value={labInputJson} rows="5" class="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 font-mono text-[11px]"></textarea>
+							</label>
+						</div>
+					</details>
+
+					<div class="flex flex-wrap items-center gap-2">
+						<button
+							type="button"
+							disabled={labRunning}
+							onclick={runIsolatedLabTest}
+							class="flex-1 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-800 disabled:opacity-60"
+						>
+							{labRunning ? 'Running Agent…' : 'Run Agent'}
+						</button>
+					</div>
+
 					{#if labError}
-						<p class="rounded-lg bg-rose-50 p-2.5 text-rose-800">{labError}</p>
+						<p class="rounded-lg bg-rose-50 p-3 text-rose-800">{labError}</p>
 					{/if}
 				</div>
 
+				<!-- Live Activity, Tool Calls, Sources & Findings Panel -->
 				<div class="space-y-4">
-					{#if labResult}
-						<div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm text-xs">
-							<div class="flex items-center justify-between">
-								<h3 class="text-sm font-bold text-slate-900">Latest Lab Result ({labResult.evaluation.completenessScore})</h3>
-								<span class="font-mono text-slate-600">{(labResult.durationMs / 1000).toFixed(1)}s · ${labResult.costUsd.toFixed(4)}</span>
+					{#if labRunning}
+						<div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 shadow-sm text-xs">
+							<div class="flex items-center gap-2">
+								<span class="h-2.5 w-2.5 animate-pulse rounded-full bg-blue-600"></span>
+								<h3 class="text-sm font-bold text-blue-950">Live Agent Execution ({labAgentId})</h3>
 							</div>
-							<p class="mt-2 text-slate-700">{labResult.output.summary}</p>
-							<pre class="mt-3 max-h-64 overflow-auto rounded-lg bg-slate-900 p-3 text-[11px] text-slate-100">{JSON.stringify(labResult.output, null, 2)}</pre>
+							<p class="mt-1.5 text-blue-900">{labStatusText}</p>
+							{#if graphEvents.filter((e) => e.fromAgent === labAgentId || e.toAgent === labAgentId).length > 0}
+								<div class="mt-3 space-y-1.5 border-t border-blue-200 pt-3">
+									<p class="font-semibold text-blue-950">Live Events:</p>
+									{#each graphEvents.filter((e) => e.fromAgent === labAgentId || e.toAgent === labAgentId).slice(-5).reverse() as ev}
+										<p class="text-blue-900">• [{ev.eventType}] {ev.summary}</p>
+									{/each}
+								</div>
+							{/if}
+						</div>
+					{/if}
+
+					{#if labResult}
+						<div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm space-y-4 text-xs">
+							<div class="flex flex-wrap items-center justify-between gap-2">
+								<h3 class="text-sm font-bold text-slate-900">
+									Execution Complete ({labResult.evaluation.completenessScore})
+								</h3>
+								<span class="font-mono text-slate-600">
+									{labResult.provider}/{labResult.model} · {(labResult.durationMs / 1000).toFixed(1)}s · ${labResult.costUsd.toFixed(4)}
+								</span>
+							</div>
+
+							<div>
+								<p class="font-semibold text-slate-900">Summary</p>
+								<p class="mt-1 leading-relaxed text-slate-700">{labResult.output.summary}</p>
+							</div>
+
+							{#if labResult.output.statedRationale || labResult.planRationale}
+								<div class="rounded-xl bg-slate-50 p-3">
+									<p class="font-semibold text-slate-900">Decisions &amp; Stated Rationale</p>
+									<p class="mt-1 text-slate-700">{labResult.output.statedRationale || labResult.planRationale}</p>
+								</div>
+							{/if}
+
+							{#if labResult.executedQueries?.length > 0}
+								<div>
+									<p class="font-semibold text-slate-900">Search Queries Executed ({labResult.executedQueries.length})</p>
+									<ul class="mt-1 list-disc space-y-0.5 pl-4 text-slate-700">
+										{#each labResult.executedQueries as q}
+											<li>{q}</li>
+										{/each}
+									</ul>
+								</div>
+							{/if}
+
+							{#if labResult.toolCalls?.length > 0}
+								<div>
+									<p class="font-semibold text-slate-900">Tool Calls &amp; Activity ({labResult.toolCalls.length})</p>
+									<div class="mt-1.5 space-y-1.5">
+										{#each labResult.toolCalls as tc}
+											<div class="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
+												<span class="font-semibold text-slate-900">{tc.step}. {tc.tool}</span>
+												<span class="ml-1.5 rounded px-1.5 py-0.5 text-[10px] font-semibold {tc.status === 'Success' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">{tc.status}</span>
+												<p class="mt-0.5 text-slate-600">{tc.summary}</p>
+											</div>
+										{/each}
+									</div>
+								</div>
+							{/if}
+
+							{#if labResult.retrievedSources?.length > 0}
+								<div>
+									<p class="font-semibold text-slate-900">Retrieved Sources ({labResult.retrievedSources.length})</p>
+									<div class="mt-1.5 space-y-1.5">
+										{#each labResult.retrievedSources as src}
+											<div class="rounded-lg border border-slate-100 bg-slate-50 p-2.5">
+												<div class="flex items-center justify-between gap-2">
+													<a href={src.url} target="_blank" rel="noreferrer" class="font-semibold text-blue-700 hover:underline">
+														{src.title}
+													</a>
+													<span class="rounded bg-slate-200 px-1.5 py-0.5 text-[10px]">{src.sourceType}</span>
+												</div>
+												{#if src.excerpt}
+													<p class="mt-1 text-slate-600">{src.excerpt}</p>
+												{/if}
+											</div>
+										{/each}
+									</div>
+								</div>
+							{/if}
+
+							<div>
+								<p class="font-semibold text-slate-900">Key Findings</p>
+								<ul class="mt-1 list-disc space-y-1 pl-4 text-slate-700">
+									{#each labResult.output.keyFindings || [] as f}
+										<li>{f}</li>
+									{/each}
+								</ul>
+							</div>
+
+							{#if labResult.output.limitations?.length > 0}
+								<div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-amber-950">
+									<p class="font-semibold">Limitations &amp; Caveats</p>
+									<ul class="mt-1 list-disc space-y-0.5 pl-4">
+										{#each labResult.output.limitations as l}
+											<li>{l}</li>
+										{/each}
+									</ul>
+								</div>
+							{/if}
 						</div>
 					{/if}
 
