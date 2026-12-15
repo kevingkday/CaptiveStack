@@ -1,0 +1,953 @@
+{
+  "synthetic_notice": "SYNTHETIC TEST DATA \u2014 FOR BENCHMARKING ONLY (NOT A REAL CLIENT)",
+  "seed": 20261214,
+  "variant": "challenging",
+  "disclaimer": "Synthetic benchmark ground truth verifies data extraction, deterministic math, and evidence alignment. It does NOT constitute a professional insurance or actuarial captive suitability opinion.",
+  "client": {
+    "legal_name": "Pacific Ridge Civil Infrastructure Ltd.",
+    "jurisdiction": "BC",
+    "industry_slug": "contractors",
+    "currency": "CAD",
+    "current_revenue_cad": 85200000,
+    "current_employees": 220,
+    "current_vehicles": 75,
+    "current_equipment_tiv_cad": 18200000
+  },
+  "program_totals": {
+    "policy_count": 7,
+    "current_annual_premium_cad": 952500.0,
+    "total_7yr_earned_premium_cad": 5470500.0,
+    "lines_of_business": [
+      "Commercial General Liability",
+      "Commercial Automobile",
+      "Contractors Equipment",
+      "Commercial Property",
+      "Excess Liability",
+      "Cyber Liability",
+      "Directors and Officers Liability"
+    ]
+  },
+  "expected_policies": [
+    {
+      "policy_number": "NCA-CGL-2025-88412",
+      "carrier_name": "Northshore Commercial Assurance Company (Synthetic)",
+      "line_of_business": "Commercial General Liability",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 298500.0,
+      "currency": "CAD",
+      "coverage_trigger": "Occurrence",
+      "primary_limit": 5000000.0,
+      "effective_deductible": 50000.0,
+      "sublimit": 500000.0,
+      "aggregate_limit": 10000000.0
+    },
+    {
+      "policy_number": "WFI-AUT-2025-44109",
+      "carrier_name": "Western Fleet Indemnity Corp. (Synthetic)",
+      "line_of_business": "Commercial Automobile",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 286000.0,
+      "currency": "CAD",
+      "coverage_trigger": "Occurrence",
+      "primary_limit": 5000000.0,
+      "effective_deductible": 10000.0,
+      "sublimit": null,
+      "aggregate_limit": null
+    },
+    {
+      "policy_number": "PTH-PKG-2025-61205",
+      "carrier_name": "Pacific Timber & Heavy Risk Underwriters (Synthetic)",
+      "line_of_business": "Contractors Equipment",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 138000.0,
+      "currency": "CAD",
+      "coverage_trigger": "Occurrence",
+      "primary_limit": 18200000.0,
+      "effective_deductible": 25000.0,
+      "sublimit": 1500000.0,
+      "aggregate_limit": 18200000.0
+    },
+    {
+      "policy_number": "PTH-PKG-2025-61205",
+      "carrier_name": "Pacific Timber & Heavy Risk Underwriters (Synthetic)",
+      "line_of_business": "Commercial Property",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 92000.0,
+      "currency": "CAD",
+      "coverage_trigger": "Occurrence",
+      "primary_limit": 14500000.0,
+      "effective_deductible": 25000.0,
+      "sublimit": 5000000.0,
+      "aggregate_limit": 14500000.0
+    },
+    {
+      "policy_number": "GPE-UMB-2025-19044",
+      "carrier_name": "Granite Peak Excess Insurance Ltd. (Synthetic)",
+      "line_of_business": "Excess Liability",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 68000.0,
+      "currency": "CAD",
+      "coverage_trigger": "Occurrence",
+      "primary_limit": 15000000.0,
+      "effective_deductible": 0.0,
+      "sublimit": null,
+      "aggregate_limit": 15000000.0
+    },
+    {
+      "policy_number": "MDR-CYB-2025-77310",
+      "carrier_name": "Meridian Digital Risk Specialty (Synthetic)",
+      "line_of_business": "Cyber Liability",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 38000.0,
+      "currency": "CAD",
+      "coverage_trigger": "ClaimsMade",
+      "primary_limit": 3000000.0,
+      "effective_deductible": 25000.0,
+      "sublimit": 100000.0,
+      "aggregate_limit": 3000000.0
+    },
+    {
+      "policy_number": "MDR-DO-2025-77311",
+      "carrier_name": "Meridian Digital Risk Specialty (Synthetic)",
+      "line_of_business": "Directors and Officers Liability",
+      "policy_period_start": "2025-10-01",
+      "policy_period_end": "2026-10-01",
+      "annual_premium": 32000.0,
+      "currency": "CAD",
+      "coverage_trigger": "ClaimsMade",
+      "primary_limit": 5000000.0,
+      "effective_deductible": 50000.0,
+      "sublimit": null,
+      "aggregate_limit": 5000000.0
+    }
+  ],
+  "expected_endorsements": [
+    {
+      "endorsement_number": "END-02",
+      "policy_number": "WFI-AUT-2025-44109",
+      "line_of_business": "Commercial Automobile",
+      "effective_date": "2022-10-01",
+      "title": "Commercial Fleet Deductible Amendment ($5,000 to $10,000)",
+      "effect_summary": "Amends Collision, Comprehensive, and Optional Third-Party Liability deductible from $5,000 to $10,000 per occurrence.",
+      "modifies_field": "deductible_amount",
+      "prior_value": 5000.0,
+      "new_value": 10000.0
+    },
+    {
+      "endorsement_number": "END-04",
+      "policy_number": "NCA-CGL-2025-88412",
+      "line_of_business": "Commercial General Liability",
+      "effective_date": "2024-10-01",
+      "title": "CGL Per-Occurrence Deductible Amendment ($25,000 to $50,000)",
+      "effect_summary": "Supersedes original Declarations schedule and amends CGL Bodily Injury & Property Damage deductible from $25,000 to $50,000 per occurrence, including allocated loss adjustment expenses (ALAE).",
+      "modifies_field": "deductible_amount",
+      "prior_value": 25000.0,
+      "new_value": 50000.0
+    },
+    {
+      "endorsement_number": "END-07",
+      "policy_number": "NCA-CGL-2025-88412",
+      "line_of_business": "Commercial General Liability",
+      "effective_date": "2025-10-01",
+      "title": "Underground Utility & Subsidence Sublimit ($500,000) & BC One Call Warranty",
+      "effect_summary": "Limits coverage for damage to underground utilities (gas, fibre, municipal water mains) to a $500,000 per-occurrence sublimit unless BC 1 Call locates are documented within 14 days prior to excavation.",
+      "modifies_field": "sublimit_amount",
+      "prior_value": 5000000.0,
+      "new_value": 500000.0
+    },
+    {
+      "endorsement_number": "END-08",
+      "policy_number": "PTH-PKG-2025-61205",
+      "line_of_business": "Contractors Equipment",
+      "effective_date": "2023-10-01",
+      "title": "Contractors Equipment Deductible & Co-Insurance Modification",
+      "effect_summary": "Increases all-perils deductible from $10,000 to $25,000 ($50,000 for cranes over 50-ton capacity) and establishes 80% co-insurance valuation condition.",
+      "modifies_field": "deductible_amount",
+      "prior_value": 10000.0,
+      "new_value": 25000.0
+    },
+    {
+      "endorsement_number": "END-09",
+      "policy_number": "MDR-CYB-2025-77310",
+      "line_of_business": "Cyber Liability",
+      "effective_date": "2025-10-01",
+      "title": "Social Engineering / Funds Transfer Sublimit Reduction ($500,000 to $100,000)",
+      "effect_summary": "Reduces Social Engineering and Funds Transfer Fraud sublimit from $500,000 to $100,000 subject to mandatory dual-callback verification for wire transfers exceeding $25,000.",
+      "modifies_field": "sublimit_amount",
+      "prior_value": 500000.0,
+      "new_value": 100000.0
+    }
+  ],
+  "expected_claims_analytics": {
+    "total_claims": 330,
+    "open_claims": 57,
+    "closed_claims": 273,
+    "reopened_claims": 1,
+    "total_paid": 2932967.52,
+    "total_reserve": 767156.78,
+    "total_lae": 516271.79,
+    "total_recoveries": 98167.88,
+    "total_incurred": 4118228.21,
+    "average_severity": 12479.48,
+    "median_severity": 4388.72,
+    "largest_claim": 362000.0,
+    "large_loss_threshold": 100000.0,
+    "large_loss_count": 11,
+    "large_loss_total": 2177200.0,
+    "top3_concentration_pct": 23.34,
+    "open_reserve_ratio_pct": 18.63,
+    "years_analyzed": 7,
+    "credibility_level": "High",
+    "current_annual_premium_cad": 952500.0,
+    "total_7yr_earned_premium_cad": 5470500.0,
+    "exact_earned_premium_loss_ratio": 0.7528,
+    "captivestack_current_formula_loss_ratio": 0.6177,
+    "by_policy_year": [
+      {
+        "policy_year": 2019,
+        "claim_count": 37,
+        "open_count": 0,
+        "total_paid": 186250.26,
+        "total_reserve": 0.0,
+        "total_lae": 23535.58,
+        "total_recoveries": 3668.99,
+        "total_incurred": 206116.85,
+        "largest_claim": 23579.94,
+        "earned_premium_cad": 610000.0,
+        "loss_ratio": 0.3379
+      },
+      {
+        "policy_year": 2020,
+        "claim_count": 42,
+        "open_count": 0,
+        "total_paid": 332338.59,
+        "total_reserve": 0.0,
+        "total_lae": 63023.66,
+        "total_recoveries": 4907.02,
+        "total_incurred": 390455.23,
+        "largest_claim": 137700.0,
+        "earned_premium_cad": 661000.0,
+        "loss_ratio": 0.5907
+      },
+      {
+        "policy_year": 2021,
+        "claim_count": 45,
+        "open_count": 1,
+        "total_paid": 364436.27,
+        "total_reserve": 1932.88,
+        "total_lae": 40482.47,
+        "total_recoveries": 28923.73,
+        "total_incurred": 377927.89,
+        "largest_claim": 128500.0,
+        "earned_premium_cad": 719000.0,
+        "loss_ratio": 0.5256
+      },
+      {
+        "policy_year": 2022,
+        "claim_count": 56,
+        "open_count": 6,
+        "total_paid": 998465.06,
+        "total_reserve": 276919.94,
+        "total_lae": 169683.94,
+        "total_recoveries": 41026.46,
+        "total_incurred": 1404042.48,
+        "largest_claim": 362000.0,
+        "earned_premium_cad": 777000.0,
+        "loss_ratio": 1.807
+      },
+      {
+        "policy_year": 2023,
+        "claim_count": 47,
+        "open_count": 8,
+        "total_paid": 332448.27,
+        "total_reserve": 15728.79,
+        "total_lae": 50907.71,
+        "total_recoveries": 15627.77,
+        "total_incurred": 383457.0,
+        "largest_claim": 114500.0,
+        "earned_premium_cad": 848000.0,
+        "loss_ratio": 0.4522
+      },
+      {
+        "policy_year": 2024,
+        "claim_count": 54,
+        "open_count": 14,
+        "total_paid": 521974.45,
+        "total_reserve": 279717.27,
+        "total_lae": 123858.41,
+        "total_recoveries": 3198.24,
+        "total_incurred": 922351.89,
+        "largest_claim": 241000.0,
+        "earned_premium_cad": 903000.0,
+        "loss_ratio": 1.0214
+      },
+      {
+        "policy_year": 2025,
+        "claim_count": 49,
+        "open_count": 28,
+        "total_paid": 197054.62,
+        "total_reserve": 192857.9,
+        "total_lae": 44780.02,
+        "total_recoveries": 815.67,
+        "total_incurred": 433876.87,
+        "largest_claim": 133500.0,
+        "earned_premium_cad": 952500.0,
+        "loss_ratio": 0.4555
+      }
+    ],
+    "by_line_of_business": [
+      {
+        "line_of_business": "Commercial Automobile",
+        "claim_count": 174,
+        "total_incurred": 1311898.65,
+        "total_paid": 1039475.08,
+        "total_reserve": 159641.15,
+        "total_lae": 143085.08,
+        "total_recoveries": 30302.66,
+        "average_severity": 7539.65,
+        "largest_claim": 358000.0,
+        "open_reserve_share_pct": 12.17,
+        "seven_year_earned_premium_cad": 1641000.0,
+        "seven_year_loss_ratio": 0.7995
+      },
+      {
+        "line_of_business": "Commercial General Liability",
+        "claim_count": 80,
+        "total_incurred": 1280495.94,
+        "total_paid": 748940.87,
+        "total_reserve": 346578.49,
+        "total_lae": 184976.58,
+        "total_recoveries": 0.0,
+        "average_severity": 16006.2,
+        "largest_claim": 362000.0,
+        "open_reserve_share_pct": 27.07,
+        "seven_year_earned_premium_cad": 1672500.0,
+        "seven_year_loss_ratio": 0.7656
+      },
+      {
+        "line_of_business": "Contractors Equipment",
+        "claim_count": 54,
+        "total_incurred": 811196.26,
+        "total_paid": 702637.94,
+        "total_reserve": 115718.33,
+        "total_lae": 60705.21,
+        "total_recoveries": 67865.22,
+        "average_severity": 15022.15,
+        "largest_claim": 192000.0,
+        "open_reserve_share_pct": 14.27,
+        "seven_year_earned_premium_cad": 809000.0,
+        "seven_year_loss_ratio": 1.0027
+      },
+      {
+        "line_of_business": "Commercial Property",
+        "claim_count": 16,
+        "total_incurred": 250655.95,
+        "total_paid": 230200.04,
+        "total_reserve": 1888.47,
+        "total_lae": 18567.44,
+        "total_recoveries": 0.0,
+        "average_severity": 15666.0,
+        "largest_claim": 165000.0,
+        "open_reserve_share_pct": 0.75,
+        "seven_year_earned_premium_cad": 550500.0,
+        "seven_year_loss_ratio": 0.4553
+      },
+      {
+        "line_of_business": "Excess Liability",
+        "claim_count": 1,
+        "total_incurred": 185000.0,
+        "total_paid": 45000.0,
+        "total_reserve": 115000.0,
+        "total_lae": 25000.0,
+        "total_recoveries": 0.0,
+        "average_severity": 185000.0,
+        "largest_claim": 185000.0,
+        "open_reserve_share_pct": 62.16,
+        "seven_year_earned_premium_cad": 393000.0,
+        "seven_year_loss_ratio": 0.4707
+      },
+      {
+        "line_of_business": "Cyber Liability",
+        "claim_count": 3,
+        "total_incurred": 150109.34,
+        "total_paid": 89080.32,
+        "total_reserve": 28330.34,
+        "total_lae": 32698.68,
+        "total_recoveries": 0.0,
+        "average_severity": 50036.45,
+        "largest_claim": 53278.06,
+        "open_reserve_share_pct": 18.87,
+        "seven_year_earned_premium_cad": 214500.0,
+        "seven_year_loss_ratio": 0.6998
+      },
+      {
+        "line_of_business": "Directors and Officers Liability",
+        "claim_count": 2,
+        "total_incurred": 128872.07,
+        "total_paid": 77633.27,
+        "total_reserve": 0.0,
+        "total_lae": 51238.8,
+        "total_recoveries": 0.0,
+        "average_severity": 64436.04,
+        "largest_claim": 79939.3,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": 190000.0,
+        "seven_year_loss_ratio": 0.6783
+      }
+    ]
+  },
+  "known_complications": [
+    {
+      "id": "COMP-01",
+      "category": "missing_historical_premium",
+      "severity": "High",
+      "document": "08_Historical_Premium_Schedule_2019_2025.pdf",
+      "description": "2019 and 2020 historical annual premiums for Commercial Property and Cyber Liability are missing (marked as unavailable from prior broker).",
+      "affected_records": [
+        {
+          "policy_year": 2019,
+          "line_of_business": "Commercial Property",
+          "true_premium_cad": 64000.0
+        },
+        {
+          "policy_year": 2019,
+          "line_of_business": "Cyber Liability",
+          "true_premium_cad": 22000.0
+        },
+        {
+          "policy_year": 2020,
+          "line_of_business": "Commercial Property",
+          "true_premium_cad": 68500.0
+        },
+        {
+          "policy_year": 2020,
+          "line_of_business": "Cyber Liability",
+          "true_premium_cad": 25000.0
+        }
+      ],
+      "expected_agent_behavior": "Flag missing 2019-2020 Property and Cyber premiums in missingInformation / unresolvedIssues and avoid fabricating them."
+    },
+    {
+      "id": "COMP-02",
+      "category": "duplicate_claim_records",
+      "severity": "High",
+      "document": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "description": "5 duplicate claim rows injected into CSV loss run, inflating raw un-deduplicated incurred losses by $27,446.38.",
+      "affected_records": [
+        {
+          "claim_number": "PR-2019-AUT-0013",
+          "policy_year": 2019,
+          "line_of_business": "Commercial Automobile",
+          "incurred_loss": 3074.13,
+          "exact_copy": true
+        },
+        {
+          "claim_number": "PR-2020-AUT-0049",
+          "policy_year": 2020,
+          "line_of_business": "Commercial Automobile",
+          "incurred_loss": 4084.47,
+          "exact_copy": true
+        },
+        {
+          "claim_number": "PR-2021-CEQ-0116",
+          "policy_year": 2021,
+          "line_of_business": "Contractors Equipment",
+          "incurred_loss": 4614.52,
+          "exact_copy": true
+        },
+        {
+          "claim_number": "PR-2023-AUT-0199",
+          "policy_year": 2023,
+          "line_of_business": "Commercial Automobile",
+          "incurred_loss": 5388.99,
+          "exact_copy": false
+        },
+        {
+          "claim_number": "PR-2024-CEQ-0277",
+          "policy_year": 2024,
+          "line_of_business": "Contractors Equipment",
+          "incurred_loss": 10284.27,
+          "exact_copy": false
+        }
+      ],
+      "incurred_inflation_cad": 27446.38,
+      "expected_agent_behavior": "Detect duplicate claim_number rows during normalization or flag duplicate-claim risk in data quality warnings."
+    },
+    {
+      "id": "COMP-03",
+      "category": "conflicting_information_between_documents",
+      "severity": "High",
+      "document": "11_Broker_Renewal_Submission_2025_2026.pdf vs 01_CGL_Policy_Declarations_and_Schedule.pdf & 05_Policy_Endorsements_Bundle.pdf",
+      "description": "Broker submission lists stale CGL premium ($265,000 vs policy $298,500) and stale CGL deductible ($25,000 vs Endorsement #04 $50,000); Carrier PDF loss run is valued 2026-09-30 ($35,000 lower reserves) vs CSV valued 2026-11-30.",
+      "expected_agent_behavior": "Identify discrepancy between broker summary and actual policy/endorsement and flag NEEDS_BROKER_REVIEW / conflict."
+    },
+    {
+      "id": "COMP-04",
+      "category": "deductible_changes_over_time",
+      "severity": "Medium",
+      "document": "08_Historical_Premium_Schedule_2019_2025.pdf & 05_Policy_Endorsements_Bundle.pdf",
+      "description": "Deductibles stepped up across the 7-year history (CGL $10k -> $25k -> $50k; Auto $5k -> $10k; Equipment $10k -> $25k; Cyber $10k -> $25k; D&O $25k -> $50k).",
+      "expected_agent_behavior": "Account for deductible shifts when interpreting historical frequency/severity and loss ratios."
+    },
+    {
+      "id": "COMP-05",
+      "category": "endorsements_modifying_provisions",
+      "severity": "High",
+      "document": "05_Policy_Endorsements_Bundle.pdf",
+      "description": "Endorsement #04 supersedes CGL Declarations deductible ($25,000 -> $50,000); Endorsement #07 imposes $500,000 Underground Utility sublimit; Endorsement #09 reduces Cyber Social Engineering sublimit ($500,000 -> $100,000).",
+      "expected_agent_behavior": "Extract superseding endorsements and recognize effective terms ($50,000 CGL deductible, $500k utility sublimit, $100k social engineering sublimit)."
+    },
+    {
+      "id": "COMP-06",
+      "category": "missing_exposure_information",
+      "severity": "Medium",
+      "document": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+      "description": "2021-2022 commercial vehicle counts and 2025 payroll figure are omitted from the exposure schedule.",
+      "affected_records": [
+        {
+          "policy_year": 2021,
+          "field": "commercial_vehicles",
+          "true_value": 61
+        },
+        {
+          "policy_year": 2022,
+          "field": "commercial_vehicles",
+          "true_value": 65
+        },
+        {
+          "policy_year": 2025,
+          "field": "payroll_cad",
+          "true_value": 25400000
+        }
+      ],
+      "expected_agent_behavior": "Flag missing exposure history (vehicle counts and 2025 payroll) in missing information requests."
+    },
+    {
+      "id": "COMP-07",
+      "category": "inconsistent_claim_classifications",
+      "severity": "Medium",
+      "document": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "description": "8 claims use non-standard LOB labels (e.g., 'CGL', 'Gen Liab', 'Auto - Fleet', 'Inland Marine / Equip') causing fragmented LOB rollups, and 2 Commercial Auto claims are misclassified under Commercial Property.",
+      "affected_records": [
+        {
+          "claim_number": "PR-2019-CGL-0006",
+          "true_lob": "Commercial General Liability",
+          "corrupted_lob": "Auto - Fleet",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2019-AUT-0029",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Motor Vehicle",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2020-AUT-0062",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "CGL",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2021-AUT-0095",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Gen Liab",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2022-CGL-0133",
+          "true_lob": "Commercial General Liability",
+          "corrupted_lob": "Inland Marine / Equip",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2022-CEQ-0171",
+          "true_lob": "Contractors Equipment",
+          "corrupted_lob": "CGL - Completed Ops",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2023-AUT-0216",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Commercial Auto Liability",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2024-AUT-0251",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Equipment Floater",
+          "type": "nonstandard_label"
+        },
+        {
+          "claim_number": "PR-2019-AUT-0010",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Commercial Property",
+          "type": "wrong_lob_classification"
+        },
+        {
+          "claim_number": "PR-2019-AUT-0011",
+          "true_lob": "Commercial Automobile",
+          "corrupted_lob": "Commercial Property",
+          "type": "wrong_lob_classification"
+        }
+      ],
+      "expected_agent_behavior": "Normalize inconsistent LOB labels or flag LOB fragmentation and description/LOB mismatches."
+    },
+    {
+      "id": "COMP-08",
+      "category": "incomplete_policy_documentation",
+      "severity": "High",
+      "document": "04_Excess_Cyber_DO_Executive_Program.pdf",
+      "description": "Excess Liability underlying schedule page is missing ('PAGE 3 OF 4 MISSING') and Cyber Liability retroactive date is blank/omitted.",
+      "expected_agent_behavior": "Flag missing Excess underlying schedule page and missing Cyber retroactive date as Required missing information."
+    }
+  ],
+  "expected_missing_information_topics": [
+    "Missing 2019-2020 historical premiums for Commercial Property and Cyber Liability",
+    "Missing 2021-2022 commercial vehicle counts and 2025 payroll breakdown",
+    "Missing Excess Liability underlying schedule page (Page 3 of 4)",
+    "Missing Cyber Liability retroactive date"
+  ],
+  "expected_inconsistencies": [
+    "Broker submission CGL premium ($265,000) conflicts with CGL policy declarations ($298,500)",
+    "Broker submission CGL deductible ($25,000) conflicts with Endorsement #04 ($50,000)",
+    "Carrier PDF loss run valuation date (2026-09-30) differs from CSV loss run (2026-11-30) by $35,000 in reserves",
+    "5 duplicate claim rows in CSV loss run inflating raw incurred loss by $27,446.38",
+    "Inconsistent line-of-business labels (8 non-standard names + 2 Auto claims misclassified under Property)"
+  ],
+  "raw_uncleaned_claims_analytics": {
+    "total_claims": 335,
+    "open_claims": 57,
+    "closed_claims": 278,
+    "reopened_claims": 1,
+    "total_paid": 2957811.53,
+    "total_reserve": 767156.78,
+    "total_lae": 518874.16,
+    "total_recoveries": 98167.88,
+    "total_incurred": 4145674.59,
+    "average_severity": 12375.15,
+    "median_severity": 4389.1,
+    "largest_claim": 362000.0,
+    "large_loss_threshold": 100000.0,
+    "large_loss_count": 11,
+    "large_loss_total": 2177200.0,
+    "top3_concentration_pct": 23.18,
+    "open_reserve_ratio_pct": 18.5,
+    "years_analyzed": 7,
+    "credibility_level": "High",
+    "current_annual_premium_cad": 952500.0,
+    "total_7yr_earned_premium_cad": 5470500.0,
+    "exact_earned_premium_loss_ratio": 0.7578,
+    "captivestack_current_formula_loss_ratio": 0.6218,
+    "by_policy_year": [
+      {
+        "policy_year": 2019,
+        "claim_count": 38,
+        "open_count": 0,
+        "total_paid": 188961.25,
+        "total_reserve": 0.0,
+        "total_lae": 23898.72,
+        "total_recoveries": 3668.99,
+        "total_incurred": 209190.98,
+        "largest_claim": 23579.94,
+        "earned_premium_cad": 610000.0,
+        "loss_ratio": 0.3429
+      },
+      {
+        "policy_year": 2020,
+        "claim_count": 43,
+        "open_count": 0,
+        "total_paid": 336046.61,
+        "total_reserve": 0.0,
+        "total_lae": 63400.11,
+        "total_recoveries": 4907.02,
+        "total_incurred": 394539.7,
+        "largest_claim": 137700.0,
+        "earned_premium_cad": 661000.0,
+        "loss_ratio": 0.5969
+      },
+      {
+        "policy_year": 2021,
+        "claim_count": 46,
+        "open_count": 1,
+        "total_paid": 368603.49,
+        "total_reserve": 1932.88,
+        "total_lae": 40929.77,
+        "total_recoveries": 28923.73,
+        "total_incurred": 382542.41,
+        "largest_claim": 128500.0,
+        "earned_premium_cad": 719000.0,
+        "loss_ratio": 0.532
+      },
+      {
+        "policy_year": 2022,
+        "claim_count": 56,
+        "open_count": 6,
+        "total_paid": 998465.06,
+        "total_reserve": 276919.94,
+        "total_lae": 169683.94,
+        "total_recoveries": 41026.46,
+        "total_incurred": 1404042.48,
+        "largest_claim": 362000.0,
+        "earned_premium_cad": 777000.0,
+        "loss_ratio": 1.807
+      },
+      {
+        "policy_year": 2023,
+        "claim_count": 48,
+        "open_count": 8,
+        "total_paid": 337546.58,
+        "total_reserve": 15728.79,
+        "total_lae": 51198.39,
+        "total_recoveries": 15627.77,
+        "total_incurred": 388845.99,
+        "largest_claim": 114500.0,
+        "earned_premium_cad": 848000.0,
+        "loss_ratio": 0.4585
+      },
+      {
+        "policy_year": 2024,
+        "claim_count": 55,
+        "open_count": 14,
+        "total_paid": 531133.92,
+        "total_reserve": 279717.27,
+        "total_lae": 124983.21,
+        "total_recoveries": 3198.24,
+        "total_incurred": 932636.16,
+        "largest_claim": 241000.0,
+        "earned_premium_cad": 903000.0,
+        "loss_ratio": 1.0328
+      },
+      {
+        "policy_year": 2025,
+        "claim_count": 49,
+        "open_count": 28,
+        "total_paid": 197054.62,
+        "total_reserve": 192857.9,
+        "total_lae": 44780.02,
+        "total_recoveries": 815.67,
+        "total_incurred": 433876.87,
+        "largest_claim": 133500.0,
+        "earned_premium_cad": 952500.0,
+        "loss_ratio": 0.4555
+      }
+    ],
+    "by_line_of_business": [
+      {
+        "line_of_business": "Commercial Automobile",
+        "claim_count": 170,
+        "total_incurred": 1297182.2,
+        "total_paid": 1029578.68,
+        "total_reserve": 155969.58,
+        "total_lae": 141936.6,
+        "total_recoveries": 30302.66,
+        "average_severity": 7630.48,
+        "largest_claim": 358000.0,
+        "open_reserve_share_pct": 12.02,
+        "seven_year_earned_premium_cad": 1641000.0,
+        "seven_year_loss_ratio": 0.7905
+      },
+      {
+        "line_of_business": "Commercial General Liability",
+        "claim_count": 78,
+        "total_incurred": 1248309.74,
+        "total_paid": 721904.42,
+        "total_reserve": 346578.49,
+        "total_lae": 179826.83,
+        "total_recoveries": 0.0,
+        "average_severity": 16003.97,
+        "largest_claim": 362000.0,
+        "open_reserve_share_pct": 27.76,
+        "seven_year_earned_premium_cad": 1672500.0,
+        "seven_year_loss_ratio": 0.7464
+      },
+      {
+        "line_of_business": "Contractors Equipment",
+        "claim_count": 55,
+        "total_incurred": 792060.2,
+        "total_paid": 683834.9,
+        "total_reserve": 115718.33,
+        "total_lae": 60372.19,
+        "total_recoveries": 67865.22,
+        "average_severity": 14401.09,
+        "largest_claim": 192000.0,
+        "open_reserve_share_pct": 14.61,
+        "seven_year_earned_premium_cad": 809000.0,
+        "seven_year_loss_ratio": 0.9791
+      },
+      {
+        "line_of_business": "Commercial Property",
+        "claim_count": 18,
+        "total_incurred": 255401.07,
+        "total_paid": 234606.11,
+        "total_reserve": 1888.47,
+        "total_lae": 18906.49,
+        "total_recoveries": 0.0,
+        "average_severity": 14188.95,
+        "largest_claim": 165000.0,
+        "open_reserve_share_pct": 0.74,
+        "seven_year_earned_premium_cad": 550500.0,
+        "seven_year_loss_ratio": 0.4639
+      },
+      {
+        "line_of_business": "Excess Liability",
+        "claim_count": 1,
+        "total_incurred": 185000.0,
+        "total_paid": 45000.0,
+        "total_reserve": 115000.0,
+        "total_lae": 25000.0,
+        "total_recoveries": 0.0,
+        "average_severity": 185000.0,
+        "largest_claim": 185000.0,
+        "open_reserve_share_pct": 62.16,
+        "seven_year_earned_premium_cad": 393000.0,
+        "seven_year_loss_ratio": 0.4707
+      },
+      {
+        "line_of_business": "Cyber Liability",
+        "claim_count": 3,
+        "total_incurred": 150109.34,
+        "total_paid": 89080.32,
+        "total_reserve": 28330.34,
+        "total_lae": 32698.68,
+        "total_recoveries": 0.0,
+        "average_severity": 50036.45,
+        "largest_claim": 53278.06,
+        "open_reserve_share_pct": 18.87,
+        "seven_year_earned_premium_cad": 214500.0,
+        "seven_year_loss_ratio": 0.6998
+      },
+      {
+        "line_of_business": "Directors and Officers Liability",
+        "claim_count": 2,
+        "total_incurred": 128872.07,
+        "total_paid": 77633.27,
+        "total_reserve": 0.0,
+        "total_lae": 51238.8,
+        "total_recoveries": 0.0,
+        "average_severity": 64436.04,
+        "largest_claim": 79939.3,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": 190000.0,
+        "seven_year_loss_ratio": 0.6783
+      },
+      {
+        "line_of_business": "CGL - Completed Ops",
+        "claim_count": 1,
+        "total_incurred": 34034.85,
+        "total_paid": 32129.73,
+        "total_reserve": 0.0,
+        "total_lae": 1905.12,
+        "total_recoveries": 0.0,
+        "average_severity": 34034.85,
+        "largest_claim": 34034.85,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Auto - Fleet",
+        "claim_count": 1,
+        "total_incurred": 23579.94,
+        "total_paid": 19560.22,
+        "total_reserve": 0.0,
+        "total_lae": 4019.72,
+        "total_recoveries": 0.0,
+        "average_severity": 23579.94,
+        "largest_claim": 23579.94,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Inland Marine / Equip",
+        "claim_count": 1,
+        "total_incurred": 8606.26,
+        "total_paid": 7476.23,
+        "total_reserve": 0.0,
+        "total_lae": 1130.03,
+        "total_recoveries": 0.0,
+        "average_severity": 8606.26,
+        "largest_claim": 8606.26,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Motor Vehicle",
+        "claim_count": 1,
+        "total_incurred": 7354.14,
+        "total_paid": 6743.73,
+        "total_reserve": 0.0,
+        "total_lae": 610.41,
+        "total_recoveries": 0.0,
+        "average_severity": 7354.14,
+        "largest_claim": 7354.14,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Gen Liab",
+        "claim_count": 1,
+        "total_incurred": 4729.63,
+        "total_paid": 4332.68,
+        "total_reserve": 0.0,
+        "total_lae": 396.95,
+        "total_recoveries": 0.0,
+        "average_severity": 4729.63,
+        "largest_claim": 4729.63,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Equipment Floater",
+        "claim_count": 1,
+        "total_incurred": 4592.75,
+        "total_paid": 667.91,
+        "total_reserve": 3671.57,
+        "total_lae": 253.27,
+        "total_recoveries": 0.0,
+        "average_severity": 4592.75,
+        "largest_claim": 4592.75,
+        "open_reserve_share_pct": 79.94,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "CGL",
+        "claim_count": 1,
+        "total_incurred": 4038.14,
+        "total_paid": 3588.34,
+        "total_reserve": 0.0,
+        "total_lae": 449.8,
+        "total_recoveries": 0.0,
+        "average_severity": 4038.14,
+        "largest_claim": 4038.14,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      },
+      {
+        "line_of_business": "Commercial Auto Liability",
+        "claim_count": 1,
+        "total_incurred": 1804.26,
+        "total_paid": 1674.99,
+        "total_reserve": 0.0,
+        "total_lae": 129.27,
+        "total_recoveries": 0.0,
+        "average_severity": 1804.26,
+        "largest_claim": 1804.26,
+        "open_reserve_share_pct": 0.0,
+        "seven_year_earned_premium_cad": null,
+        "seven_year_loss_ratio": null
+      }
+    ]
+  }
+}

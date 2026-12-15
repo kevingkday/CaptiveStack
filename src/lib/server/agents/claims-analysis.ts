@@ -6,10 +6,13 @@ import {
 } from '$lib/server/ai/router';
 import { executeAgentTask } from './registry';
 import {
-	parseLossRunCsv,
+	normalizeLineOfBusiness,
+	parseLossRunCsvWithDiagnostics,
 	type NormalizedClaimInput
 } from '$lib/server/analytics/claims';
 import { extractReadableText } from '$lib/server/extraction/audit';
+import { parseDocumentViaContainer } from '$lib/server/extraction/parser-client';
+import { validateLossRunExtractionOutput } from './validation';
 
 export interface LossRunExtractionOutput {
 	carrierName: string;
@@ -17,6 +20,7 @@ export interface LossRunExtractionOutput {
 	policyPeriodStart: string;
 	policyPeriodEnd: string;
 	lineOfBusiness: string;
+	isAggregateSummaryOnly: boolean;
 	dataQualityNotes: string;
 	claims: Array<{
 		claimNumber: string;
@@ -34,6 +38,7 @@ export interface LossRunExtractionOutput {
 		exposureBasis: string;
 		description: string;
 		sourcePageRef: string;
+		sourceExcerpt: string;
 	}>;
 }
 
@@ -49,6 +54,7 @@ export const LOSS_RUN_EXTRACTION_SCHEMA = {
 			'policyPeriodStart',
 			'policyPeriodEnd',
 			'lineOfBusiness',
+			'isAggregateSummaryOnly',
 			'dataQualityNotes',
 			'claims'
 		],
@@ -58,6 +64,7 @@ export const LOSS_RUN_EXTRACTION_SCHEMA = {
 			policyPeriodStart: { type: 'string' },
 			policyPeriodEnd: { type: 'string' },
 			lineOfBusiness: { type: 'string' },
+			isAggregateSummaryOnly: { type: 'boolean' },
 			dataQualityNotes: { type: 'string' },
 			claims: {
 				type: 'array',
@@ -79,7 +86,8 @@ export const LOSS_RUN_EXTRACTION_SCHEMA = {
 						'deductibleAmount',
 						'exposureBasis',
 						'description',
-						'sourcePageRef'
+						'sourcePageRef',
+						'sourceExcerpt'
 					],
 					properties: {
 						claimNumber: { type: 'string' },
@@ -96,7 +104,8 @@ export const LOSS_RUN_EXTRACTION_SCHEMA = {
 						deductibleAmount: { type: ['number', 'null'] },
 						exposureBasis: { type: 'string' },
 						description: { type: 'string' },
-						sourcePageRef: { type: 'string' }
+						sourcePageRef: { type: 'string' },
+						sourceExcerpt: { type: 'string' }
 					}
 				}
 			}
@@ -116,7 +125,7 @@ function bytesToBase64(bytes: Uint8Array): string {
 
 export async function runClaimsAnalysisAgent(options: {
 	db: Database | null;
-	env?: ProviderEnv;
+	env?: ProviderEnv & { DOC_PARSER_URL?: string; DOC_PARSER_TOKEN?: string };
 	runId: string;
 	engagementId: string;
 	bytes: Uint8Array;
@@ -128,6 +137,8 @@ export async function runClaimsAnalysisAgent(options: {
 	policyPeriodStart: string | null;
 	policyPeriodEnd: string | null;
 	lineOfBusiness: string;
+	isAggregateSummaryOnly: boolean;
+	pageCount: number | null;
 	dataQualityNotes: string;
 	claims: NormalizedClaimInput[];
 	method: 'deterministic_csv' | 'ai_agent';
@@ -138,31 +149,61 @@ export async function runClaimsAnalysisAgent(options: {
 	// Prefer 100% deterministic parsing for CSV loss runs (zero LLM risk on tabular numbers)
 	if (lower.endsWith('.csv') || options.mimeType.includes('csv')) {
 		const csvText = new TextDecoder('utf-8', { fatal: false }).decode(options.bytes);
-		const parsedClaims = parseLossRunCsv(csvText);
+		const diag = parseLossRunCsvWithDiagnostics(csvText);
+		const notesParts = [
+			`Parsed ${diag.claims.length} claim row(s) deterministically from CSV without LLM inference.`
+		];
+		if (diag.warnings.length > 0) {
+			notesParts.push(`Parser warnings: ${diag.warnings.join(' | ')}`);
+		}
 		return {
 			carrierName: 'CSV Loss Run',
-			valuationDate: null,
+			valuationDate: diag.claims.find((c) => c.valuationDate)?.valuationDate ?? null,
 			policyPeriodStart: null,
 			policyPeriodEnd: null,
-			lineOfBusiness: parsedClaims[0]?.lineOfBusiness || 'Commercial Lines',
-			dataQualityNotes: `Parsed ${parsedClaims.length} claim row(s) deterministically from CSV without LLM inference.`,
-			claims: parsedClaims,
+			lineOfBusiness: diag.claims[0]?.lineOfBusiness || 'Commercial Lines',
+			isAggregateSummaryOnly: false,
+			pageCount: 1,
+			dataQualityNotes: notesParts.join(' '),
+			claims: diag.claims,
 			method: 'deterministic_csv',
-			modelUsed: 'deterministic/csv-parser-v1'
+			modelUsed: 'deterministic/csv-parser-v2'
 		};
 	}
 
+	const isPdf = lower.endsWith('.pdf') || options.mimeType === 'application/pdf';
+	const containerParsed = await parseDocumentViaContainer({
+		bytes: options.bytes,
+		fileName: options.fileName,
+		mimeType: options.mimeType,
+		parserUrl: options.env?.DOC_PARSER_URL,
+		parserToken: options.env?.DOC_PARSER_TOKEN
+	});
+
 	const attachments: FileAttachmentInput[] = [];
 	let docBlock = '';
-	if (lower.endsWith('.pdf') || options.mimeType === 'application/pdf') {
+	let parsedSourceText: string | null = null;
+	let pageCount: number | null = null;
+
+	if (containerParsed?.pagesText && containerParsed.pagesText.trim().length > 0) {
+		parsedSourceText = containerParsed.pagesText;
+		pageCount = containerParsed.pageCount;
+		docBlock = wrapUntrustedDocumentContent(options.fileName, containerParsed.pagesText);
+	} else if (isPdf) {
+		// Pass PDF natively ONLY to providers that support binary attachments (router.ts rejects unsupported providers)
 		attachments.push({
 			fileName: options.fileName,
 			mimeType: 'application/pdf',
 			base64Data: bytesToBase64(options.bytes)
 		});
-		docBlock = `Loss run PDF attached natively as "${options.fileName}". Extract every individual claim row and cite exact page numbers.`;
+		docBlock = `Loss run PDF attached natively as "${options.fileName}". Extract every individual claim row with exact page numbers and verbatim source excerpts.`;
 	} else {
 		const text = extractReadableText(options.bytes, options.fileName, options.mimeType);
+		if (!text || text.trim().length < 10) {
+			throw new Error(`No readable text could be extracted from "${options.fileName}".`);
+		}
+		parsedSourceText = text;
+		pageCount = 1;
 		docBlock = wrapUntrustedDocumentContent(options.fileName, text);
 	}
 
@@ -173,32 +214,53 @@ export async function runClaimsAnalysisAgent(options: {
 		runId: options.runId,
 		engagementId: options.engagementId,
 		userPrompt: [
-			`Extract and normalize all individual claims from loss run file: ${options.fileName}.`,
-			'Do NOT invent missing claims or dollar figures. Exclude total/subtotal rows.',
+			`Extract and normalize ONLY explicitly listed individual claim rows from loss run file: ${options.fileName}.`,
+			pageCount ? `This document has exactly ${pageCount} page(s). Every sourcePageRef MUST be between Page 1 and Page ${pageCount}.` : '',
+			'CRITICAL EVIDENCE RULES:',
+			'1. NEVER invent claims, claim numbers, dates, or dollar figures.',
+			'2. Distinguish aggregate policy-year summary tables from individual claim rows. NEVER convert an aggregate summary row into individual claims. If the document only contains aggregate summaries and no individual claim rows, set isAggregateSummaryOnly=true and return claims=[].',
+			'3. For every individual claim extracted, copy the exact claimNumber, exact page number (sourcePageRef), and a verbatim snippet from the document row (sourceExcerpt).',
+			'4. Exclude total/subtotal rows from the claims array.',
 			'',
 			docBlock
-		].join('\n'),
+		]
+			.filter(Boolean)
+			.join('\n'),
 		jsonSchema: LOSS_RUN_EXTRACTION_SCHEMA,
-		attachments
+		attachments,
+		validate: (data) =>
+			validateLossRunExtractionOutput(data, {
+				pageCount,
+				sourceText: parsedSourceText
+			}),
+		maxRepairRetries: 1
 	});
 
-	const normalizedClaims: NormalizedClaimInput[] = (result.data.claims || []).map((c) => ({
-		claimNumber: c.claimNumber || null,
-		policyYear: c.policyYear,
-		lossDate: c.lossDate || null,
-		reportDate: c.reportDate || null,
-		lineOfBusiness: c.lineOfBusiness || result.data.lineOfBusiness || 'Commercial Lines',
-		claimStatus: c.claimStatus || 'Unknown',
-		paidLoss: Math.max(0, Number(c.paidLoss) || 0),
-		outstandingReserve: Math.max(0, Number(c.outstandingReserve) || 0),
-		lae: Math.max(0, Number(c.lae) || 0),
-		incurredLoss: Math.max(0, Number(c.incurredLoss) || 0),
-		recoveries: Math.max(0, Number(c.recoveries) || 0),
-		deductibleAmount: c.deductibleAmount,
-		exposureBasis: c.exposureBasis || null,
-		description: c.description || null,
-		sourcePageRef: c.sourcePageRef || null
-	}));
+	const normalizedClaims: NormalizedClaimInput[] = (result.data.claims || []).map((c) => {
+		const rawLob = c.lineOfBusiness || result.data.lineOfBusiness || 'Unknown';
+		const normLob = normalizeLineOfBusiness(rawLob);
+		return {
+			claimNumber: c.claimNumber || null,
+			carrierName: result.data.carrierName || null,
+			valuationDate: result.data.valuationDate || null,
+			policyYear: c.policyYear,
+			lossDate: c.lossDate || null,
+			reportDate: c.reportDate || null,
+			lineOfBusiness: normLob.recognized ? normLob.canonical : rawLob,
+			originalLineOfBusiness: rawLob,
+			claimStatus: c.claimStatus || 'Unknown',
+			paidLoss: Math.max(0, Number(c.paidLoss) || 0),
+			outstandingReserve: Math.max(0, Number(c.outstandingReserve) || 0),
+			lae: Math.max(0, Number(c.lae) || 0),
+			incurredLoss: Math.max(0, Number(c.incurredLoss) || 0),
+			recoveries: Math.max(0, Number(c.recoveries) || 0),
+			deductibleAmount: c.deductibleAmount,
+			exposureBasis: c.exposureBasis || null,
+			description: c.description || null,
+			sourcePageRef: c.sourcePageRef || null,
+			sourceExcerpt: c.sourceExcerpt || null
+		};
+	});
 
 	return {
 		carrierName: result.data.carrierName || 'Unknown Carrier',
@@ -206,6 +268,8 @@ export async function runClaimsAnalysisAgent(options: {
 		policyPeriodStart: result.data.policyPeriodStart || null,
 		policyPeriodEnd: result.data.policyPeriodEnd || null,
 		lineOfBusiness: result.data.lineOfBusiness || 'Commercial Lines',
+		isAggregateSummaryOnly: Boolean(result.data.isAggregateSummaryOnly),
+		pageCount,
 		dataQualityNotes: result.data.dataQualityNotes || '',
 		claims: normalizedClaims,
 		method: 'ai_agent',

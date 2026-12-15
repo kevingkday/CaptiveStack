@@ -1,0 +1,808 @@
+{
+  "executedAt": "2026-12-15T03:51:29.316Z",
+  "durationMs": 235888,
+  "totalCostUsd": 0.747018,
+  "toolCallsCount": 11,
+  "modellingModel": "openai/gpt-6.3-astra",
+  "reviewerModel": "gemini/gemini-3.8-flash",
+  "deterministicTools": {
+    "exposureFrequency": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "exposure_adjusted_frequency",
+      "status": "Completed",
+      "dataset_version": "pacific-ridge-clean-v1",
+      "assumption_versions": {},
+      "methodology": "Exposure-weighted empirical claim frequency per unit of exposure",
+      "parameters": {
+        "exposure_unit_scale": 1,
+        "valid_years": 7
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.447181+00:00",
+      "reproducibility_hash": "026d7fb100679138",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "yearly": [
+          {
+            "policy_year": 2019,
+            "claim_count": 20,
+            "exposure": 58,
+            "exposure_units": 58,
+            "frequency_per_unit": 0.344828
+          },
+          {
+            "policy_year": 2020,
+            "claim_count": 22,
+            "exposure": 61,
+            "exposure_units": 61,
+            "frequency_per_unit": 0.360656
+          },
+          {
+            "policy_year": 2021,
+            "claim_count": 24,
+            "exposure": 64,
+            "exposure_units": 64,
+            "frequency_per_unit": 0.375
+          },
+          {
+            "policy_year": 2022,
+            "claim_count": 29,
+            "exposure": 67,
+            "exposure_units": 67,
+            "frequency_per_unit": 0.432836
+          },
+          {
+            "policy_year": 2023,
+            "claim_count": 25,
+            "exposure": 70,
+            "exposure_units": 70,
+            "frequency_per_unit": 0.357143
+          },
+          {
+            "policy_year": 2024,
+            "claim_count": 28,
+            "exposure": 73,
+            "exposure_units": 73,
+            "frequency_per_unit": 0.383562
+          },
+          {
+            "policy_year": 2025,
+            "claim_count": 26,
+            "exposure": 76,
+            "exposure_units": 76,
+            "frequency_per_unit": 0.342105
+          }
+        ],
+        "total_claims": 174,
+        "total_exposure_units": 469,
+        "overall_frequency_per_unit": 0.371002,
+        "unweighted_mean_frequency": 0.370876,
+        "frequency_std_across_years": 0.031135,
+        "min_year_frequency": 0.342105,
+        "max_year_frequency": 0.432836
+      }
+    },
+    "severityAnalysis": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "historical_severity_analysis",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Empirical severity distribution moments and order statistics",
+      "parameters": {
+        "loss_basis": "ground_up",
+        "sample_size": 174
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.453439+00:00",
+      "reproducibility_hash": "54e5ed60e99c2db6",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "count": 174,
+        "total_incurred": 1311898.65,
+        "mean": 7539.65,
+        "std": 30548.91,
+        "cv": 4.0518,
+        "skewness": 9.72,
+        "kurtosis_excess": 102.1818,
+        "min": 1004.68,
+        "p50_median": 3275.47,
+        "p75": 5307.14,
+        "p90": 7022.43,
+        "p95": 11059.67,
+        "p99": 126785,
+        "max": 358000,
+        "open_reserve_ratio_pct": 12.17
+      }
+    },
+    "largeLossSeg": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "large_loss_segmentation",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Empirical attritional vs. excess-of-threshold large-loss split",
+      "parameters": {
+        "threshold": 100000,
+        "sample_size": 174
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.464276+00:00",
+      "reproducibility_hash": "0c11b05e3d5a8cbd",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "total_claims": 174,
+        "total_incurred": 1311898.65,
+        "attritional_count": 171,
+        "attritional_total": 679398.65,
+        "attritional_mean": 3973.09,
+        "large_loss_count": 3,
+        "large_loss_total": 632500,
+        "large_loss_share_pct": 48.21,
+        "capped_layer_total": 979398.65,
+        "excess_above_threshold_total": 332500,
+        "excess_ratio_pct": 25.34,
+        "top3_concentration_pct": 48.21
+      }
+    },
+    "freqFit": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "frequency_distribution_fitting",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Maximum Likelihood Poisson vs. Overdispersed Negative Binomial comparison",
+      "parameters": {
+        "observations": 7
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.479725+00:00",
+      "reproducibility_hash": "2383bfdd5cae58da",
+      "warnings": [
+        "Sample variance <= mean (no overdispersion); Negative Binomial degenerates to Poisson."
+      ],
+      "limitations": [],
+      "output": {
+        "sample_mean": 24.8571,
+        "sample_variance": 10.1429,
+        "variance_to_mean_ratio": 0.408,
+        "overdispersed": false,
+        "poisson": {
+          "lambda": 24.8571,
+          "log_likelihood": -18.9164,
+          "aic": 39.8327,
+          "bic": 39.7786
+        },
+        "negative_binomial": {
+          "converged": false,
+          "note": "No overdispersion observed; Poisson preferred."
+        },
+        "recommended_family": "Poisson"
+      }
+    },
+    "sevFit": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "severity_distribution_fitting",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Maximum Likelihood Estimation with floc=0 across Lognormal, Gamma, Weibull, and Lomax (Pareto Type II)",
+      "parameters": {
+        "sample_size": 174,
+        "left_truncation_deductible": 0,
+        "right_censoring_limit": null
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.495511+00:00",
+      "reproducibility_hash": "5cbd060cc933c5b3",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "best_fit_by_aic": "lognormal",
+        "fits": [
+          {
+            "family": "lognormal",
+            "params": [
+              0.844539,
+              0,
+              3387.667848
+            ],
+            "log_likelihood": -1631.7495,
+            "aic": 3267.499,
+            "bic": 3273.8171,
+            "ks_statistic": 0.1006,
+            "ks_p_value": 0.0551,
+            "implied_mean": 4839.27
+          },
+          {
+            "family": "pareto_lomax",
+            "params": [
+              3.200559,
+              0,
+              12087.259626
+            ],
+            "log_likelihood": -1661.5307,
+            "aic": 3327.0614,
+            "bic": 3333.3795,
+            "ks_statistic": 0.2255,
+            "ks_p_value": 0,
+            "implied_mean": 5492.81
+          },
+          {
+            "family": "weibull",
+            "params": [
+              0.756976,
+              0,
+              5512.775602
+            ],
+            "log_likelihood": -1700.8348,
+            "aic": 3405.6696,
+            "bic": 3411.9877,
+            "ks_statistic": 0.2409,
+            "ks_p_value": 0,
+            "implied_mean": 6514.34
+          },
+          {
+            "family": "gamma",
+            "params": [
+              0.748469,
+              0,
+              10073.431461
+            ],
+            "log_likelihood": -1722.0716,
+            "aic": 3448.1432,
+            "bic": 3454.4614,
+            "ks_statistic": 0.2772,
+            "ks_p_value": 0,
+            "implied_mean": 7539.65
+          }
+        ]
+      }
+    },
+    "gof": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "goodness_of_fit_diagnostics",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Kolmogorov-Smirnov, Cramér-von Mises, and Empirical vs. Theoretical Quantile Audit",
+      "parameters": {
+        "family": "lognormal",
+        "sample_size": 174
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.510691+00:00",
+      "reproducibility_hash": "118ac481b74b82b8",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "family": "lognormal",
+        "fitted_params": [
+          0.844539,
+          0,
+          3387.667848
+        ],
+        "ks_statistic": 0.1006,
+        "ks_p_value": 0.0551,
+        "cvm_statistic": 0.322,
+        "cvm_p_value": 0.1173,
+        "passes_05_ks": true,
+        "quantile_comparison": [
+          {
+            "quantile": 0.25,
+            "empirical": 1910.29,
+            "theoretical": 1916.52
+          },
+          {
+            "quantile": 0.5,
+            "empirical": 3275.47,
+            "theoretical": 3387.67
+          },
+          {
+            "quantile": 0.75,
+            "empirical": 5307.14,
+            "theoretical": 5988.1
+          },
+          {
+            "quantile": 0.9,
+            "empirical": 7022.43,
+            "theoretical": 9998.76
+          },
+          {
+            "quantile": 0.95,
+            "empirical": 11059.67,
+            "theoretical": 13589.32
+          },
+          {
+            "quantile": 0.99,
+            "empirical": 126785,
+            "theoretical": 24163.24
+          }
+        ]
+      }
+    },
+    "uncertainty": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "parameter_uncertainty",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Seeded non-parametric bootstrap (90% and 95% confidence intervals)",
+      "parameters": {
+        "sample_size": 174,
+        "bootstrap_samples": 1000
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:47:33.527578+00:00",
+      "reproducibility_hash": "247fb3bb7a648e2a",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "mean_point_estimate": 7539.65,
+        "mean_se": 2224.61,
+        "mean_ci_90": [
+          4447.33,
+          11458.83
+        ],
+        "mean_ci_95": [
+          4040.73,
+          12726.13
+        ],
+        "p95_ci_90": [
+          7431.82,
+          17181.88
+        ]
+      }
+    },
+    "credibility": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "credibility_assessment",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Classical Limited Fluctuation Credibility (Frequency & Compound Pure Premium)",
+      "parameters": {
+        "claim_count": 174,
+        "severity_cv": 1.6,
+        "tolerance_k": 0.05,
+        "confidence_p": 0.9
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.540642+00:00",
+      "reproducibility_hash": "27a59942e267c9dc",
+      "warnings": [],
+      "limitations": [
+        "Partial credibility requires blending client empirical loss cost with an external industry benchmark complement of credibility (1 - Z)."
+      ],
+      "output": {
+        "full_credibility_frequency_claims": 1083,
+        "full_credibility_pure_premium_claims": 3853,
+        "frequency_credibility_z": 0.401,
+        "pure_premium_credibility_z": 0.2125,
+        "complement_weight_required": 0.7875,
+        "credibility_tier": "Low"
+      }
+    },
+    "lossDevCheck": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "loss_development_ibnr",
+      "status": "Blocked",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Volume-Weighted Chain-Ladder Development & IBNR",
+      "parameters": {
+        "tail_factor": 1
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:47:33.556065+00:00",
+      "reproducibility_hash": "4e203a845bc69891",
+      "warnings": [],
+      "limitations": [
+        "Historical multi-valuation loss development triangle (minimum 3 origin years x 3 valuation ages) is NOT available. This engine NEVER fabricates missing triangles. Obtain annual historical valuation snapshots or apply benchmark industry LDFs supplied by a credentialed casualty actuary."
+      ],
+      "output": {
+        "supported": false,
+        "ultimate_losses": [],
+        "total_ibnr": null
+      }
+    },
+    "prospectiveRetention100k": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "retention_layer_calculation",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Prospective Monte Carlo Per-Claim/Layer & Annual Aggregate Stop-Loss Slicing",
+      "parameters": {
+        "model_type": "compound_poisson_lognormal",
+        "expected_claim_count": 18.5,
+        "frequency_family": "negative_binomial",
+        "frequency_variance_to_mean": 1.4,
+        "severity_mean": 7539.6474137931045,
+        "severity_cv": 1.6,
+        "proposed_deductible": 10000,
+        "attachment_point": 10000,
+        "layer_limit": 90000,
+        "aggregate_retention_limit": 350000,
+        "n_simulations": 10000,
+        "random_seed": 20261214
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:47:33.618072+00:00",
+      "reproducibility_hash": "c5c3b4bf11441a3e",
+      "warnings": [
+        "Theoretical transferred losses represent mathematical slicing above the modelled retention layer and do NOT establish reinsurance market availability or pricing."
+      ],
+      "limitations": [],
+      "output": {
+        "expected_gross_loss": 140306.03,
+        "expected_retained_loss": 138447.67,
+        "expected_transferred_loss_theoretical": 1858.35,
+        "retained_share_pct": 98.68,
+        "retained_p75": 172867.69,
+        "retained_p90": 217207.6,
+        "retained_p95": 245717.21,
+        "retained_p99": 310187.68,
+        "retained_tvar_95": 284288.78,
+        "prob_aggregate_cap_breach": 0.0034
+      }
+    },
+    "adverseScenarios": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "adverse_loss_scenarios",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Prospective Deterministic-Parameter Stress Testing (Frequency, Severity & Combined Shocks)",
+      "parameters": {
+        "base_model_type": "compound_poisson_lognormal"
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:47:33.824025+00:00",
+      "reproducibility_hash": "ccc59aafb4c07779",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "baseline": {
+          "expected_gross_loss": 140299.57,
+          "expected_retained_loss": 138427.53,
+          "expected_transferred_loss_theoretical": 1872.04,
+          "retained_share_pct": 98.67,
+          "retained_p75": 171270.8,
+          "retained_p90": 214259.62,
+          "retained_p95": 242547.93,
+          "retained_p99": 303664.99,
+          "retained_tvar_95": 280137.77,
+          "prob_aggregate_cap_breach": 0.0026
+        },
+        "frequency_shock": {
+          "expected_gross_loss": 189208.53,
+          "expected_retained_loss": 186697.66,
+          "expected_transferred_loss_theoretical": 2510.87,
+          "retained_share_pct": 98.67,
+          "retained_p75": 225292.82,
+          "retained_p90": 274301.09,
+          "retained_p95": 305732.54,
+          "retained_p99": 376585.14,
+          "retained_tvar_95": 345798.78,
+          "prob_aggregate_cap_breach": 0.017
+        },
+        "severity_shock": {
+          "expected_gross_loss": 189404.42,
+          "expected_retained_loss": 184838.88,
+          "expected_transferred_loss_theoretical": 4565.54,
+          "retained_share_pct": 97.59,
+          "retained_p75": 228466.98,
+          "retained_p90": 283808.73,
+          "retained_p95": 318527.79,
+          "retained_p99": 392685.75,
+          "retained_tvar_95": 364018.51,
+          "prob_aggregate_cap_breach": 0.0259
+        },
+        "combined_adverse_shock": {
+          "expected_gross_loss": 218827.86,
+          "expected_retained_loss": 214286.42,
+          "expected_transferred_loss_theoretical": 4541.44,
+          "retained_share_pct": 97.92,
+          "retained_p75": 259962.12,
+          "retained_p90": 314490.87,
+          "retained_p95": 353504.3,
+          "retained_p99": 426468.82,
+          "retained_tvar_95": 396880.89,
+          "prob_aggregate_cap_breach": 0.0528
+        }
+      }
+    }
+  },
+  "modelling": {
+    "methodologySelectionRationale": "For Pacific Ridge Civil Infrastructure Ltd.'s existing commercial automobile program, an exposure-adjusted compound frequency-severity methodology is appropriate because the fleet generates recurring claims of heterogeneous severity, including infrequent substantial losses. Historical experience comprises 174 claims across 469 vehicle-exposure units, with an exposure-weighted frequency of 0.371002 claims per unit. The severity distribution is materially right-skewed, with empirical skewness of 9.72, excess kurtosis of 102.1818 and a coefficient of variation of 4.0518. The preferred research methodology is an exposure-adjusted Poisson frequency model combined with a segmented attritional and large-loss severity model. A Lognormal distribution is the preferred candidate for the attritional component, subject to refitting on appropriately segmented data, while the large-loss component requires separate treatment and external credibility support. The supplied prospective simulation is useful as a conditional scenario but is not sufficiently reconciled with historical experience to constitute a selected prospective loss estimate. Existing-program evaluation should prioritize reconciliation of historical coverage terms, development to ultimate, prospective exposure changes, loss-cost trends and the economic consequences of alternative retention structures.",
+    "selectedFrequencyModel": "Exposure-adjusted Poisson frequency model, using vehicle exposure as the frequency offset and the observed exposure-weighted frequency of 0.371002 as the preliminary experience indication. The deterministic fitting service recommends Poisson: annual claim counts have a sample mean of 24.8571, sample variance of 10.1429 and variance-to-mean ratio of 0.408. The Negative Binomial fit did not converge because the sample exhibits no observed overdispersion. These diagnostics are based on annual counts rather than an explicitly exposure-offset regression, so the Poisson selection remains provisional pending exposure-adjusted residual diagnostics and assessment of fleet composition, mileage and operational changes. Negative Binomial frequency should be retained as a sensitivity model rather than the central empirical selection. The prospective simulation's expected claim count of 18.5 and Negative Binomial variance-to-mean parameter of 1.4 require independent justification before adoption.",
+    "selectedSeverityModel": "Provisional segmented severity methodology: a Lognormal candidate for attritional claims and a separately calibrated large-loss component above the empirical segmentation threshold of 100000. The supplied full-sample Lognormal fit has the lowest AIC of 3267.499 and BIC of 3273.8171, with fitted parameters [0.844539, 0, 3387.667848]. However, its implied mean of 4839.27 is below the observed mean of 7539.65, and its theoretical 99th percentile of 24163.24 materially understates the empirical 99th percentile of 126785. Consequently, the full-sample Lognormal is not recommended as a standalone tail model. The attritional component should be refitted using a likelihood consistent with the segmentation and applicable observation mechanisms. The large-loss component should use externally informed frequency and excess-severity assumptions, with empirical resampling and alternative heavy-tail specifications used for sensitivity testing. Only 3 historical large losses are available, which is insufficient to establish a reliable standalone parametric tail fit. No segmented prospective severity model has yet been verified by the deterministic service.",
+    "alternativeModelsConsidered": [
+      "Negative Binomial frequency: retained for prospective stress testing and possible unobserved heterogeneity. Historical fitting did not support overdispersion, and the supplied Negative Binomial fit did not converge.",
+      "Exposure-adjusted Poisson regression with operational covariates: preferred extension when mileage, vehicle class, territory, utilization and changes in fleet composition become available.",
+      "Underdispersed count models, including generalized Poisson or Conway-Maxwell-Poisson: potential diagnostic alternatives if underdispersion persists after exposure adjustment. The limited annual history does not presently justify additional parameter complexity.",
+      "Single-distribution Lognormal severity: best reported relative fit but insufficiently responsive to the observed extreme-loss experience. Suitable as a comparison model rather than the sole basis for retention selection.",
+      "Gamma severity: fitted AIC of 3448.1432 and KS statistic of 0.2772 indicate weaker distributional fit despite matching the observed mean of 7539.65.",
+      "Weibull severity: fitted AIC of 3405.6696 and KS statistic of 0.2409 indicate weaker fit than the Lognormal candidate.",
+      "Lomax severity: fitted AIC of 3327.0614 and KS statistic of 0.2255 do not support its selection as a full-distribution model. Its suitability for excess losses cannot be inferred from the full-sample fit.",
+      "Spliced Lognormal and generalized Pareto severity: conceptually suitable for a heterogeneous commercial automobile portfolio, but the observed large-loss sample is inadequate for an independently credible tail calibration.",
+      "Empirical severity resampling: useful for sensitivity testing observed large-loss concentration, but incapable of generating unobserved extreme severities without an additional tail assumption.",
+      "Coverage-specific frequency-severity models: potentially preferable if automobile liability, physical damage and other coverage components can be reliably separated. Their differing settlement patterns and severity characteristics may explain part of the observed heterogeneity."
+    ],
+    "diagnosticInterpretation": "Frequency: The historical exposure-weighted frequency is 0.371002, compared with an unweighted mean annual frequency of 0.370876. Annual frequencies range from 0.342105 to 0.432836, with a standard deviation of 0.031135. The count-based Poisson fit has AIC 39.8327 and BIC 39.7786. The observed variance-to-mean ratio of 0.408 does not support an overdispersed Negative Binomial central model. Nevertheless, only 7 annual observations are available, and changing exposures limit the interpretation of raw-count dispersion. Severity: The historical median is 3275.47, the mean is 7539.65, the standard deviation is 30548.91 and the maximum is 358000. The difference between the central experience and extreme losses is economically important. The Lognormal KS statistic is 0.1006 with p-value 0.0551, while the Cramér-von Mises statistic is 0.322 with p-value 0.1173. The reported KS test passes the service's 0.05 criterion, but this is not affirmative evidence of adequate tail fit. The fitted Lognormal overstates the empirical 90th and 95th percentiles while substantially understating the empirical 99th percentile. Goodness-of-fit p-values should also be interpreted cautiously where distribution parameters are estimated from the same observations, unless appropriately calibrated. Large-loss segmentation identifies 171 attritional claims with mean severity of 3973.09 and 3 large losses totaling 632500. Those large losses account for 48.21% of historical incurred losses. The historical capped-layer total is 979398.65, and losses above the threshold total 332500, representing 25.34% of historical incurred losses. Observation mechanisms: The severity fit assumes a left-truncation deductible of 0 and no right-censoring limit. Those are service inputs, not independently verified policy characteristics. The minimum observed severity of 1004.68 warrants investigation of reporting thresholds, deductible filtering and data extraction practices. Historical policy limits, settlements at limits and reporting practices must be audited before accepting an uncensored ground-up model. Development: The open-reserve ratio is 12.17%, indicating that the incurred experience includes outstanding reserves. The development service was blocked because historical multi-valuation triangles were unavailable. No supported ultimate loss estimate or IBNR provision was produced. The observed incurred distribution must not be treated as fully developed ultimate experience.",
+    "prospectiveLossSummary": "The deterministic retention simulation reports expected gross loss of 140306.03, expected retained loss of 138447.67 and theoretical expected transferred loss of 1858.35. The reported retained share is 98.68%. Retained loss percentiles are 172867.69 at P75, 217207.6 at P90, 245717.21 at P95 and 310187.68 at P99. Retained TVaR at 95% is 284288.78, and the reported aggregate-cap breach probability is 0.0034. These are conditional simulation results, not selected prospective ultimate losses. The simulation uses an expected claim count of 18.5, severity mean of 7539.6474137931045, severity coefficient of variation of 1.6 and 10000 simulations. Its frequency-family parameter specifies Negative Binomial with variance-to-mean of 1.4, notwithstanding the compound_poisson_lognormal model-type label. The expected count has not been reconciled to the observed exposure-adjusted frequency and the client's prospective fleet. The severity coefficient of variation is materially below the observed 4.0518, and the simulated severity specification is not equivalent to the fitted full-sample Lognormal. These discrepancies require resolution before the simulation can be used for budgeting, pricing or captive funding. The separate adverse-scenario service reports a baseline expected gross loss of 140299.57 and expected retained loss of 138427.53; these results should be kept distinct from the retention simulation rather than treated as a single interchangeable output. No independently verified prospective result is available for the recommended segmented model.",
+    "uncertaintyAndTailAssessment": "Parameter uncertainty is substantial. The seeded non-parametric bootstrap reports a historical mean severity estimate of 7539.65 with standard error of 2224.61, a 90% confidence interval of [4447.33, 11458.83] and a 95% confidence interval of [4040.73, 12726.13]. The 90% bootstrap confidence interval for the severity 95th percentile is [7431.82, 17181.88]. These intervals measure sampling uncertainty in the supplied historical experience; they are not predictive intervals for future aggregate losses and do not capture unobserved extremes, reserve deterioration, structural changes, inflation or all model-selection uncertainty. A claim-level non-parametric bootstrap is especially sensitive to the limited number of extreme observations and may fail to represent dependence between claims arising from the same event. The reported limited-fluctuation credibility assessment classifies the experience as Low, with frequency credibility of 0.401, pure-premium credibility of 0.2125 and required complement weight of 0.7875. Full-credibility standards are 1083 frequency claims and 3853 pure-premium claims under the supplied assumptions. The credibility calculation uses severity CV of 1.6 rather than the observed 4.0518; its pure-premium credibility result is therefore conditional and should be recalculated under reconciled severity assumptions. No qualifying external benchmark has been supplied to complete the credibility blend. The adverse-scenario service reports frequency-shock expected retained loss of 186697.66, retained P95 of 305732.54 and retained TVaR at 95% of 345798.78; severity-shock expected retained loss of 184838.88, retained P95 of 318527.79 and retained TVaR at 95% of 364018.51; and combined-adverse expected retained loss of 214286.42, retained P95 of 353504.3, retained P99 of 426468.82 and retained TVaR at 95% of 396880.89. The combined-adverse reported aggregate-cap breach probability is 0.0528. The stress results demonstrate meaningful sensitivity but do not establish a comprehensive adverse distribution. Some retained stress percentiles exceed the stated aggregate retention limit of 350000. The interaction between uncapped deductible losses, aggregate-protected layers and reported total retained loss must be clarified before interpreting the limit as a maximum annual obligation. Further modelling should incorporate parameter resampling, alternative tail assumptions, development uncertainty, exposure uncertainty and event-level dependence. Simulation sampling error should be evaluated separately from parameter and structural uncertainty.",
+    "retentionComparisonInsights": "The supplied prospective structure specifies a deductible of 10000, attachment point of 10000, layer limit of 90000 and aggregate retention limit of 350000. Under the supplied simulation, the retained share of 98.68% and theoretical transferred loss of 1858.35 indicate that the proposed structure transfers relatively little expected loss under that particular calibration. This does not establish that the structure provides insufficient catastrophe protection, because the simulation's severity variability and extreme-loss representation remain unresolved. Historical segmentation provides a materially different perspective: 3 large losses account for 48.21% of historical incurred losses, and the excess-above-threshold ratio is 25.34%. These historical figures are not directly comparable to prospective layer-transfer percentages without reconciling development, observation mechanisms, exposure, severity calibration and contractual definitions. The severity-shock scenario reports theoretical transferred loss of 4565.54, while the combined-adverse scenario reports 4541.44. These are mathematical layer allocations, not evidence of executable reinsurance terms. The aggregate protection requires particular attention because retained stress percentiles can exceed the stated aggregate retention limit. Confirm whether the aggregate applies only to the retained layer, excludes underlying deductible payments, includes expenses, or is implemented differently by the service. Only one prospective retention configuration has been supplied, and the current program's verified contractual structure and economic costs are unavailable. A defensible existing-program comparison requires matched simulations of the incumbent structure and alternative retentions using identical exposure, ultimate-loss, trend, severity and frequency assumptions. Compare expected retained loss, tail loss, aggregate exhaustion, collateral requirements, liquidity needs, risk-adjusted capital consumption, expenses and actual quoted insurance costs. No optimal retention or economic advantage can presently be established. Theoretical transferred losses do not establish reinsurance availability, price, capacity or contractual recoverability.",
+    "materialAssumptions": [
+      {
+        "category": "Exposure",
+        "title": "Prospective fleet exposure",
+        "valueText": "Use the prospective commercial automobile fleet specified in the engagement context, subject to confirmation of earned vehicle exposure and operating characteristics.",
+        "provenanceType": "CLIENT_ESTIMATE",
+        "rationale": "The proposed fleet is a client planning input rather than a deterministic service-verified earned exposure observation.",
+        "sensitivityRange": "Test changes in earned vehicle exposure, utilization, mileage, vehicle mix and operating territory. No verified numerical sensitivity range has been supplied."
+      },
+      {
+        "category": "Frequency",
+        "title": "Historical exposure-adjusted frequency",
+        "valueText": "0.371002 claims per vehicle-exposure unit, based on 174 claims and 469 exposure units.",
+        "provenanceType": "OBSERVED_EMPIRICAL",
+        "rationale": "The exposure-weighted rate is the appropriate preliminary experience indication for a fleet with changing annual vehicle exposure. Its prospective applicability remains subject to development and operational adjustments.",
+        "sensitivityRange": "Observed annual frequency range of 0.342105 to 0.432836; this is a historical range, not a prospective confidence interval."
+      },
+      {
+        "category": "Frequency",
+        "title": "Central frequency distribution",
+        "valueText": "Exposure-adjusted Poisson with a vehicle-exposure offset, provisionally selected for the central research model.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The service recommends Poisson and reports no observed overdispersion. The proposed exposure-offset implementation requires a further deterministic fit and diagnostic review.",
+        "sensitivityRange": "Compare against the supplied Negative Binomial scenario with variance-to-mean of 1.4 and alternative exposure-adjusted count models if supported by further diagnostics."
+      },
+      {
+        "category": "Frequency",
+        "title": "Existing prospective simulation frequency inputs",
+        "valueText": "Expected claim count of 18.5 and Negative Binomial variance-to-mean of 1.4, as specified in the supplied simulation parameters.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "These are documented scenario inputs but their originating judgment and empirical justification are unavailable. Treating them as provisional hypotheses avoids attributing them to the client, a consultant or an external benchmark without evidence.",
+        "sensitivityRange": "Recalculate against the exposure-adjusted Poisson indication and the supplied adverse frequency scenario. Do not adopt the existing expected count without reconciliation."
+      },
+      {
+        "category": "Severity",
+        "title": "Historical incurred severity",
+        "valueText": "Mean 7539.65, median 3275.47, standard deviation 30548.91 and coefficient of variation 4.0518.",
+        "provenanceType": "OBSERVED_EMPIRICAL",
+        "rationale": "These are deterministic empirical statistics from the supplied ground-up incurred loss dataset. They are not independently verified ultimate, trended or prospective severity selections.",
+        "sensitivityRange": "The service reports a 90% bootstrap mean interval of [4447.33, 11458.83] and a 95% bootstrap mean interval of [4040.73, 12726.13]."
+      },
+      {
+        "category": "Severity",
+        "title": "Attritional severity distribution",
+        "valueText": "Lognormal candidate for the attritional loss component, subject to separate refitting. The existing full-sample Lognormal fit uses parameters [0.844539, 0, 3387.667848].",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The Lognormal has the strongest reported relative distributional diagnostics, but its full-sample tail fit is inadequate. The reported full-sample parameters are not proposed as fitted attritional parameters.",
+        "sensitivityRange": "Compare segmented Lognormal, alternative positive severity distributions and empirical attritional resampling using threshold-consistent estimation."
+      },
+      {
+        "category": "Large losses",
+        "title": "Observed large-loss concentration",
+        "valueText": "At the service's threshold of 100000, 3 large losses total 632500 and account for 48.21% of incurred losses. The excess-above-threshold total is 332500.",
+        "provenanceType": "OBSERVED_EMPIRICAL",
+        "rationale": "The observed concentration demonstrates that extreme claims materially influence historical loss cost and cannot be ignored in retention analysis.",
+        "sensitivityRange": "Evaluate threshold stability, leave-out sensitivity for individual large claims and alternative large-loss recurrence assumptions. The threshold is a segmentation input, not a statistically validated optimum."
+      },
+      {
+        "category": "Large losses",
+        "title": "Separate large-loss frequency and excess severity",
+        "valueText": "Model large losses separately from attritional severity, using externally informed calibration when credible comparable evidence becomes available.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The limited observed tail sample cannot support an independently credible extreme-value calibration. A separate component allows explicit treatment of tail uncertainty without forcing the body distribution to explain all losses.",
+        "sensitivityRange": "Compare empirical large-loss resampling, externally supported excess-severity models and adverse tail scenarios. No verified external tail parameters are currently available."
+      },
+      {
+        "category": "Severity",
+        "title": "Existing prospective simulation severity calibration",
+        "valueText": "Severity mean of 7539.6474137931045 and coefficient of variation of 1.6.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "These are verified simulation settings, but their actuarial selection and source have not been documented. The coefficient of variation differs materially from the observed 4.0518.",
+        "sensitivityRange": "Compare the supplied coefficient of variation of 1.6 with the empirical coefficient of variation of 4.0518 and a separately calibrated segmented severity model."
+      },
+      {
+        "category": "Observation mechanism",
+        "title": "Ground-up observation without truncation or censoring",
+        "valueText": "The fitted severity model specifies a left-truncation deductible of 0 and no right-censoring limit.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "These are supplied fitting assumptions, not confirmed historical contract terms. The minimum observed severity of 1004.68 warrants investigation of possible missing small losses. Policy-limit censoring could also distort tail calibration.",
+        "sensitivityRange": "Refit under verified historical deductibles, reporting thresholds and policy limits. Compare uncensored modelling with truncation-adjusted and censoring-adjusted likelihoods."
+      },
+      {
+        "category": "Loss development",
+        "title": "Historical reserve maturity",
+        "valueText": "Open-reserve ratio of 12.17%. Ultimate losses and total IBNR were not produced by the development service.",
+        "provenanceType": "OBSERVED_EMPIRICAL",
+        "rationale": "The observed reserve component establishes that the incurred data include outstanding amounts and should not automatically be regarded as settled or fully developed.",
+        "sensitivityRange": "Evaluate alternative actuarially supported development and reserve deterioration scenarios when valuation histories or appropriate external development factors are available."
+      },
+      {
+        "category": "Loss development",
+        "title": "Prospective ultimate loss basis",
+        "valueText": "Develop historical claims to ultimate before selecting prospective loss costs. Do not assume that missing IBNR is zero or that the blocked service's tail-factor input constitutes a validated selection.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The chain-ladder calculation is unsupported without multi-valuation data. Ultimate-loss adjustment is necessary for a mature prospective casualty analysis.",
+        "sensitivityRange": "Compare supported paid and incurred development selections, external development benchmarks and alternative tail-development assumptions after data acquisition."
+      },
+      {
+        "category": "Credibility",
+        "title": "Limited-fluctuation credibility settings",
+        "valueText": "Severity CV of 1.6, tolerance of 0.05 and confidence of 0.9. The resulting frequency credibility is 0.401 and pure-premium credibility is 0.2125, with complement weight of 0.7875.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The deterministic results are verified conditional on the supplied inputs, but the judgment underlying the selected credibility parameters is undocumented. The severity CV assumption requires reconciliation to empirical experience.",
+        "sensitivityRange": "Recalculate with the observed severity CV of 4.0518 and other actuarially approved variability assumptions. Obtain an applicable external complement before completing any blend."
+      },
+      {
+        "category": "Credibility",
+        "title": "External complement of credibility",
+        "valueText": "A comparable commercial automobile benchmark is required but no independently verified benchmark value has been supplied or adopted.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The credibility service identifies Low credibility and requires a complement. The proposal to source one is a research recommendation, not an existing external benchmark.",
+        "sensitivityRange": "Assess alternative independently documented benchmarks matched for jurisdiction, coverage, fleet class, deductible, limits, development and prospective cost level."
+      },
+      {
+        "category": "Trend",
+        "title": "Prospective frequency and severity trend",
+        "valueText": "No independently supported frequency trend, severity inflation, social inflation or prospective cost-level adjustment has been supplied.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Historical incurred severity should not be assumed directly representative of future claim costs. Repair inflation, bodily injury settlement dynamics and operational changes may affect the prospective distribution.",
+        "sensitivityRange": "Apply separately supported attritional and large-loss trend scenarios when credible external evidence and historical claim dates are available. No numerical trend selection is currently justified."
+      },
+      {
+        "category": "Dependence",
+        "title": "Claim and event dependence",
+        "valueText": "Conditional independence between claim frequency and severity may be used as a preliminary modelling hypothesis, subject to explicit common-event and fleet-level stress testing.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Multiple claims can arise from a common collision or operating environment. The supplied aggregate diagnostics do not establish independence or identify event clustering.",
+        "sensitivityRange": "Compare independent claim simulation with event-level aggregation, fleet heterogeneity and correlated adverse frequency-severity scenarios."
+      },
+      {
+        "category": "Retention",
+        "title": "Supplied prospective retention configuration",
+        "valueText": "Deductible 10000, attachment point 10000, layer limit 90000 and aggregate retention limit 350000.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "These terms are documented modelling inputs, but no executed contract or independently confirmed consultant selection has been supplied. They must remain an illustrative scenario pending contractual verification.",
+        "sensitivityRange": "Compare the verified incumbent structure with alternative per-claim retentions, layer limits and aggregate protections using matched deterministic simulations."
+      },
+      {
+        "category": "Simulation",
+        "title": "Monte Carlo and adverse scenario implementation",
+        "valueText": "The supplied retention run uses 10000 simulations and random seed 20261214. Adverse results are supplied for frequency, severity and combined shocks.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The simulation settings are reproducible service inputs but do not establish convergence, tail adequacy or the actuarial suitability of the shock assumptions. The actual shock multipliers are not provided.",
+        "sensitivityRange": "Perform independent-seed convergence checks, parameter-resampled simulations and documented adverse calibrations. Reconcile the model-type label with the actual frequency-family implementation."
+      }
+    ],
+    "limitationsRequiringActuarialJudgment": [
+      "This is an actuarial research and modelling assessment, not a signed actuarial opinion, reserve certification, premium recommendation or capital adequacy determination.",
+      "The deterministic outputs establish historical observations and conditional model results; they do not establish that the supplied assumptions are suitable for the prospective program.",
+      "Only 7 annual frequency observations and 174 claims are available. The frequency distribution, severity variability and extreme-loss recurrence are subject to material credibility limitations.",
+      "The historical experience contains only 3 large losses under the supplied segmentation. Parametric tail estimation, extreme quantile extrapolation and retention-layer pricing require substantial external support and actuarial judgment.",
+      "The full-sample Lognormal has the best reported relative fit but materially understates the empirical 99th percentile. Aggregate simulations based solely on a lighter-tailed calibration may understate retained volatility and transferred loss.",
+      "The frequency fit is based on annual count observations rather than an explicitly verified exposure-offset regression. Fleet growth, exposure homogeneity and potential changes in reporting practices require further investigation.",
+      "The prospective expected claim count of 18.5 has not been reconciled to historical exposure-adjusted experience or the prospective fleet. The supplied frequency-family and model-type fields are also inconsistent in their descriptions.",
+      "The simulation and credibility assessment use a severity coefficient of variation of 1.6, whereas the empirical coefficient of variation is 4.0518. The difference requires documented actuarial support rather than automatic adoption of either value.",
+      "No historical multi-valuation loss development triangle is available. The development service explicitly blocked chain-ladder and IBNR estimation. Neither a zero IBNR assumption nor an ultimate loss selection is supported.",
+      "Open reserves may develop favorably or adversely. Recent policy years may contain unreported claims, immature case estimates, delayed large-loss emergence and reopened claims.",
+      "Ground-up data labelling does not establish the absence of left truncation, deductible filtering, reporting thresholds or right censoring at policy limits. The historical observation mechanism must be independently verified.",
+      "The bootstrap measures uncertainty conditional on the observed sample and cannot adequately represent losses beyond the historical maximum, systematic reserve bias or prospective structural change.",
+      "No validated external benchmark or documented consultant-selected assumptions have been provided. Accordingly, no numerical assumption has been attributed to EXTERNAL_BENCHMARK or CONSULTANT_ASSUMPTION without supporting provenance.",
+      "The supplied adverse scenarios do not disclose the underlying shock magnitudes or complete contract-slicing mechanics. Retained stress percentiles above the stated aggregate retention limit require reconciliation before the aggregate can be treated as an enforceable total-loss ceiling.",
+      "The incumbent insurance structure, actual premium, commissions, collateral, claims administration costs, captive operating expenses, taxes and cost of capital are unavailable. Economic superiority of a proposed retention cannot be established from expected losses alone.",
+      "Currency, loss-adjustment expense treatment, recoveries, salvage, subrogation, historical coverage changes and claim-count definitions require confirmation before financial interpretation.",
+      "The deterministic outputs reference both pacific-ridge-clean-v1 and v1 dataset identifiers. Their linkage and consistency should be verified before treating all service results as arising from an identical analytical population.",
+      "The theoretical transferred loss figures are mathematical allocations only. They do not establish reinsurance market availability, pricing, contractual recoverability, insurer appetite or capacity."
+    ],
+    "additionalResearchOrDataNeeded": [
+      "Obtain claim-level historical loss runs with unique claim and occurrence identifiers, accident dates, reporting dates, closure dates, valuation dates, paid amounts, case reserves, expense components, recoveries, coverage classifications and open or closed status.",
+      "Obtain historical paid, incurred and reported-claim valuation snapshots sufficient to construct development triangles. The deterministic development service specifies a minimum of 3 origin years by 3 valuation ages; obtain more extensive maturity histories where available.",
+      "Where historical triangles cannot be reconstructed, obtain appropriately matched external loss development factors and tail assumptions supplied or reviewed by a credentialed casualty actuary, with documented source, valuation basis and applicability.",
+      "Reconcile the exposure and severity dataset versions, claim populations, valuation dates and historical incurred totals before combining results across deterministic services.",
+      "Confirm prospective earned vehicle exposure, vehicle schedules, utilization, mileage, vehicle type, vehicle value, operating territory, driver characteristics, subcontractor arrangements and anticipated operational changes.",
+      "Obtain historical and current policy wordings, deductibles, self-insured retentions, per-occurrence limits, aggregate provisions, exclusions, expense treatment and evidence of any coverage changes during the historical period.",
+      "Audit potential left truncation and right censoring using deductible schedules, small-claim registers, zero-payment claims, claims settled at limits, uninsured losses and reporting instructions. Request deterministic refits using verified observation mechanisms.",
+      "Investigate the individual large losses, including cause, coverage, litigation status, reserve adequacy, recurrence potential, preventability, policy-limit involvement and common-occurrence characteristics.",
+      "Source independently documented commercial automobile frequency, severity, pure-premium, large-loss incidence, excess-severity, trend and development benchmarks matched to the relevant jurisdiction and fleet characteristics. Record adopted external values as EXTERNAL_BENCHMARK only after verification.",
+      "Obtain documented actuarial selections for development, trend, credibility standards, large-loss treatment and prospective exposure adjustments. Record professionally supplied judgment as CONSULTANT_ASSUMPTION where appropriately supported.",
+      "Request a deterministic exposure-offset Poisson fit with annual residual diagnostics, dispersion assessment and prospective expected-count calculation using the confirmed fleet exposure. Compare with appropriately calibrated alternative frequency families.",
+      "Request deterministic attritional severity refitting below the segmentation threshold, a separate large-loss frequency analysis and externally supported excess-severity calibration. Include threshold sensitivity and empirical-versus-modelled limited expected loss diagnostics.",
+      "Request recalculation of credibility using reconciled severity variability, followed by a transparent credibility blend once a suitable external complement has been obtained.",
+      "Request deterministic ultimate and prospective cost-level adjustments before rerunning the aggregate model. Separate observed incurred experience from development, trend and prospective operational adjustments.",
+      "Request a reconciled compound simulation using the selected frequency specification and segmented severity methodology, with explicit frequency-family implementation, parameter uncertainty, event dependence, development uncertainty and simulation convergence diagnostics.",
+      "Obtain the complete adverse-scenario parameters and contractual layer-allocation algorithm. Validate deductible treatment, attachment, exhaustion, aggregate application and any retained amounts outside the aggregate-protected layer using deterministic test cases.",
+      "Request matched deterministic retention simulations for the verified incumbent program and feasible alternative structures. Report gross, retained and theoretical transferred loss, expected layer utilization, retained percentiles, TVaR, aggregate exhaustion probability and liquidity requirements consistently across structures.",
+      "Obtain actual incumbent insurance costs, available binding or indicative quotations where provided by authorized market participants, captive operating expenses, collateral requirements, claims handling costs, investment assumptions, capital constraints and the client's risk appetite before evaluating program economics."
+    ]
+  },
+  "methodologyReview": {
+    "verdict": "REVISIONS_REQUIRED",
+    "executiveAuditSummary": "The proposed exposure-adjusted, segmented frequency-severity framework is a reasonable research direction for Pacific Ridge Civil Infrastructure Ltd.'s commercial automobile experience. The modelling agent correctly recognizes many limitations, particularly the inadequate full-sample Lognormal tail fit, missing loss development information, low credibility and unreconciled simulation assumptions. However, recognizing these deficiencies does not resolve them. The recommended methodology has not actually been implemented and validated, while the available prospective calculations rely on materially different and unsupported assumptions. Independent arithmetic checks confirm the principal historical frequency, severity and large-loss segmentation calculations, but identify material concerns regarding prospective frequency calibration, severity dispersion, credibility, aggregate retention mechanics and stress-test interpretation. The historical experience is neither demonstrated to be complete and uncensored nor developed and trended to a prospective ultimate basis. Consequently, the supplied results are suitable only for preliminary exploratory analysis. They are not sufficiently supported for retention selection, insurance purchasing, captive funding, pricing, reserve determination or capital allocation. A substantive revision cycle and independent validation of the revised calculations are required.",
+    "auditDimensions": {
+      "dataCompleteness": "MATERIAL DEFICIENCY. The annual counts reconcile to 174 claims, exposures reconcile to 469 units, and the severity and segmentation totals reconcile to 1,311,898.65. However, aggregate reconciliation does not establish claim-level completeness. The exposure calculation references pacific-ridge-clean-v1 while the remaining services reference v1, without a documented mapping. Claim-level transactions, unique occurrence identifiers, valuation dates, currency, coverage classifications, historical policy schedules, recoveries, expenses, zero-payment claims and extraction rules are unavailable. Empty assumption-version records further weaken reproducibility and governance. The modelling agent appropriately identifies most of these limitations, but the analytical population remains unverified.",
+      "exposureDefinitions": "MATERIAL DEFICIENCY. The weighted frequency of 174/469 = 0.371002 is arithmetically correct. Nevertheless, the exposure unit has not been demonstrated to represent earned vehicle-years rather than year-end fleet counts, scheduled vehicles or another nominal measure. Changing mileage, vehicle classifications, utilization and operational mix may invalidate a homogeneous exposure assumption. The prospective expected count of 18.5 corresponds to approximately 49.86 exposure units at the historical weighted rate, compared with 76 reported units in 2025. At 76 comparable units, the unadjusted historical indication is approximately 28.20 claims. No prospective fleet reduction or equivalent risk improvement is documented. The modelling agent's attribution of prospective fleet exposure to CLIENT_ESTIMATE is unsupported by the supplied engagement context, which contains no such estimate.",
+      "claimFrequencyMethodology": "PARTIALLY SUPPORTED. An exposure-offset Poisson model is a defensible provisional starting point. The reported raw-count mean, variance and variance-to-mean ratio are consistent with the annual observations, but the constant-mean Poisson fit ignores increasing exposure. An independent intercept-only Poisson calculation using log exposure as an offset produces fitted annual counts ranging from approximately 21.52 to 28.20 and a Pearson dispersion statistic of approximately 0.176 on six residual degrees of freedom. This suggests stronger apparent underdispersion than the raw-count ratio of 0.408, although seven observations are insufficient for a reliable distributional conclusion. Investigate possible data smoothing, reporting conventions, fleet composition and conditional underdispersion. The Negative Binomial result represents a boundary or unsupported-overdispersion case rather than convincing evidence of a successfully fitted competing model. The prospective variance-to-mean ratio of 1.4 is not empirically justified.",
+      "severityMethodology": "MATERIAL DEFICIENCY. The empirical mean of 7,539.65 reconciles to total incurred losses divided by 174. The median of 3,275.47, standard deviation of 30,548.91 and coefficient of variation of 4.0518 support explicit consideration of heterogeneous severity. Segmentation is directionally appropriate, but the proposed attritional distribution has not been fitted to the 171 qualifying claims, and no large-loss recurrence or excess-severity distribution has been calibrated. The simulation instead uses a single Lognormal severity distribution with mean 7,539.65 and CV 1.6. This is neither the reported full-sample maximum-likelihood fit nor the proposed segmented model. The modelling agent correctly discloses this discrepancy but has not resolved it. Coverage-specific severity and settlement characteristics should be investigated before adopting a pooled commercial automobile distribution.",
+      "distributionSelection": "REVISIONS REQUIRED. The Lognormal model has the lowest reported AIC and BIC among the four full-sample candidates, but relative information-criterion superiority does not demonstrate adequate absolute fit or accurate retention-layer costs. Its implied mean of 4,839.27 understates the empirical mean by approximately 35.8%, and its theoretical P99 of 24,163.24 understates the empirical P99 of 126,785 by approximately 80.9%. The fitted Lognormal parameters imply an approximate probability of exceeding 100,000 of only 0.00003, compared with the observed proportion of 3/174 = 0.01724. This discrepancy is economically material even allowing for considerable sampling uncertainty. The reported KS and Cramér-von Mises p-values require calibration for parameter estimation from the same sample. A nominal KS pass does not validate the tail. Require threshold-consistent refits, parametric-bootstrap goodness-of-fit tests and comparisons of expected limited and excess losses at decision-relevant attachments.",
+      "censoringAndTruncation": "MATERIAL DEFICIENCY. Zero left truncation and unrestricted right-tail observation are service inputs, not verified policy or reporting characteristics. The minimum observed claim of 1,004.68 is suspicious for a purportedly unrestricted ground-up dataset. As an illustrative diagnostic, the fitted full-sample Lognormal would imply approximately 7.4% probability below 1,000, or roughly 13 such observations in 174 claims; none are observed. This does not prove truncation because the distribution itself may be misspecified, but it materially strengthens the case for investigation. Historical deductibles, self-insured retentions, reporting thresholds, loss-run extraction criteria, zero-payment closures and policy-limit censoring must be established. Frequency and severity must be adjusted consistently for the verified observation mechanism. The modelling agent recognizes this issue but has not demonstrated an adequate corrected analysis.",
+      "lossDevelopment": "CRITICAL DEFICIENCY. The deterministic development service appropriately blocked chain-ladder estimation because historical valuation triangles were unavailable. Total IBNR is unknown rather than zero. The open-reserve ratio of 12.17% establishes the presence of outstanding amounts but does not quantify remaining development or establish reserve adequacy. No valuation-date-specific maturity assessment, reported-count development, incurred development, paid development, reopening analysis or large-loss case-reserve review is available. The tail-factor input of 1.0 is unsupported and must not be interpreted as a development selection. Recent frequency and severity observations may both be understated. Ultimate prospective loss estimates cannot be validated until a supported development methodology is implemented.",
+      "trendAssumptions": "MATERIAL DEFICIENCY. No explicit frequency trend, severity trend, exposure utilization adjustment, prospective effective date or cost-level normalization has been selected. Pooling nominal incurred claims from 2019 through 2025 without adjustment can distort both severity distribution fitting and the allocation of claims around the 100,000 threshold. Commercial automobile physical damage repair inflation, vehicle technology, parts and labor costs, bodily injury settlement inflation and litigation dynamics may differ substantially. Development and trend must be estimated separately to avoid double counting. Claims should be normalized to a common cost level before threshold selection and prospective retention calculations, with separately justified attritional and large-loss trend assumptions.",
+      "credibility": "MATERIAL DEFICIENCY. The reported limited-fluctuation credibility weights are broadly consistent with the stated inputs and compound Poisson assumptions, but the assumed severity CV of 1.6 has no demonstrated evidentiary basis. Using the empirical CV of 4.0518 as a sensitivity under the same classical formula gives a full pure-premium credibility requirement of approximately 18,850 claims and a credibility weight of approximately 0.0961, rather than 0.2125. The corresponding complement increases from 78.75% to approximately 90.39%. This is not a recommendation to adopt the unstable empirical CV automatically; it demonstrates the material sensitivity of the conclusion. The classical compound Poisson formula also requires reconsideration if Negative Binomial frequency or claim dependence is adopted. No matched external complement or completed credibility blend exists.",
+      "parameterUncertainty": "PARTIALLY ADDRESSED. The seeded 1,000-replicate historical bootstrap provides useful preliminary sampling diagnostics. Its 95% mean-severity interval of 4,040.73 to 12,726.13 indicates substantial uncertainty. It does not address prospective frequency parameters, development, trend, exposure, benchmark uncertainty, severity-family selection or unobserved tail outcomes. Under independent claim resampling, the probability of omitting all three observed large losses from a bootstrap sample is approximately (171/174)^174 = 4.85%, illustrating the sensitivity of the results to a few observations. Dependence may further invalidate claim-level resampling. Require an expanded, appropriately clustered or hierarchical parameter-uncertainty analysis and separate reporting of process, parameter, model and Monte Carlo uncertainty.",
+      "tailRisk": "CRITICAL DEFICIENCY. Three claims represent approximately 1.72% of claim count but 48.21% of incurred losses. Excess losses above 100,000 comprise 332,500, or 25.34% of total incurred losses. The single largest loss of 358,000 represents approximately 27.29% of historical incurred losses. Removing that claim reduces observed mean severity from 7,539.65 to approximately 5,513.87. These concentrations establish that the tail is material and unstable. The prospective severity CV of 1.6 substantially reduces variability relative to observed experience. Under the supplied prospective mean and CV, a moment-matched Lognormal implies approximately 0.21% probability of exceeding 100,000, substantially below the observed 1.72%. Historical experience alone cannot establish the appropriate prospective tail, but this difference demands explicit reconciliation. Three exceedances cannot credibly support an independently estimated generalized Pareto tail. External tail evidence, threshold sensitivity, extreme-loss scenarios and layer-specific expected loss diagnostics are essential.",
+      "dependenceBetweenRisks": "MATERIAL DEFICIENCY. Neither the historical analysis nor the prospective simulations establish independence between claim counts and severities, between individual claims, or across coverage components. A common collision may generate multiple vehicle, bodily injury and property damage claims. Weather, project concentration, driver behavior, fleet utilization and operational conditions may simultaneously affect frequency and severity. The distinction between per-claim and per-occurrence aggregation is especially important for retention calculations. The modelling agent appropriately proposes event-level analysis, but no occurrence identifiers, clustering diagnostics, correlated risk scenarios or alternative dependence models have been supplied. Independence remains an unverified modelling convenience.",
+      "retentionCalculations": "CRITICAL DEFICIENCY. The reported gross, retained and transferred means reconcile within rounding, but accounting reconciliation does not validate contractual slicing. The deductible of 10,000, attachment of 10,000, layer limit of 90,000 and aggregate retention limit of 350,000 require an explicit payment waterfall. The combined-adverse retained P95 of 353,504.30 and P99 of 426,468.82 exceed the stated aggregate retention limit. These results are impossible if 350,000 is a hard cap on total annual retained losses, but could be valid if deductible payments or other retained amounts fall outside the protected aggregate. The current outputs do not establish which interpretation applies. Historical capped and excess totals reconcile correctly, but they do not validate prospective contract mechanics. No incumbent contract, matched alternative retention analysis or executable risk-transfer pricing has been provided.",
+      "simulationResults": "MATERIAL DEFICIENCY. The simulation model-type label identifies compound Poisson-Lognormal while the frequency-family field specifies Negative Binomial with variance-to-mean 1.4. The actual executed distribution must be verified from implementation evidence and simulated count moments. Under independence, the analytical gross mean is 18.5 multiplied by 7,539.6474, or 139,483.48, compared with the simulated 140,306.03. The difference of 822.55 is approximately 1.27 Monte Carlo standard errors under the stated Negative Binomial and severity assumptions, so it is not independently evidence of a calculation failure. However, the reported aggregate breach probability of 0.0034 corresponds to only 34 breaches in 10,000 trials, with an approximate Monte Carlo standard error of 0.00058. The baseline retention and adverse-scenario services also produce different outputs despite reporting the same seed, requiring reconciliation of sample sizes, random-number consumption and effective model settings. No convergence evidence is supplied. Most importantly, the simulation does not implement the recommended segmented prospective methodology.",
+      "sensitivityAnalysis": "MATERIAL DEFICIENCY. The supplied scenarios demonstrate directional sensitivity but are not sufficiently documented or comprehensive. Gross expected loss increases by approximately 34.9% under the frequency shock, 35.0% under the severity shock and 56.0% under the combined shock. If the individual shocks were both approximately 35% and applied multiplicatively, the corresponding combined increase would be approximately 82.25%, not 56%. Different combined-shock settings may be intentional, but the actual parameters and rationale are missing. The combined scenario also produces slightly lower expected transferred losses than the severity-only scenario, requiring explanation through shock composition, contract mechanics or simulation error. Missing sensitivities include credible exposure changes, alternative frequency dispersion, severity dispersion, large-loss incidence, tail severity, reserve deterioration, trend, observation mechanisms, dependence, contractual interpretation and alternative retention configurations."
+    },
+    "specificFindings": [
+      "F01 — Historical arithmetic reconciles: 174 claims divided by 469 exposure units produces 0.371002 claims per unit, and 1,311,898.65 divided by 174 produces mean severity of 7,539.65.",
+      "F02 — The proposed prospective expected count of 18.5 implies approximately 49.86 comparable exposure units at the historical frequency, approximately 34.4% below the 2025 exposure of 76 units. No supporting exposure forecast or equivalent risk improvement is documented.",
+      "F03 — An independent exposure-offset Poisson calculation produces approximate Pearson dispersion of 0.176, materially different from the raw-count variance-to-mean ratio of 0.408. Both indicate apparent underdispersion, but neither justifies the prospective Negative Binomial dispersion assumption of 1.4.",
+      "F04 — The full-sample Lognormal understates empirical mean severity by approximately 35.8% and empirical P99 severity by approximately 80.9%. Its relative AIC superiority is insufficient for tail-sensitive retention analysis.",
+      "F05 — The fitted full-sample Lognormal implies approximately 13 claims below 1,000 in a sample of 174, whereas the observed minimum exceeds 1,000. Reporting thresholds, extraction filters and distributional misspecification require investigation.",
+      "F06 — Historical segmentation reconciles: 679,398.65 of attritional claims plus 632,500 of large claims equals total incurred losses of 1,311,898.65. The capped amount of 979,398.65 plus excess losses of 332,500 also reconciles.",
+      "F07 — The largest claim alone contributes approximately 27.29% of historical losses. Excluding it reduces mean severity to approximately 5,513.87, illustrating high sensitivity to individual large losses.",
+      "F08 — The simulation uses severity CV 1.6 instead of the empirical 4.0518. The assumed CV is approximately 60.5% lower, and the corresponding severity variance at a fixed mean is approximately 84.4% lower.",
+      "F09 — Using the empirical CV as a limited-fluctuation credibility sensitivity reduces pure-premium credibility from approximately 21.25% to approximately 9.61%. No benchmark exists to support the resulting complement.",
+      "F10 — The development calculation was blocked. Neither ultimate losses nor IBNR were calculated. The 12.17% open-reserve ratio cannot serve as an ultimate development factor.",
+      "F11 — No prospective trend or cost-level adjustment was applied to the pooled 2019–2025 incurred experience.",
+      "F12 — The analytical expected gross loss under the supplied prospective mean assumptions is 139,483.48. The simulated result of 140,306.03 is statistically plausible given 10,000 trials, but the underlying actuarial assumptions remain unsupported.",
+      "F13 — The reported baseline aggregate breach probability rests on only 34 simulated breaches. Its relative Monte Carlo standard error is approximately 17.1%, which is material for an exhaustion-risk estimate.",
+      "F14 — Combined-adverse retained P95 and P99 exceed the nominal 350,000 aggregate retention limit by 3,504.30 and 76,468.82 respectively. Contract-specific protection and the definition of retained loss remain unresolved.",
+      "F15 — The frequency-only and severity-only expected gross shocks are each approximately 35%, while the combined expected gross shock is approximately 56%. The disclosed metadata is insufficient to reconstruct the scenario design.",
+      "F16 — The historical excess-above-100,000 loss ratio of 25.34% contrasts sharply with the prospective theoretical transferred share of approximately 1.32%. These are not automatically comparable measures, but the difference requires a quantified bridge covering severity calibration, exposure, development, contract terms and aggregate protection.",
+      "F17 — The proposed segmented model has not been fitted or simulated. The reported prospective results therefore cannot validate the methodology selected by the modelling agent.",
+      "F18 — The stated CLIENT_ESTIMATE provenance for prospective fleet exposure is unsupported by the engagement data supplied for this review. Dataset identifiers and unversioned assumptions create additional audit-trail deficiencies.",
+      "F19 — Independent verification is limited to the supplied summaries, mathematical identities and analytical cross-checks. Claim-level data, executable Python source, simulation draws and complete configuration files were not available for independent rerunning."
+    ],
+    "objections": [
+      "O01 — Object to any use of the existing prospective simulation as a selected expected loss estimate, because its frequency and severity assumptions have not been reconciled to exposure, ultimate experience or the proposed modelling framework.",
+      "O02 — Object to assigning CLIENT_ESTIMATE provenance to a prospective fleet assumption that is not evidenced in the supplied client engagement information.",
+      "O03 — Object to treating the raw annual-count Poisson comparison as validation of an exposure-adjusted frequency distribution. The fitted and proposed frequency models are not the same specification.",
+      "O04 — Object to using a nominal goodness-of-fit pass or relative AIC ranking as evidence of adequate upper-tail performance, particularly where test calibration for fitted parameters has not been demonstrated.",
+      "O05 — Object to accepting an unrestricted ground-up severity model without verification of deductibles, missing small claims, policy limits, reporting thresholds and claims settled at limits.",
+      "O06 — Object to any prospective loss-cost selection based on nominal historical incurred losses before supported development, IBNR and trend adjustments.",
+      "O07 — Object to adopting severity CV 1.6 for credibility or simulation without documented evidence explaining its substantial divergence from the observed distribution.",
+      "O08 — Object to presenting the reported credibility weights as actionable without a suitable external complement, comparable exposure and coverage definitions, and a consistent frequency-dispersion assumption.",
+      "O09 — Object to describing 350,000 as an enforceable maximum annual retained obligation until the contractual payment waterfall and stress results are reconciled.",
+      "O10 — Object to interpreting theoretical transferred losses as executable insurance or reinsurance recoveries, market prices, savings or proof of economically superior retention.",
+      "O11 — Object to relying on 10,000 simulations as sufficient evidence of stable rare-event probabilities without a specified precision target and independent convergence testing.",
+      "O12 — Object to treating the supplied adverse scenarios as a comprehensive or reproducible sensitivity analysis when shock magnitudes, combined-shock construction and effective model settings are undisclosed.",
+      "O13 — Object to any recommendation of an optimal retention configuration because the incumbent program, alternative structures, contractual costs and client risk-bearing constraints have not been evaluated on a common basis."
+    ],
+    "recommendedCorrectiveActions": [
+      "P0-01 — Establish a reconciled analytical dataset. Obtain claim-level loss runs, occurrence identifiers, transaction histories, earned exposure records, policy schedules, valuation dates, coverage classifications, currency definitions, expenses and recovery fields. Reconcile claim counts and monetary totals by year and coverage across all service dataset versions.",
+      "P0-02 — Correct assumption provenance. Remove or substantiate the unsupported prospective CLIENT_ESTIMATE designation. Create a version-controlled assumption register identifying each value, effective date, evidence source, responsible reviewer, rationale and applicable sensitivity range.",
+      "P0-03 — Verify observation mechanisms before refitting. Reconcile small-claim registers, deductibles, reporting instructions, zero-payment claims, policy-limit settlements and uninsured losses. Determine whether observations are ground-up, conditional on reporting, net of deductible or censored. Apply consistent frequency and severity corrections.",
+      "P0-04 — Develop losses and reported claims to ultimate. Construct paid, incurred and reported-count triangles using historical valuation snapshots. Assess maturity, case-reserve changes, reopened claims and individual large-loss development. If internal triangles remain unavailable, obtain documented, comparable external development patterns and tail factors reviewed by a credentialed casualty actuary. Do not substitute zero IBNR.",
+      "P0-05 — Obtain the executed or proposed contractual wording and independently specify the retention waterfall. Distinguish per-claim from per-occurrence application, deductible treatment, attachment, layer exhaustion, aggregate protection, uncovered amounts, expense treatment and contractual limits.",
+      "P0-06 — Validate retention calculations with deterministic boundary tests at losses of 0, 9,999, 10,000, 10,001, 99,999, 100,000, 100,001 and 358,000, plus multiple-claim years crossing the aggregate. For example, four separate losses of 100,000 produce total retained losses of 350,000 under a hard all-in aggregate cap, but 390,000 if four 10,000 deductibles sit outside a 350,000 cap applying only to the retained layer. Confirm the applicable outcome against the contract.",
+      "P1-01 — Fit the exposure-offset Poisson model explicitly. Report fitted frequencies, expected counts, Pearson residuals, deviance, dispersion diagnostics and predictive intervals. Investigate operational covariates and persistent underdispersion. Compare Negative Binomial or underdispersed alternatives only where justified by diagnostics and business interpretation.",
+      "P1-02 — Confirm prospective earned vehicle exposure and utilization. Produce a numerical bridge from the historical rate of 0.371002 to the selected prospective count, identifying separate adjustments for exposure volume, mix, operational risk, reporting, development and frequency trend. Explain or replace the existing 18.5 assumption.",
+      "P1-03 — Normalize historical losses to a common prospective cost level using supported coverage-specific frequency and severity trends. Document trend sources, time intervals and interactions with development. Reassess threshold classification after normalization.",
+      "P1-04 — Implement the proposed segmented severity model. Refit the attritional component using a likelihood consistent with the segmentation threshold and verified observation mechanism. Model large-loss incidence separately and calibrate excess severity using credible external evidence. Ensure the combined model includes the threshold amount for large claims exactly once and avoids overlapping frequency components.",
+      "P1-05 — Test alternative severity and tail models using threshold stability, leave-one-large-loss-out diagnostics, parametric-bootstrap goodness-of-fit tests, tail-sensitive graphical diagnostics and expected limited and excess losses at relevant attachments. Compare empirical, segmented and externally informed specifications without relying exclusively on information criteria.",
+      "P1-06 — Recalculate credibility under reconciled severity and frequency variability assumptions. Include the empirical-CV sensitivity, assess the applicability of classical limited-fluctuation assumptions and obtain a documented benchmark matched for jurisdiction, fleet composition, coverage, limits, deductibles, development and prospective cost level. Show the completed blend and benchmark uncertainty.",
+      "P1-07 — Investigate occurrence clustering and common-event risk. Group claims by collision or event, quantify multiple-claim incidence, distinguish liability from physical damage and compare independent-claim results with event-level and correlated frequency-severity scenarios.",
+      "P1-08 — Rebuild the compound simulation using the selected frequency and segmented severity specifications. Resolve the Poisson versus Negative Binomial implementation discrepancy. Export simulated count and severity moments, gross and retained means, layer allocations, exhaustion counts and reconciliation checks against analytical expectations.",
+      "P1-09 — Expand uncertainty analysis using an outer parameter-resampling or appropriately supported hierarchical framework and an inner process simulation. Incorporate uncertainty in exposure, frequency, development, trend, tail incidence, excess severity, benchmark selection and dependence. Report process-only and combined predictive distributions separately.",
+      "P1-10 — Establish numerical convergence requirements before simulation. Repeat runs with independent seeds and progressively larger trial counts. For illustration, estimating a breach probability near 0.0034 with approximately 5% relative Monte Carlo standard error requires roughly 117,250 independent trials. Select final run sizes according to the required precision for breach probabilities, P99 and TVaR rather than a fixed default.",
+      "P1-11 — Disclose and reconstruct all stress-test parameters. Reconcile the approximately 35% individual shocks with the approximately 56% combined shock. Add explicitly labelled sensitivities for prospective exposure, frequency dispersion, severity CV, large-loss recurrence, excess severity, development deterioration, inflation, dependence, observation mechanisms and aggregate interpretation.",
+      "P2-01 — Run matched simulations of the verified incumbent program and feasible alternative retention structures using common underlying loss scenarios. Compare expected retained losses, transferred losses, annual volatility, P95, P99, TVaR, aggregate exhaustion, maximum contractual liability, liquidity and collateral requirements.",
+      "P2-02 — Complete the economic analysis using actual insurance quotations or documented cost assumptions, claims administration expenses, commissions, taxes, collateral costs, capital charges and the client's risk appetite. Clearly separate mathematical loss allocation from executable insurance recoverability.",
+      "P2-03 — Submit the revised methodology, complete assumption register, reconciled datasets, executable calculation specifications, contractual test cases and simulation diagnostics for a second independent review. Withhold prospective actuarial selections and retention recommendations until all critical deficiencies are resolved or explicitly bounded and accepted by a verified credentialed human actuary."
+    ],
+    "requiresRevisionCycle": true,
+    "nonActuarialApprovalNotice": "This AI methodology review is NOT formal professional actuarial approval. It is an independent analytical review of the supplied information and does not constitute a signed actuarial opinion, reserve certification, pricing authorization, insurance recommendation, regulatory attestation or capital adequacy determination. Formal professional actuarial approval requires a verified credentialed human actuary with appropriate commercial automobile and casualty actuarial expertise, who must independently evaluate the underlying data, assumptions, calculations, contractual provisions and applicable professional standards and accept responsibility for the final conclusions."
+  }
+}

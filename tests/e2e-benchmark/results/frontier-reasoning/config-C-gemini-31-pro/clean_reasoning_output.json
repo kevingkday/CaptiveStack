@@ -1,0 +1,17 @@
+{
+  "configId": "C",
+  "configLabel": "Config C — Google Gemini Frontier (gemini-3.1-pro-preview)",
+  "variant": "clean",
+  "executedAt": "2026-12-14T22:32:57.283Z",
+  "durationMs": 138,
+  "status": "Failed",
+  "errorMessage": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* ",
+  "totalInputTokens": 0,
+  "totalOutputTokens": 0,
+  "totalTokens": 0,
+  "actualApiCostUsd": 0,
+  "perAgentStats": {},
+  "structuringData": null,
+  "leadData": null,
+  "independentReviewData": null
+}

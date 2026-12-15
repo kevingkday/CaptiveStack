@@ -1,0 +1,946 @@
+{
+  "syntheticNotice": "SYNTHETIC INDEPENDENT HOLDOUT DATASET — NEVER USED FOR TUNING",
+  "clientName": "Boreal Regional Cold-Chain Logistics Ltd. (Synthetic Holdout)",
+  "industry": "Refrigerated Freight & Cold-Chain Distribution",
+  "jurisdiction": "Alberta, Canada",
+  "seed": 20269999,
+  "policyYears": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "yearlyExposures": [
+    {
+      "policy_year": 2021,
+      "claim_count": 19,
+      "exposure": 42,
+      "incurred_loss": 426337.04
+    },
+    {
+      "policy_year": 2022,
+      "claim_count": 25,
+      "exposure": 46,
+      "incurred_loss": 386096.72
+    },
+    {
+      "policy_year": 2023,
+      "claim_count": 24,
+      "exposure": 51,
+      "incurred_loss": 435767.64
+    },
+    {
+      "policy_year": 2024,
+      "claim_count": 32,
+      "exposure": 55,
+      "incurred_loss": 492157.92
+    },
+    {
+      "policy_year": 2025,
+      "claim_count": 28,
+      "exposure": 60,
+      "incurred_loss": 549757.86
+    }
+  ],
+  "prospectiveExposureUnits": 64,
+  "currentDeductible": 10000,
+  "claims": [
+    {
+      "claimNumber": "BCC-2021-0001",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7310.92,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0002",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 18118.12,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0003",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10763.48,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0004",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5228.35,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0005",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 9577.07,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0006",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 14801.78,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0007",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 11964.42,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0008",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4099.24,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0009",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 69857.91,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0010",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 460.8,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0011",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 43461.47,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0012",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5006.31,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0013",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7858.58,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0014",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 14506.54,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0015",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 97351.05,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0016",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 18221.62,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0017",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 48302.35,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0018",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 34405.85,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2021-0019",
+      "policyYear": 2021,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5041.18,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0020",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 17159.1,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0021",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 3016.38,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0022",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 51282.99,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0023",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 38538.77,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0024",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 2587.09,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0025",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4841.18,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0026",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 1116.36,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0027",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7500.05,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0028",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 9354.61,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0029",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 36828.8,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0030",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4274.93,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0031",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 9293.22,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0032",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 6081.05,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0033",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4225.04,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0034",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 1054.17,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0035",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 16361.28,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0036",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 6603.3,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0037",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4082.71,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0038",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 36913.68,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0039",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10889.3,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0040",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 31607.93,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0041",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 56736.5,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0042",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10698.46,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0043",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8797.72,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2022-0044",
+      "policyYear": 2022,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 6252.1,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0045",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 27581.26,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0046",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 3573.6,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0047",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 15544.13,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0048",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 836.97,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0049",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5669.38,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0050",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 20957.59,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0051",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5140.38,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0052",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 32043.12,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0053",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 15976.66,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0054",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5129.01,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0055",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 42946.14,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0056",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 1405.79,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0057",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 21248.46,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0058",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 15158.32,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0059",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 19123.98,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0060",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 13698.19,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0061",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 12627.48,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0062",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 13202.81,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0063",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 13345.89,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0064",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8660.3,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0065",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 14491.14,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0066",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 114067.78,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0067",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4585.86,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2023-0068",
+      "policyYear": 2023,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8753.4,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0069",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 11880.63,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0070",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 18139.08,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0071",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 11919.23,
+      "outstandingReserve": 5363.65
+    },
+    {
+      "claimNumber": "BCC-2024-0072",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 1349.39,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0073",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10382.42,
+      "outstandingReserve": 4672.09
+    },
+    {
+      "claimNumber": "BCC-2024-0074",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10737.02,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0075",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 23655.01,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0076",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 738.51,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0077",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 6514.15,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0078",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 18113.74,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0079",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 16861.13,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0080",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4200.44,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0081",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4605.49,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0082",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8053.86,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0083",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 101749.86,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0084",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 6103.71,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0085",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 25005.65,
+      "outstandingReserve": 11252.54
+    },
+    {
+      "claimNumber": "BCC-2024-0086",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4236.64,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0087",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4616.59,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0088",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 2379.19,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0089",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 23514.61,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0090",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 58905.45,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0091",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 524.14,
+      "outstandingReserve": 235.86
+    },
+    {
+      "claimNumber": "BCC-2024-0092",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7667.6,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0093",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10299.49,
+      "outstandingReserve": 4634.77
+    },
+    {
+      "claimNumber": "BCC-2024-0094",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 9633.41,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0095",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 14557.49,
+      "outstandingReserve": 6550.87
+    },
+    {
+      "claimNumber": "BCC-2024-0096",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 16542.31,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0097",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 2499.04,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0098",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 9941.28,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2024-0099",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 27028.57,
+      "outstandingReserve": 12162.86
+    },
+    {
+      "claimNumber": "BCC-2024-0100",
+      "policyYear": 2024,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 19802.79,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0101",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 2779.04,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0102",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 4962.59,
+      "outstandingReserve": 2233.17
+    },
+    {
+      "claimNumber": "BCC-2025-0103",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 13043.76,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0104",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 11397.2,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0105",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 70941.44,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0106",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 682.27,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0107",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7687.4,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0108",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8797.59,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0109",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 26700.71,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0110",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 39198.04,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0111",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 1658.83,
+      "outstandingReserve": 746.47
+    },
+    {
+      "claimNumber": "BCC-2025-0112",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 10578.49,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0113",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 128303.8,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0114",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8491.14,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0115",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8607.97,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0116",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 5413.88,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0117",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 7102.49,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0118",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8634.76,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0119",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 41895.72,
+      "outstandingReserve": 18853.07
+    },
+    {
+      "claimNumber": "BCC-2025-0120",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8716.25,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0121",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 3274.11,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0122",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 3045.03,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0123",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 12564.24,
+      "outstandingReserve": 5653.91
+    },
+    {
+      "claimNumber": "BCC-2025-0124",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 2462.81,
+      "outstandingReserve": 1108.26
+    },
+    {
+      "claimNumber": "BCC-2025-0125",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 25021.49,
+      "outstandingReserve": 11259.67
+    },
+    {
+      "claimNumber": "BCC-2025-0126",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 8912.14,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0127",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 60312.01,
+      "outstandingReserve": 0
+    },
+    {
+      "claimNumber": "BCC-2025-0128",
+      "policyYear": 2025,
+      "lineOfBusiness": "Refrigerated Cargo & Fleet Physical Damage",
+      "incurredLoss": 18572.66,
+      "outstandingReserve": 8357.7
+    }
+  ]
+}

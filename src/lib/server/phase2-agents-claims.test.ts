@@ -111,8 +111,8 @@ describe('Phase 2: independent modular agent registry & schemas', () => {
 		assert.equal(isValidAgentId('nonexistent_agent'), false);
 
 		assert.equal(AGENT_CATALOG.lead_captive_consultant.defaultModel, 'gpt-6.3-astra');
-		assert.equal(AGENT_CATALOG.captive_structuring.defaultModel, 'gpt-6.2-sol');
-		assert.equal(AGENT_CATALOG.claims_analysis.defaultModel, 'gpt-6.1-terra');
+		assert.equal(AGENT_CATALOG.captive_structuring.defaultModel, 'gpt-6.3-astra');
+		assert.equal(AGENT_CATALOG.claims_analysis.defaultModel, 'qwen2.5:14b');
 	});
 
 	it('resolves default agent config cleanly when DB is null', async () => {

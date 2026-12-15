@@ -1,0 +1,3593 @@
+{
+  "variant": "challenging",
+  "executedAt": "2026-12-14T18:49:25.654Z",
+  "totalDurationMs": 496377,
+  "runtimeConfig": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b",
+    "docParserUrl": "http://127.0.0.1:8789",
+    "docParserHealthy": true,
+    "defaultOllamaRouteWithoutOverride": {
+      "provider": "ollama",
+      "model": "qwen3.8:32b"
+    }
+  },
+  "stepTimings": {
+    "step1_create_engagement_ms": 0,
+    "step2_upload_documents_ms": 6,
+    "step3_program_extraction_ms": 487640,
+    "step4_claims_normalization_ms": 7387,
+    "step5_missing_info_review_ms": 0,
+    "step6_preliminary_suitability_ms": 1338
+  },
+  "telemetry": {
+    "llmCallCount": 12,
+    "failedLlmCalls": 1,
+    "totalInputTokens": 21667,
+    "totalOutputTokens": 15113,
+    "totalTokens": 36780,
+    "totalModelLatencyMs": 496261,
+    "actualCostUsd": 0,
+    "usageLogs": [
+      {
+        "id": "8f288785-2579-4f8d-ab8b-d5ce241d2694",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2050,
+        "outputTokens": 11,
+        "latencyMs": 682,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:49:25.654Z"
+      },
+      {
+        "id": "a3a2cb38-9e0a-4bef-a0fd-c80fe667f311",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "specialist",
+        "inputTokens": 2050,
+        "outputTokens": 11,
+        "latencyMs": 655,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:49:24.972Z"
+      },
+      {
+        "id": "041cf3b1-034f-4cf5-b98d-1f84afe714ed",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "document_extraction",
+        "inputTokens": 480,
+        "outputTokens": 632,
+        "latencyMs": 7367,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:49:24.313Z"
+      },
+      {
+        "id": "99dc05f2-03f9-443b-82ed-fb73187672a4",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2180,
+        "outputTokens": 3035,
+        "latencyMs": 36671,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:49:16.928Z"
+      },
+      {
+        "id": "0bcd67cc-cef6-4833-a552-fd21d983592b",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2100,
+        "outputTokens": 508,
+        "latencyMs": 6197,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:48:40.248Z"
+      },
+      {
+        "id": "e73d0735-4087-4c3b-bdf9-72f7cce6171b",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 1865,
+        "outputTokens": 263,
+        "latencyMs": 3589,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:48:34.043Z"
+      },
+      {
+        "id": "c140291f-855a-4341-8d4e-3ef313cf57e7",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2313,
+        "outputTokens": 2793,
+        "latencyMs": 34101,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:48:30.444Z"
+      },
+      {
+        "id": "82058be7-aec2-4e09-a5f3-2d8248d33db9",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 307605,
+        "status": "Failed",
+        "createdAt": "2026-12-14T18:47:56.333Z"
+      },
+      {
+        "id": "5ce06d65-bd0b-4a68-8d23-c0e0b42e1e36",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2336,
+        "outputTokens": 2280,
+        "latencyMs": 27724,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:42:48.720Z"
+      },
+      {
+        "id": "bbe0e7b5-7850-4bee-8404-f47435dd70fa",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2179,
+        "outputTokens": 2179,
+        "latencyMs": 26106,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:42:20.987Z"
+      },
+      {
+        "id": "8d66c21f-0e26-4a6c-b78e-8252926c2d79",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2112,
+        "outputTokens": 1241,
+        "latencyMs": 19600,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:41:54.872Z"
+      },
+      {
+        "id": "f1fc9dbf-f3db-47eb-b53f-408ecb730c12",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "taskType": "orchestrator",
+        "inputTokens": 2002,
+        "outputTokens": 2160,
+        "latencyMs": 25964,
+        "status": "Success",
+        "createdAt": "2026-12-14T18:41:35.262Z"
+      }
+    ]
+  },
+  "uploadedDocuments": [
+    {
+      "id": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+      "fileName": "01_CGL_Policy_Declarations_and_Schedule.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/2e2fc208-d4e1-4fc9-b7f1-63be18788ecd_01_CGL_Policy_Declarations_and_Schedule.pdf",
+      "sizeBytes": 156436
+    },
+    {
+      "id": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+      "fileName": "02_Commercial_Auto_Policy_Declarations.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/b79ecd6e-5d9d-4dca-a9f6-e9f405ecadfe_02_Commercial_Auto_Policy_Declarations.pdf",
+      "sizeBytes": 157605
+    },
+    {
+      "id": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+      "fileName": "03_Contractors_Equipment_and_Property_Package.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/0b588f19-438e-499c-ae43-ebddd751961c_03_Contractors_Equipment_and_Property_Package.pdf",
+      "sizeBytes": 158169
+    },
+    {
+      "id": "545c2275-8835-474f-bd3d-3fb906510d67",
+      "fileName": "04_Excess_Cyber_DO_Executive_Program.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/d68bf901-370a-4a81-9d07-57816180006a_04_Excess_Cyber_DO_Executive_Program.pdf",
+      "sizeBytes": 161119
+    },
+    {
+      "id": "9b68bc43-d004-43f1-8a04-75172a7b74bd",
+      "fileName": "05_Policy_Endorsements_Bundle.pdf",
+      "category": "endorsement",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/3575c498-e51c-45b6-b1e2-e4682788abe5_05_Policy_Endorsements_Bundle.pdf",
+      "sizeBytes": 109706
+    },
+    {
+      "id": "7529ce1c-cba6-46c3-ab8d-612bfacf885e",
+      "fileName": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "category": "loss_run",
+      "mimeType": "text/csv",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/3ac40323-f91d-4e54-a3bf-72e4c6423c5f_06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "sizeBytes": 57640
+    },
+    {
+      "id": "309eabda-f9a0-471b-a69e-7eed1b8b1cdd",
+      "fileName": "07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+      "category": "loss_run",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/2c461c98-5cd7-45ed-ba17-a75a174a0d9c_07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+      "sizeBytes": 158978
+    },
+    {
+      "id": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+      "fileName": "08_Historical_Premium_Schedule_2019_2025.pdf",
+      "category": "premium_history",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/ce994ac9-9f43-4411-bf85-62401aa14e0a_08_Historical_Premium_Schedule_2019_2025.pdf",
+      "sizeBytes": 200069
+    },
+    {
+      "id": "feda1d44-27cd-4724-8dba-a9661465d5d5",
+      "fileName": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+      "category": "exposure_schedule",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/cdb09a82-c896-43f2-978d-cdaa3cedc163_09_Historical_Exposure_Schedule_2019_2025.pdf",
+      "sizeBytes": 198216
+    },
+    {
+      "id": "b931f102-5679-4144-83fe-179e99717a7c",
+      "fileName": "10_Company_Financial_Summary_FY2021_FY2025.pdf",
+      "category": "financial_statement",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/9579e1b2-09f0-45ca-a5db-25d3f30720e5_10_Company_Financial_Summary_FY2021_FY2025.pdf",
+      "sizeBytes": 154340
+    },
+    {
+      "id": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+      "fileName": "11_Broker_Renewal_Submission_2025_2026.pdf",
+      "category": "quotation",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/1d590ff9-5e6c-4627-bafa-5f9b3422e302/engagements/673ac016-c941-476b-90c2-4b0e4bae21fa/de17be4b-d3a8-4910-bf5a-ce4b6d439566_11_Broker_Renewal_Submission_2025_2026.pdf",
+      "sizeBytes": 156597
+    }
+  ],
+  "programExtraction": {
+    "documentsProcessed": 9,
+    "succeeded": 7,
+    "failed": 2,
+    "extractedPoliciesCount": 20,
+    "summedExtractedAnnualPremium": 2303500,
+    "extractedPolicies": [
+      {
+        "id": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Northshore Commercial Assurance Company",
+        "policyNumber": "NCA-CGL-2025-88412",
+        "lineOfBusiness": "Commercial General Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 298500,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\",\"Paciﬁc Ridge Aggregates & Hauling Ltd.\"]",
+        "exposuresJson": "[\"Civil construction projects\",\"Municipal water and sewer utilities\",\"Highway grading\",\"Bridge construction\",\"Retaining wall erection\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "93c2891a-971d-4a1f-a077-5af8e9ccaa38",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Bodily Injury & Property Damage Liability",
+            "limitAmount": 5000000,
+            "sublimitAmount": 500000,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": 10000000,
+            "retentionNotes": "Per occurrence deductible amended from $25,000 to $50,000 via Endorsement #04; $500,000 sublimit for Underground Utility Damage via Endorsement #07.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Bodily Injury & Property Damage Liability\n$5,000,000\n$10,000,000\n$500,000\n$50,000\nPer occurrence deductible amended from $25,000 to $50,000 via Endorsement #04; $500,000 sublimit for Underground Utility Damage via Endorsement #07."
+          },
+          {
+            "id": "7459ee3a-08ce-4060-9652-3b7c85558a81",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Products & Completed Operations Aggregate",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": 10000000,
+            "retentionNotes": "Subject to $50,000 per-occurrence deductible.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Products & Completed Operations Aggregate\n$5,000,000\n$10,000,000\nNone\n$25,000\nSubject to $50,000 per-occurrence deductible."
+          },
+          {
+            "id": "ac92bf79-8afb-4b99-b1fc-30b86f188abf",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Contractors Pollution Liability (Sudden & Accidental)",
+            "limitAmount": 2000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": 2000000,
+            "retentionNotes": "120-hour discovery and 30-day reporting condition.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Contractors Pollution Liability (Sudden & Accidental)\n$2,000,000\n$2,000,000\n$2,000,000\n$25,000\n120-hour discovery and 30-day reporting condition."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "6f508fad-7c97-426d-be2f-8d36daf80d60",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Absolute Asbestos and Silica Exclusion",
+            "summary": "Excludes coverage for bodily injury or property damage arising out of asbestos or silica.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "• Absolute Asbestos and Silica Exclusion"
+          },
+          {
+            "id": "457c6659-4143-4197-93d4-9a01dc6ed098",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Professional Services / Design-Build Engineering Exclusion",
+            "summary": "Excludes coverage for professional services or design-build engineering, except incidental construction means & methods.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "• Professional Services / Design-Build Engineering Exclusion (except incidental construction means & methods)"
+          },
+          {
+            "id": "c4eddb4e-5e67-4e44-b592-8114da1a6832",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Endorsement",
+            "title": "Subcontractor Warranty",
+            "summary": "Requires subcontractors to provide $2,000,000 minimum CGL certificates.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "• Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+          },
+          {
+            "id": "71087a47-8df3-4d66-979b-dfbd8de56fb4",
+            "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+            "sourcePageRef": "Page 2",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Condition",
+            "summary": "Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Claims Reporting Condition: Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge."
+          }
+        ]
+      },
+      {
+        "id": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Western Fleet Indemnity Corp.",
+        "policyNumber": "WFI-AUT-2025-44109",
+        "lineOfBusiness": "Commercial Auto",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 286000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\",\"Paciﬁc Ridge Aggregates & Hauling Ltd.\"]",
+        "exposuresJson": "[\"Tandem & Tridem Heavy Dump Trucks (Class 1/3)\",\"Lowboy Tractors & Heavy Equipment Haulers\",\"Hydro-Vac & Utility Service Trucks\",\"Crew Cab Pickups & Foreman Trucks\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "bba47015-111a-4836-8bb4-f15bfd3eea45",
+            "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Third-Party Automobile Liability",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 10000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "ICBC statutory basic coverage sits primary ($200,000 BC statutory minimum); optional excess third-party liability and physical damage carried with Western Fleet Indemnity with $10,000 deductible.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Third-Party Automobile Liability (Excess over ICBC Basic $200k) $5,000,000 N/A None $10,000"
+          },
+          {
+            "id": "5c4af851-b425-47b1-99d3-113bbfc7731d",
+            "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Fleet Physical Damage",
+            "limitAmount": 6450000,
+            "sublimitAmount": 250000,
+            "deductibleAmount": 10000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "75 scheduled power units; $10,000 deductible per vehicle per occurrence (increased from $5,000 in PY 2022 via Endorsement #02).",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Fleet Physical Damage (Collision & Comprehensive) $6,450,000 N/A $250,000 $10,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "65773135-902d-4f77-969c-394b78b72fa3",
+            "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Excluded Drivers",
+            "summary": "Operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Excluded Drivers: operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval"
+          },
+          {
+            "id": "f1a5febf-3361-4d4c-a2ef-afd0d9decfee",
+            "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Off-Road Mobile Equipment",
+            "summary": "Off-road mobile equipment is excluded from coverage and covered under Contractors Equipment floater.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Oﬀ-Road Mobile Equipment Exclusion (covered under Contractors Equipment ﬂoater)"
+          }
+        ]
+      },
+      {
+        "id": "c7173c24-972e-4006-8988-f88609ec5d97",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Pacific Timber & Heavy Risk Underwriters",
+        "policyNumber": "PTH-PKG-2025-61205",
+        "lineOfBusiness": "Contractors Equipment",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 138000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Contractors Equipment\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "50998a4a-68fe-4dc5-a80f-31ff225f1d99",
+            "policyId": "c7173c24-972e-4006-8988-f88609ec5d97",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Contractors Equipment",
+            "limitAmount": 18200000,
+            "sublimitAmount": 1500000,
+            "deductibleAmount": 25000,
+            "sirAmount": 25000,
+            "aggregateLimit": 18200000,
+            "retentionNotes": "$25,000 all-perils deductible; $1,500,000 per-item sublimit for unscheduled leased/rented equipment; 80% co-insurance clause.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Scheduled & Blanket Contractors Equipment $18,200,000 $18,200,000 $1,500,000 $25,000 $25,000 all-perils deductible (increased from $10,000 in PY 2023); $1,500,000 per-item sublimit for unscheduled leased/rented equipment; 80% co-insurance clause."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "c32f3d50-077b-4a80-b071-5c9b878f96ba",
+            "policyId": "c7173c24-972e-4006-8988-f88609ec5d97",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Mechanical Breakdown & Wear and Tear Exclusion",
+            "summary": "Excludes losses due to mechanical breakdown and wear and tear.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Mechanical Breakdown & Wear and Tear Exclusion"
+          },
+          {
+            "id": "ff493cec-c868-49e9-937a-9f9a8574df6a",
+            "policyId": "c7173c24-972e-4006-8988-f88609ec5d97",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Weight of Load / Boom Overload Exclusion",
+            "summary": "Excludes losses due to weight of load or boom overload unless a certified lift plan is documented.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Weight of Load / Boom Overload Exclusion unless certiﬁed lift plan documented"
+          }
+        ]
+      },
+      {
+        "id": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 2",
+        "carrierName": "Pacific Timber & Heavy Risk Underwriters",
+        "policyNumber": "PTH-PKG-2025-61205",
+        "lineOfBusiness": "Commercial Property",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 92000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Buildings, Yard Structures & Contents\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "cdc21d12-d8fb-4fb6-9a97-1771b62f2ea7",
+            "policyId": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 2",
+            "coverageName": "Buildings, Yard Structures & Contents",
+            "limitAmount": 14500000,
+            "sublimitAmount": 5000000,
+            "deductibleAmount": 25000,
+            "sirAmount": 25000,
+            "aggregateLimit": 14500000,
+            "retentionNotes": "$25,000 standard AOP deductible; BC Earthquake sublimit $5,000,000 with 10% deductible (minimum $100,000); Flood deductible $50,000.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Buildings, Yard Structures & Contents (Surrey HQ + Abbotsford Yard) $14,500,000 $14,500,000 $5,000,000 $25,000 $25,000 standard AOP deductible; BC Earthquake sublimit $5,000,000 with 10% deductible (minimum $100,000); Flood deductible $50,000."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "2eaeb405-3894-42f0-9d0c-6915e9d6fd4a",
+            "policyId": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Exclusion",
+            "title": "BC Earthquake 10% Percentage Deductible (Minimum $100,000)",
+            "summary": "Applies a 10% deductible for BC Earthquake losses with a minimum of $100,000.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • BC Earthquake 10% Percentage Deductible (Minimum $100,000)"
+          },
+          {
+            "id": "4b58df72-2c09-417f-8784-33e477a55f44",
+            "policyId": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Exclusion",
+            "title": "Waterborne / Marine Bulkhead Exclusion",
+            "summary": "Excludes losses due to waterborne or marine bulkhead damage.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Waterborne / Marine Bulkhead Exclusion"
+          }
+        ]
+      },
+      {
+        "id": "93ea6bcd-f71f-4247-8a62-717cbf3c6892",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Granite Peak Excess Insurance Ltd.",
+        "policyNumber": "GPE-UMB-2025-19044",
+        "lineOfBusiness": "Excess Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 68000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\",\"Paciﬁc Ridge Aggregates & Hauling Ltd.\"]",
+        "exposuresJson": "[\"CGL\",\"Commercial Auto\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "afe517ad-7644-4c89-9338-1a44571aebcf",
+            "policyId": "93ea6bcd-f71f-4247-8a62-717cbf3c6892",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Follow-Form Excess Liability over CGL & Commercial Auto",
+            "limitAmount": 15000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 0,
+            "sirAmount": null,
+            "aggregateLimit": 15000000,
+            "retentionNotes": "Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Follow-Form Excess Liability over CGL & Commercial Auto ($5M Primary) $15,000,000 $15,000,000 None $0 Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "ba578649-1777-485b-bbf1-f5abe6cf7227",
+            "policyId": "93ea6bcd-f71f-4247-8a62-717cbf3c6892",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Key Exclusions",
+            "summary": "Follow-form underlying exclusions plus Cyber and D&O exclusion, No Drop-Down Over Sublimited Underground Utility Coverage",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Follow-form underlying exclusions plus Cyber and D&O exclusion • No Drop-Down Over Sublimited Underground Utility Coverage"
+          }
+        ]
+      },
+      {
+        "id": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 2",
+        "carrierName": "Meridian Digital Risk Specialty",
+        "policyNumber": "MDR-CYB-2025-77310",
+        "lineOfBusiness": "Cyber Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 38000,
+        "currency": "CAD",
+        "coverageTrigger": "ClaimsMade",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Network Security\",\"Privacy Liability\",\"Ransomware\",\"Extortion\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "3a5d542b-8e37-4892-a9bb-d8ff0fddefc9",
+            "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 2",
+            "coverageName": "Network Security, Privacy Liability & Ransomware",
+            "limitAmount": 3000000,
+            "sublimitAmount": 100000,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Network Security, Privacy Liability & Ransomware $3,000,000 $3,000,000 $100,000 $25,000 Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09."
+          },
+          {
+            "id": "9d4f182d-8b89-4fbc-a115-41ae39bbec4d",
+            "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 2",
+            "coverageName": "Extortion",
+            "limitAmount": 3000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Extortion $3,000,000 $3,000,000 None $25,000 Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "2410486f-4f5c-4baf-90b8-ce7c88b1f556",
+            "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Endorsement",
+            "title": "Social Engineering Sublimit",
+            "summary": "Social Engineering Sublimit reduced to $100,000 via Endorsement #09.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "Social Engineering Sublimit $100,000 (Endorsement #09)"
+          },
+          {
+            "id": "4633f5c0-279c-43ab-98c5-4303b647270d",
+            "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Warranty",
+            "title": "MFA Warranty Condition",
+            "summary": "MFA Warranty Condition for Remote Access & Cloud Email.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "MFA Warranty Condition for Remote Access & Cloud Email"
+          }
+        ]
+      },
+      {
+        "id": "0056da43-4a2b-4e80-ba0a-2ef108790843",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 3",
+        "carrierName": "Meridian Digital Risk Specialty",
+        "policyNumber": "MDR-DO-2025-77311",
+        "lineOfBusiness": "Directors and Officers Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 32000,
+        "currency": "CAD",
+        "coverageTrigger": "ClaimsMade",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Private Company D&O\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "d30e1f5e-9da5-4f6f-8a55-483ac4e2a3e0",
+            "policyId": "0056da43-4a2b-4e80-ba0a-2ef108790843",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 3",
+            "coverageName": "Private Company D&O (Side A / Side B / Side C)",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": 5000000,
+            "retentionNotes": "$0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Private Company D&O (Side A / Side B / Side C) $5,000,000 $5,000,000 None $50,000 $0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "acf524a6-add6-4c4a-af2f-faeec9456fdf",
+            "policyId": "0056da43-4a2b-4e80-ba0a-2ef108790843",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+            "sourcePageRef": "Page 3",
+            "provisionType": "Exclusion",
+            "title": "Key Exclusions",
+            "summary": "Bodily Injury / Property Damage Exclusion, Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Bodily Injury / Property Damage Exclusion • Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)"
+          }
+        ]
+      },
+      {
+        "id": "d563a32f-6a5b-45ea-b27a-e8773874ee88",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Commercial General Liability (CGL)",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": 182000,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "d454389b-2892-4a83-9b20-f18840253bc7",
+            "policyId": "d563a32f-6a5b-45ea-b27a-e8773874ee88",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Commercial General Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 10000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Per occurrence deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$10,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "d08ba528-2f9f-4225-a663-0e9a443cb310",
+            "policyId": "d563a32f-6a5b-45ea-b27a-e8773874ee88",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "3213a35d-8ca2-44c3-8bd5-5d83d0e4037f",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Auto",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": 184000,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "7100ee7c-5ae3-4ef4-86c4-cc2b4469ecfa",
+            "policyId": "3213a35d-8ca2-44c3-8bd5-5d83d0e4037f",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Auto Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 5000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Per occurrence deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$5,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "a73e62b4-0586-4e8c-9705-c1680cec0a4d",
+            "policyId": "3213a35d-8ca2-44c3-8bd5-5d83d0e4037f",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "94d6f7e4-e7ae-4fbb-a35e-ed3af49e26f2",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Equipment Breakdown",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": 92000,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "95ac8dba-f3c2-48d9-bbd8-f8e28e67ac07",
+            "policyId": "94d6f7e4-e7ae-4fbb-a35e-ed3af49e26f2",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Equipment Breakdown",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 10000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Per occurrence deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$10,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "866176b0-d12b-41a0-9845-18ebc71b507f",
+            "policyId": "94d6f7e4-e7ae-4fbb-a35e-ed3af49e26f2",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "a3c7f66e-9db9-4d21-84a3-c91d2117f58b",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Property",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": null,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "bedb151b-fbe8-4a79-8ff5-593bbdde9701",
+            "policyId": "a3c7f66e-9db9-4d21-84a3-c91d2117f58b",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Property",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 15000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Per occurrence deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$15,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "be615e7d-9f2b-485e-a354-7c5bc09be7df",
+            "policyId": "a3c7f66e-9db9-4d21-84a3-c91d2117f58b",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "613bb3e0-8df7-421e-82d5-cdfbe856dadc",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Excess Liability",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": 44000,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "ff274ae2-fd05-44a9-8a67-e2b7c018b8cc",
+            "policyId": "613bb3e0-8df7-421e-82d5-cdfbe856dadc",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Excess Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 0,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "No deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$0"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "988c2234-c010-440a-a542-0f6db0310d2a",
+            "policyId": "613bb3e0-8df7-421e-82d5-cdfbe856dadc",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "4fb049ee-bd00-497e-a5c9-5eee7ad76c12",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Unknown",
+        "policyNumber": "Unknown",
+        "lineOfBusiness": "Directors and Officers Liability",
+        "policyPeriodStart": "2019-01-01",
+        "policyPeriodEnd": "2019-12-31",
+        "annualPremium": null,
+        "currency": "CAD",
+        "coverageTrigger": "Unknown",
+        "namedInsuredsJson": "[\"Paciﬁc Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\"]",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "7d3143af-91f9-4a26-a8e5-fbe1174341f3",
+            "policyId": "4fb049ee-bd00-497e-a5c9-5eee7ad76c12",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Directors and Officers Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Per occurrence deductible",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$50,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "3bbda731-212e-4398-beea-0f8bab261f69",
+            "policyId": "4fb049ee-bd00-497e-a5c9-5eee7ad76c12",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Gap",
+            "title": "Missing Property and Cyber Liability Premiums",
+            "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "NEEDS_BROKER_REVIEW",
+            "sourceExcerpt": "[MISSING]"
+          }
+        ]
+      },
+      {
+        "id": "da761555-73bc-43d7-9e5f-4a8add09142d",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Northshore Commercial Assurance",
+        "policyNumber": "null",
+        "lineOfBusiness": "Commercial General Liability",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 265000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Construction Projects\",\"Premises Operations\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "1a7d6f28-80e7-41c5-83a3-dde001787b33",
+            "policyId": "da761555-73bc-43d7-9e5f-4a8add09142d",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Commercial General Liability",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Deductible applies per occurrence.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Commercial General Liability: $5,000,000 limit, $25,000 deductible"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "6c5171c9-563d-4e8f-8b92-1b14cc6c8091",
+            "policyId": "da761555-73bc-43d7-9e5f-4a8add09142d",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "a0033c7e-f8f5-41e8-8fda-93a027b66a41",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Western Fleet Indemnity Corp.",
+        "policyNumber": "null",
+        "lineOfBusiness": "Commercial Automobile",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 286000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Vehicles\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "d71a81ef-583f-48e8-a6ac-ba04c795eae3",
+            "policyId": "a0033c7e-f8f5-41e8-8fda-93a027b66a41",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Commercial Automobile",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 10000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Deductible applies per occurrence.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Commercial Automobile: $5,000,000 limit, $10,000 deductible"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "019e84fd-c410-4d26-9522-042b27c79c08",
+            "policyId": "a0033c7e-f8f5-41e8-8fda-93a027b66a41",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "0c9d7f30-122d-4aff-809b-17969f177141",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Paciﬁc Timber & Heavy Risk",
+        "policyNumber": "null",
+        "lineOfBusiness": "Contractors Equipment",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 138000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Equipment\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "5756de19-33b4-45a1-9400-b58935a58a9a",
+            "policyId": "0c9d7f30-122d-4aff-809b-17969f177141",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Contractors Equipment",
+            "limitAmount": 18200000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Deductible applies per occurrence.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Contractors Equipment: $18,200,000 limit, $25,000 deductible"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "633c8698-78d8-4e4d-9e6b-6e9c6945865e",
+            "policyId": "0c9d7f30-122d-4aff-809b-17969f177141",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "16d2ccc5-2947-4ff4-a3ac-07009b8084b0",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Paciﬁc Timber & Heavy Risk",
+        "policyNumber": "null",
+        "lineOfBusiness": "Commercial Property",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 92000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Property\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "34fbca8d-19e4-4ffc-bc82-ea7ed7ff67f5",
+            "policyId": "16d2ccc5-2947-4ff4-a3ac-07009b8084b0",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Commercial Property",
+            "limitAmount": 14500000,
+            "sublimitAmount": null,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "Deductible applies per occurrence.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Commercial Property: $14,500,000 limit, $25,000 deductible"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "c2e3a0b2-4f39-4241-9e9c-399ec0b10ef6",
+            "policyId": "16d2ccc5-2947-4ff4-a3ac-07009b8084b0",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "b5e75ab7-6570-42f2-beb2-69f9591be7ed",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Granite Peak Excess Insurance",
+        "policyNumber": "null",
+        "lineOfBusiness": "Excess Liability",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 68000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Liability\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "df691de7-4d86-4eb2-ad57-0fb47754168a",
+            "policyId": "b5e75ab7-6570-42f2-beb2-69f9591be7ed",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Excess Liability",
+            "limitAmount": 15000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 0,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "No deductible.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Excess Liability: $15,000,000 limit, no deductible"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "3389cf74-090d-4faf-a445-fe9aadbaab17",
+            "policyId": "b5e75ab7-6570-42f2-beb2-69f9591be7ed",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "b229afa4-720c-428f-a0e9-43124e403c04",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "null",
+        "policyNumber": "null",
+        "lineOfBusiness": "Cyber Liability",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 0,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Cyber Risks\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "9a235d1b-342d-481f-8dcd-e4513aaab585",
+            "policyId": "b229afa4-720c-428f-a0e9-43124e403c04",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Cyber Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": null,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "null",
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "Cyber Liability: null"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "4ad64ae0-9f70-4a33-ad6e-e30a7b83ea9e",
+            "policyId": "b229afa4-720c-428f-a0e9-43124e403c04",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      },
+      {
+        "id": "fbb94719-a5ec-439b-87f9-ffc782af5745",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "carrierName": "null",
+        "policyNumber": "null",
+        "lineOfBusiness": "Directors & Officers Liability",
+        "policyPeriodStart": "2025-01-01",
+        "policyPeriodEnd": "2026-01-01",
+        "annualPremium": 0,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[\"Directors & Officers Risks\"]",
+        "verificationStatus": "AI_INTERPRETATION",
+        "confidence": 0.8,
+        "createdAt": "2026-12-14T18:41:09.283Z",
+        "coverages": [
+          {
+            "id": "5174c58a-46c2-4a60-808b-d92b62636920",
+            "policyId": "fbb94719-a5ec-439b-87f9-ffc782af5745",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Directors & Officers Liability",
+            "limitAmount": null,
+            "sublimitAmount": null,
+            "deductibleAmount": null,
+            "sirAmount": null,
+            "aggregateLimit": null,
+            "retentionNotes": "null",
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "Directors & Officers Liability: null"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "0e57bfd8-26cd-4457-9b2f-b28220dc612a",
+            "policyId": "fbb94719-a5ec-439b-87f9-ffc782af5745",
+            "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+            "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+            "sourcePageRef": "Page 1",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Requirements",
+            "summary": "The policy requires timely reporting of claims to the insurer.",
+            "impactSeverity": "Low",
+            "requiresBrokerReview": false,
+            "verificationStatus": "AI_INTERPRETATION",
+            "sourceExcerpt": "null"
+          }
+        ]
+      }
+    ],
+    "extractedProvisions": [
+      {
+        "id": "6f508fad-7c97-426d-be2f-8d36daf80d60",
+        "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Absolute Asbestos and Silica Exclusion",
+        "summary": "Excludes coverage for bodily injury or property damage arising out of asbestos or silica.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Absolute Asbestos and Silica Exclusion"
+      },
+      {
+        "id": "457c6659-4143-4197-93d4-9a01dc6ed098",
+        "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Professional Services / Design-Build Engineering Exclusion",
+        "summary": "Excludes coverage for professional services or design-build engineering, except incidental construction means & methods.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Professional Services / Design-Build Engineering Exclusion (except incidental construction means & methods)"
+      },
+      {
+        "id": "c4eddb4e-5e67-4e44-b592-8114da1a6832",
+        "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Endorsement",
+        "title": "Subcontractor Warranty",
+        "summary": "Requires subcontractors to provide $2,000,000 minimum CGL certificates.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+      },
+      {
+        "id": "71087a47-8df3-4d66-979b-dfbd8de56fb4",
+        "policyId": "a0d8b5fb-8b1c-407c-865d-4085ebb4aa95",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 2",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Condition",
+        "summary": "Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Claims Reporting Condition: Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge."
+      },
+      {
+        "id": "8f39e21d-5b6c-421c-8f04-89088d62be95",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Absolute Asbestos and Silica Exclusion",
+        "summary": "Excludes coverage for bodily injury or property damage arising out of asbestos or silica.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Absolute Asbestos and Silica Exclusion"
+      },
+      {
+        "id": "52a4b038-f8fb-4688-a6fb-9ab86ad06904",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Professional Services / Design-Build Engineering Exclusion",
+        "summary": "Excludes coverage for professional services or design-build engineering, except incidental construction means & methods.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Professional Services / Design-Build Engineering Exclusion (except incidental construction means & methods)"
+      },
+      {
+        "id": "8764a4f7-b805-4efd-9ca6-8cabeb1df718",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Endorsement",
+        "title": "Subcontractor Warranty",
+        "summary": "Requires subcontractors to provide $2,000,000 minimum CGL certificates.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "• Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+      },
+      {
+        "id": "e698d7d4-04c8-44be-880d-a7237de1f556",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "66a40a3f-0124-4a5a-9eea-1604bfe043c1",
+        "sourcePageRef": "Page 2",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Condition",
+        "summary": "Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Claims Reporting Condition: Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered to the Insurer within 30 days of senior management knowledge."
+      },
+      {
+        "id": "65773135-902d-4f77-969c-394b78b72fa3",
+        "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Excluded Drivers",
+        "summary": "Operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Excluded Drivers: operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval"
+      },
+      {
+        "id": "f1a5febf-3361-4d4c-a2ef-afd0d9decfee",
+        "policyId": "e9e771ff-c93c-4934-a594-7f104b4f4573",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Off-Road Mobile Equipment",
+        "summary": "Off-road mobile equipment is excluded from coverage and covered under Contractors Equipment floater.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Oﬀ-Road Mobile Equipment Exclusion (covered under Contractors Equipment ﬂoater)"
+      },
+      {
+        "id": "5f3b9262-8588-4ade-841f-a70d1422fed6",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "9ceb86c5-078b-4f1e-967b-655f2c187b70",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Potential Coverage Gap for Off-Road Mobile Equipment",
+        "summary": "The policy excludes coverage for off-road mobile equipment, which may be a significant exposure for the construction industry.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "Oﬀ-Road Mobile Equipment Exclusion (covered under Contractors Equipment ﬂoater)"
+      },
+      {
+        "id": "c32f3d50-077b-4a80-b071-5c9b878f96ba",
+        "policyId": "c7173c24-972e-4006-8988-f88609ec5d97",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Mechanical Breakdown & Wear and Tear Exclusion",
+        "summary": "Excludes losses due to mechanical breakdown and wear and tear.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Mechanical Breakdown & Wear and Tear Exclusion"
+      },
+      {
+        "id": "ff493cec-c868-49e9-937a-9f9a8574df6a",
+        "policyId": "c7173c24-972e-4006-8988-f88609ec5d97",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Weight of Load / Boom Overload Exclusion",
+        "summary": "Excludes losses due to weight of load or boom overload unless a certified lift plan is documented.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Weight of Load / Boom Overload Exclusion unless certiﬁed lift plan documented"
+      },
+      {
+        "id": "2eaeb405-3894-42f0-9d0c-6915e9d6fd4a",
+        "policyId": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Exclusion",
+        "title": "BC Earthquake 10% Percentage Deductible (Minimum $100,000)",
+        "summary": "Applies a 10% deductible for BC Earthquake losses with a minimum of $100,000.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • BC Earthquake 10% Percentage Deductible (Minimum $100,000)"
+      },
+      {
+        "id": "4b58df72-2c09-417f-8784-33e477a55f44",
+        "policyId": "fe9eac7f-2b1e-43d3-b89e-9ca73e14908f",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b44d8e6e-ab8c-4ae8-89ab-4b83bd6d3ec0",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Exclusion",
+        "title": "Waterborne / Marine Bulkhead Exclusion",
+        "summary": "Excludes losses due to waterborne or marine bulkhead damage.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Waterborne / Marine Bulkhead Exclusion"
+      },
+      {
+        "id": "ba578649-1777-485b-bbf1-f5abe6cf7227",
+        "policyId": "93ea6bcd-f71f-4247-8a62-717cbf3c6892",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Key Exclusions",
+        "summary": "Follow-form underlying exclusions plus Cyber and D&O exclusion, No Drop-Down Over Sublimited Underground Utility Coverage",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Follow-form underlying exclusions plus Cyber and D&O exclusion • No Drop-Down Over Sublimited Underground Utility Coverage"
+      },
+      {
+        "id": "2410486f-4f5c-4baf-90b8-ce7c88b1f556",
+        "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Endorsement",
+        "title": "Social Engineering Sublimit",
+        "summary": "Social Engineering Sublimit reduced to $100,000 via Endorsement #09.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "Social Engineering Sublimit $100,000 (Endorsement #09)"
+      },
+      {
+        "id": "4633f5c0-279c-43ab-98c5-4303b647270d",
+        "policyId": "cf0cbcf5-570b-42e0-9535-46f5bb9ef7a7",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Warranty",
+        "title": "MFA Warranty Condition",
+        "summary": "MFA Warranty Condition for Remote Access & Cloud Email.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "MFA Warranty Condition for Remote Access & Cloud Email"
+      },
+      {
+        "id": "acf524a6-add6-4c4a-af2f-faeec9456fdf",
+        "policyId": "0056da43-4a2b-4e80-ba0a-2ef108790843",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "545c2275-8835-474f-bd3d-3fb906510d67",
+        "sourcePageRef": "Page 3",
+        "provisionType": "Exclusion",
+        "title": "Key Exclusions",
+        "summary": "Bodily Injury / Property Damage Exclusion, Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Bodily Injury / Property Damage Exclusion • Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)"
+      },
+      {
+        "id": "d08ba528-2f9f-4225-a663-0e9a443cb310",
+        "policyId": "d563a32f-6a5b-45ea-b27a-e8773874ee88",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "a73e62b4-0586-4e8c-9705-c1680cec0a4d",
+        "policyId": "3213a35d-8ca2-44c3-8bd5-5d83d0e4037f",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "866176b0-d12b-41a0-9845-18ebc71b507f",
+        "policyId": "94d6f7e4-e7ae-4fbb-a35e-ed3af49e26f2",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "be615e7d-9f2b-485e-a354-7c5bc09be7df",
+        "policyId": "a3c7f66e-9db9-4d21-84a3-c91d2117f58b",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "988c2234-c010-440a-a542-0f6db0310d2a",
+        "policyId": "613bb3e0-8df7-421e-82d5-cdfbe856dadc",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "3bbda731-212e-4398-beea-0f8bab261f69",
+        "policyId": "4fb049ee-bd00-497e-a5c9-5eee7ad76c12",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "d5dc654b-02c0-4509-a3c1-c41099bcdebb",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Property and Cyber Liability Premiums",
+        "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "NEEDS_BROKER_REVIEW",
+        "sourceExcerpt": "[MISSING]"
+      },
+      {
+        "id": "8b252839-70a5-486e-8caa-5d9a417f7aeb",
+        "policyId": null,
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "b931f102-5679-4144-83fe-179e99717a7c",
+        "sourcePageRef": "10_Company_Financial_Summary_FY2021_FY2025.pdf:1",
+        "provisionType": "RiskFinancing",
+        "title": "Surety Bonding Facility",
+        "summary": "Pacific Ridge Civil Infrastructure Ltd. has an $80 million surety bonding facility with a single-project bonding capacity of $25 million. Any captive collateral or letter of credit (LOC) commitment must be evaluated against surety working-capital covenants.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Surety Bonding Facility (FY2025): $80,000,000 CAD aggregate / $25,000,000 single-project bonding capacity. Any captive collateral or letter of credit (LOC) commitment must be evaluated against surety working-capital covenants."
+      },
+      {
+        "id": "6c5171c9-563d-4e8f-8b92-1b14cc6c8091",
+        "policyId": "da761555-73bc-43d7-9e5f-4a8add09142d",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "019e84fd-c410-4d26-9522-042b27c79c08",
+        "policyId": "a0033c7e-f8f5-41e8-8fda-93a027b66a41",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "633c8698-78d8-4e4d-9e6b-6e9c6945865e",
+        "policyId": "0c9d7f30-122d-4aff-809b-17969f177141",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "c2e3a0b2-4f39-4241-9e9c-399ec0b10ef6",
+        "policyId": "16d2ccc5-2947-4ff4-a3ac-07009b8084b0",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "3389cf74-090d-4faf-a445-fe9aadbaab17",
+        "policyId": "b5e75ab7-6570-42f2-beb2-69f9591be7ed",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "4ad64ae0-9f70-4a33-ad6e-e30a7b83ea9e",
+        "policyId": "b229afa4-720c-428f-a0e9-43124e403c04",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      },
+      {
+        "id": "0e57bfd8-26cd-4457-9b2f-b28220dc612a",
+        "policyId": "fbb94719-a5ec-439b-87f9-ffc782af5745",
+        "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+        "sourceDocumentId": "0d6958e5-2c02-405c-9d46-f1b3224a1a84",
+        "sourcePageRef": "Page 1",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Requirements",
+        "summary": "The policy requires timely reporting of claims to the insurer.",
+        "impactSeverity": "Low",
+        "requiresBrokerReview": false,
+        "verificationStatus": "AI_INTERPRETATION",
+        "sourceExcerpt": "null"
+      }
+    ],
+    "perDocumentResults": [
+      {
+        "fileName": "01_CGL_Policy_Declarations_and_Schedule.pdf",
+        "category": "policy",
+        "status": "Failed",
+        "durationMs": 25974,
+        "error": "NOT NULL constraint failed: missing_info_requests.rationale"
+      },
+      {
+        "fileName": "02_Commercial_Auto_Policy_Declarations.pdf",
+        "category": "policy",
+        "status": "Success",
+        "durationMs": 19609,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 2,
+        "policiesExtracted": 1,
+        "programWideFindingsCount": 1,
+        "missingInfoCount": 1,
+        "analysis": {
+          "executiveSummary": "Pacific Ridge Civil Infrastructure Ltd. has a Commercial Automobile Fleet Policy with Western Fleet Indemnity Corp. for the period from 2025-10-01 to 2026-10-01. The policy covers third-party automobile liability with an excess limit of $5,000,000 over ICBC Basic coverage and fleet physical damage with a limit of $6,450,000. The policy includes key exclusions for drivers under age 25 and off-road mobile equipment. The fleet consists of 75 scheduled power units with various vehicle classes and average replacement values. The implementation of GPS telematics and dashcam systems has enhanced fleet management and risk mitigation.",
+          "policies": [
+            {
+              "carrierName": "Western Fleet Indemnity Corp.",
+              "policyNumber": "WFI-AUT-2025-44109",
+              "lineOfBusiness": "Commercial Auto",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 286000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd.",
+                "Paciﬁc Ridge Aggregates & Hauling Ltd."
+              ],
+              "exposures": [
+                "Tandem & Tridem Heavy Dump Trucks (Class 1/3)",
+                "Lowboy Tractors & Heavy Equipment Haulers",
+                "Hydro-Vac & Utility Service Trucks",
+                "Crew Cab Pickups & Foreman Trucks"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Third-Party Automobile Liability",
+                  "limitAmount": 5000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 10000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "ICBC statutory basic coverage sits primary ($200,000 BC statutory minimum); optional excess third-party liability and physical damage carried with Western Fleet Indemnity with $10,000 deductible.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Third-Party Automobile Liability (Excess over ICBC Basic $200k) $5,000,000 N/A None $10,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                },
+                {
+                  "coverageName": "Fleet Physical Damage",
+                  "limitAmount": 6450000,
+                  "sublimitAmount": 250000,
+                  "deductibleAmount": 10000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "75 scheduled power units; $10,000 deductible per vehicle per occurrence (increased from $5,000 in PY 2022 via Endorsement #02).",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Fleet Physical Damage (Collision & Comprehensive) $6,450,000 N/A $250,000 $10,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Excluded Drivers",
+                  "summary": "Operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval.",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Excluded Drivers: operators under age 25 for Class 1 heavy dump/lowboy units without prior written approval",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                },
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Off-Road Mobile Equipment",
+                  "summary": "Off-road mobile equipment is excluded from coverage and covered under Contractors Equipment floater.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Oﬀ-Road Mobile Equipment Exclusion (covered under Contractors Equipment ﬂoater)",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ]
+            }
+          ],
+          "programWideFindings": [
+            {
+              "provisionType": "Gap",
+              "title": "Potential Coverage Gap for Off-Road Mobile Equipment",
+              "summary": "The policy excludes coverage for off-road mobile equipment, which may be a significant exposure for the construction industry.",
+              "impactSeverity": "High",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "Oﬀ-Road Mobile Equipment Exclusion (covered under Contractors Equipment ﬂoater)",
+              "verificationStatus": "AI_INTERPRETATION"
+            }
+          ],
+          "missingInformation": [
+            {
+              "category": "Exposure",
+              "question": "What specific off-road mobile equipment is excluded from this policy and covered under the Contractors Equipment floater?",
+              "rationale": "The exclusion of off-road mobile equipment may impact coverage for certain assets used in construction projects.",
+              "priority": "Required"
+            }
+          ]
+        }
+      },
+      {
+        "fileName": "03_Contractors_Equipment_and_Property_Package.pdf",
+        "category": "policy",
+        "status": "Success",
+        "durationMs": 26114,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 2,
+        "policiesExtracted": 2,
+        "programWideFindingsCount": 0,
+        "missingInfoCount": 0,
+        "analysis": {
+          "executiveSummary": "Pacific Ridge Civil Infrastructure Ltd. has a Commercial Package Policy for Contractors Equipment & Property with Pacific Timber & Heavy Risk Underwriters. The policy covers equipment and property with occurrence-based coverage triggers. The total annual premium is CAD 230,000.00, split between CAD 138,000.00 for equipment and CAD 92,000.00 for property. Key exclusions include mechanical breakdown, wear and tear, and weight of load/boom overload without a certified lift plan. The policy includes specific deductibles and sublimits for various equipment categories and property types.",
+          "policies": [
+            {
+              "carrierName": "Pacific Timber & Heavy Risk Underwriters",
+              "policyNumber": "PTH-PKG-2025-61205",
+              "lineOfBusiness": "Contractors Equipment",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 138000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Contractors Equipment"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Contractors Equipment",
+                  "limitAmount": 18200000,
+                  "sublimitAmount": 1500000,
+                  "deductibleAmount": 25000,
+                  "sirAmount": 25000,
+                  "aggregateLimit": 18200000,
+                  "retentionNotes": "$25,000 all-perils deductible; $1,500,000 per-item sublimit for unscheduled leased/rented equipment; 80% co-insurance clause.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Scheduled & Blanket Contractors Equipment $18,200,000 $18,200,000 $1,500,000 $25,000 $25,000 all-perils deductible (increased from $10,000 in PY 2023); $1,500,000 per-item sublimit for unscheduled leased/rented equipment; 80% co-insurance clause.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Mechanical Breakdown & Wear and Tear Exclusion",
+                  "summary": "Excludes losses due to mechanical breakdown and wear and tear.",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Mechanical Breakdown & Wear and Tear Exclusion",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                },
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Weight of Load / Boom Overload Exclusion",
+                  "summary": "Excludes losses due to weight of load or boom overload unless a certified lift plan is documented.",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Weight of Load / Boom Overload Exclusion unless certiﬁed lift plan documented",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Pacific Timber & Heavy Risk Underwriters",
+              "policyNumber": "PTH-PKG-2025-61205",
+              "lineOfBusiness": "Commercial Property",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 92000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Buildings, Yard Structures & Contents"
+              ],
+              "sourcePageRef": "Page 2",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Buildings, Yard Structures & Contents",
+                  "limitAmount": 14500000,
+                  "sublimitAmount": 5000000,
+                  "deductibleAmount": 25000,
+                  "sirAmount": 25000,
+                  "aggregateLimit": 14500000,
+                  "retentionNotes": "$25,000 standard AOP deductible; BC Earthquake sublimit $5,000,000 with 10% deductible (minimum $100,000); Flood deductible $50,000.",
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Buildings, Yard Structures & Contents (Surrey HQ + Abbotsford Yard) $14,500,000 $14,500,000 $5,000,000 $25,000 $25,000 standard AOP deductible; BC Earthquake sublimit $5,000,000 with 10% deductible (minimum $100,000); Flood deductible $50,000.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Exclusion",
+                  "title": "BC Earthquake 10% Percentage Deductible (Minimum $100,000)",
+                  "summary": "Applies a 10% deductible for BC Earthquake losses with a minimum of $100,000.",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • BC Earthquake 10% Percentage Deductible (Minimum $100,000)",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                },
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Waterborne / Marine Bulkhead Exclusion",
+                  "summary": "Excludes losses due to waterborne or marine bulkhead damage.",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Waterborne / Marine Bulkhead Exclusion",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ]
+            }
+          ],
+          "programWideFindings": []
+        }
+      },
+      {
+        "fileName": "04_Excess_Cyber_DO_Executive_Program.pdf",
+        "category": "policy",
+        "status": "Success",
+        "durationMs": 27734,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 3,
+        "policiesExtracted": 3,
+        "programWideFindingsCount": 0,
+        "missingInfoCount": 0,
+        "analysis": {
+          "executiveSummary": "Pacific Ridge Civil Infrastructure Ltd. has an Excess Liability, Cyber Liability, and D&O policy program for the period 2025-10-01 to 2026-10-01. The program includes an Excess Liability policy with a $15M limit, a Cyber Liability policy with a $3M limit, and a D&O policy with a $5M limit. Key exclusions and conditions are noted, but the underlying policies' attachment points are missing, requiring broker follow-up.",
+          "policies": [
+            {
+              "carrierName": "Granite Peak Excess Insurance Ltd.",
+              "policyNumber": "GPE-UMB-2025-19044",
+              "lineOfBusiness": "Excess Liability",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 68000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd.",
+                "Paciﬁc Ridge Aggregates & Hauling Ltd."
+              ],
+              "exposures": [
+                "CGL",
+                "Commercial Auto"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Follow-Form Excess Liability over CGL & Commercial Auto",
+                  "limitAmount": 15000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 0,
+                  "sirAmount": null,
+                  "aggregateLimit": 15000000,
+                  "retentionNotes": "Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Follow-Form Excess Liability over CGL & Commercial Auto ($5M Primary) $15,000,000 $15,000,000 None $0 Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Key Exclusions",
+                  "summary": "Follow-form underlying exclusions plus Cyber and D&O exclusion, No Drop-Down Over Sublimited Underground Utility Coverage",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Follow-form underlying exclusions plus Cyber and D&O exclusion • No Drop-Down Over Sublimited Underground Utility Coverage",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Meridian Digital Risk Specialty",
+              "policyNumber": "MDR-CYB-2025-77310",
+              "lineOfBusiness": "Cyber Liability",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 38000,
+              "currency": "CAD",
+              "coverageTrigger": "ClaimsMade",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Network Security",
+                "Privacy Liability",
+                "Ransomware",
+                "Extortion"
+              ],
+              "sourcePageRef": "Page 2",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Network Security, Privacy Liability & Ransomware",
+                  "limitAmount": 3000000,
+                  "sublimitAmount": 100000,
+                  "deductibleAmount": 25000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09.",
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Network Security, Privacy Liability & Ransomware $3,000,000 $3,000,000 $100,000 $25,000 Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                },
+                {
+                  "coverageName": "Extortion",
+                  "limitAmount": 3000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 25000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention.",
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Extortion $3,000,000 $3,000,000 None $25,000 Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Endorsement",
+                  "title": "Social Engineering Sublimit",
+                  "summary": "Social Engineering Sublimit reduced to $100,000 via Endorsement #09.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "Social Engineering Sublimit $100,000 (Endorsement #09)",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                },
+                {
+                  "provisionType": "Warranty",
+                  "title": "MFA Warranty Condition",
+                  "summary": "MFA Warranty Condition for Remote Access & Cloud Email.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 2",
+                  "sourceExcerpt": "MFA Warranty Condition for Remote Access & Cloud Email",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Meridian Digital Risk Specialty",
+              "policyNumber": "MDR-DO-2025-77311",
+              "lineOfBusiness": "Directors and Officers Liability",
+              "policyPeriodStart": "2025-10-01",
+              "policyPeriodEnd": "2026-10-01",
+              "annualPremium": 32000,
+              "currency": "CAD",
+              "coverageTrigger": "ClaimsMade",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Private Company D&O"
+              ],
+              "sourcePageRef": "Page 3",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Private Company D&O (Side A / Side B / Side C)",
+                  "limitAmount": 5000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 50000,
+                  "sirAmount": null,
+                  "aggregateLimit": 5000000,
+                  "retentionNotes": "$0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01.",
+                  "sourcePageRef": "Page 3",
+                  "sourceExcerpt": "Private Company D&O (Side A / Side B / Side C) $5,000,000 $5,000,000 None $50,000 $0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01.",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Exclusion",
+                  "title": "Key Exclusions",
+                  "summary": "Bodily Injury / Property Damage Exclusion, Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)",
+                  "impactSeverity": "High",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 3",
+                  "sourceExcerpt": "Key Exclusions, Warranties & Conditions (Synthetic Summary Wording) • Bodily Injury / Property Damage Exclusion • Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            }
+          ],
+          "provisions": [
+            {
+              "provisionType": "Exclusion",
+              "title": "Underlying Policies' Attachment Points",
+              "summary": "The attachment points of the underlying policies are missing, requiring broker follow-up.",
+              "impactSeverity": "High",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "The attachment points of the underlying policies are missing, requiring broker follow-up.",
+              "verificationStatus": "NEEDS_BROKER_REVIEW"
+            }
+          ]
+        }
+      },
+      {
+        "fileName": "05_Policy_Endorsements_Bundle.pdf",
+        "category": "endorsement",
+        "status": "Failed",
+        "durationMs": 307612,
+        "error": "fetch failed"
+      },
+      {
+        "fileName": "08_Historical_Premium_Schedule_2019_2025.pdf",
+        "category": "premium_history",
+        "status": "Success",
+        "durationMs": 34112,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 1,
+        "policiesExtracted": 6,
+        "programWideFindingsCount": 0,
+        "missingInfoCount": 0,
+        "analysis": {
+          "executiveSummary": "The document provides a historical premium and deductible schedule for Pacific Ridge Civil Infrastructure Ltd. from 2019 to 2025. It includes annual premiums and per-occurrence deductibles for various lines of business, with some data missing for Property and Cyber Liability in 2019 and 2020. The premiums and deductibles have generally increased over the years, reflecting the company's growing risk profile.",
+          "policies": [
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Commercial General Liability (CGL)",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": 182000,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Commercial General Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 10000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Per occurrence deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$10,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Auto",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": 184000,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Auto Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 5000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Per occurrence deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$5,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Equipment Breakdown",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": 92000,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Equipment Breakdown",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 10000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Per occurrence deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$10,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Property",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": null,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Property",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 15000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Per occurrence deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$15,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Excess Liability",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": 44000,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Excess Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 0,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "No deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$0",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            },
+            {
+              "carrierName": "Unknown",
+              "policyNumber": "Unknown",
+              "lineOfBusiness": "Directors and Officers Liability",
+              "policyPeriodStart": "2019-01-01",
+              "policyPeriodEnd": "2019-12-31",
+              "annualPremium": null,
+              "currency": "CAD",
+              "coverageTrigger": "Unknown",
+              "namedInsureds": [
+                "Paciﬁc Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "VERIFIED_PROVISION",
+              "confidence": 1,
+              "coverages": [
+                {
+                  "coverageName": "Directors and Officers Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 50000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Per occurrence deductible",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "$50,000",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "Gap",
+                  "title": "Missing Property and Cyber Liability Premiums",
+                  "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+                  "impactSeverity": "Medium",
+                  "requiresBrokerReview": true,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "[MISSING]",
+                  "verificationStatus": "NEEDS_BROKER_REVIEW"
+                }
+              ]
+            }
+          ],
+          "provisions": [
+            {
+              "provisionType": "Gap",
+              "title": "Missing Property and Cyber Liability Premiums",
+              "summary": "Property and Cyber Liability premiums for 2019 and 2020 are missing.",
+              "impactSeverity": "Medium",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "[MISSING]",
+              "verificationStatus": "NEEDS_BROKER_REVIEW"
+            }
+          ],
+          "recommendations": [
+            {
+              "recommendationType": "Data Collection",
+              "title": "Collect Missing Premium Data",
+              "summary": "The missing Property and Cyber Liability premiums for 2019 and 2020 should be collected to provide a complete historical premium schedule.",
+              "impactSeverity": "Medium",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "[MISSING]",
+              "verificationStatus": "NEEDS_BROKER_REVIEW"
+            }
+          ],
+          "questions": [
+            {
+              "questionType": "Clarification",
+              "title": "Clarify Missing Premiums",
+              "summary": "Clarify the reason for missing Property and Cyber Liability premiums for 2019 and 2020.",
+              "impactSeverity": "Medium",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "[MISSING]",
+              "verificationStatus": "NEEDS_BROKER_REVIEW"
+            }
+          ],
+          "warnings": [
+            {
+              "warningType": "Data Incompleteness",
+              "title": "Incomplete Data",
+              "summary": "The historical premium schedule is incomplete due to missing Property and Cyber Liability premiums for 2019 and 2020.",
+              "impactSeverity": "Medium",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "[MISSING]",
+              "verificationStatus": "NEEDS_BROKER_REVIEW"
+            }
+          ]
+        }
+      },
+      {
+        "fileName": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+        "category": "exposure_schedule",
+        "status": "Success",
+        "durationMs": 3598,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 1,
+        "policiesExtracted": 0,
+        "programWideFindingsCount": 0,
+        "missingInfoCount": 2,
+        "analysis": {
+          "executiveSummary": "The historical exposure schedule for Pacific Ridge Civil Infrastructure Ltd. from 2019 to 2025 shows a consistent growth in annual construction revenue, workforce, fleet, and equipment values. However, there are missing data points for vehicles in PY 2021 and PY 2022, and the annual revenue for PY 2025 is not provided.",
+          "policies": [],
+          "programWideFindings": [],
+          "missingInformation": [
+            {
+              "category": "Exposure Data",
+              "question": "What is the number of vehicles for PY 2021 and PY 2022?",
+              "rationale": "Missing data points for vehicles in PY 2021 and PY 2022 prevent a complete analysis of the historical exposure schedule.",
+              "priority": "Required"
+            },
+            {
+              "category": "Revenue Data",
+              "question": "What is the annual revenue for PY 2025?",
+              "rationale": "The annual revenue for PY 2025 is not provided, which is necessary for a comprehensive analysis of revenue growth over the period.",
+              "priority": "Required"
+            }
+          ]
+        }
+      },
+      {
+        "fileName": "10_Company_Financial_Summary_FY2021_FY2025.pdf",
+        "category": "financial_statement",
+        "status": "Success",
+        "durationMs": 6206,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 1,
+        "policiesExtracted": 0,
+        "programWideFindingsCount": 1,
+        "missingInfoCount": 2,
+        "analysis": {
+          "executiveSummary": "Pacific Ridge Civil Infrastructure Ltd. has a robust financial profile with revenue of $85.2 million and an EBITDA of $9.37 million in fiscal year 2025. The company's cash reserves and working capital position it to manage short-term obligations and invest in growth opportunities. The company has access to an $80 million surety bonding facility, which is a significant asset for securing large-scale projects. However, any captive collateral or letter of credit (LOC) commitment must be evaluated against surety working-capital covenants.",
+          "policies": [],
+          "programWideFindings": [
+            {
+              "provisionType": "RiskFinancing",
+              "title": "Surety Bonding Facility",
+              "summary": "Pacific Ridge Civil Infrastructure Ltd. has an $80 million surety bonding facility with a single-project bonding capacity of $25 million. Any captive collateral or letter of credit (LOC) commitment must be evaluated against surety working-capital covenants.",
+              "impactSeverity": "High",
+              "requiresBrokerReview": true,
+              "sourcePageRef": "10_Company_Financial_Summary_FY2021_FY2025.pdf:1",
+              "sourceExcerpt": "Surety Bonding Facility (FY2025): $80,000,000 CAD aggregate / $25,000,000 single-project bonding capacity. Any captive collateral or letter of credit (LOC) commitment must be evaluated against surety working-capital covenants.",
+              "verificationStatus": "VERIFIED_PROVISION"
+            }
+          ],
+          "missingInformation": [
+            {
+              "category": "Financial",
+              "question": "What is the detailed breakdown of the company's surety bonding facility usage and any captive collateral or letter of credit (LOC) commitments?",
+              "rationale": "To ensure compliance with surety working-capital covenants and to understand the financial implications of any captive collateral or LOC commitments.",
+              "priority": "Required"
+            },
+            {
+              "category": "Financial",
+              "question": "What are the specific terms and conditions of the surety bonding facility?",
+              "rationale": "To understand the limitations and requirements of the surety bonding facility, including any restrictions on captive collateral or LOC commitments.",
+              "priority": "Required"
+            }
+          ]
+        }
+      },
+      {
+        "fileName": "11_Broker_Renewal_Submission_2025_2026.pdf",
+        "category": "quotation",
+        "status": "Success",
+        "durationMs": 36680,
+        "provider": "ollama",
+        "model": "qwen2.5:14b",
+        "pageCount": 2,
+        "policiesExtracted": 7,
+        "programWideFindingsCount": 0,
+        "missingInfoCount": 0,
+        "analysis": {
+          "executiveSummary": "Pacific Ridge Civil Infrastructure Ltd., a leading civil construction firm based in Surrey, BC, is exploring alternative risk management strategies to mitigate premium costs while maintaining comprehensive coverage in response to significant rate increases observed post-2022. The company is considering the establishment of a captive insurance entity and the adoption of higher-deductible policies. The current program includes Commercial General Liability, Commercial Automobile, Contractors Equipment, Commercial Property, Excess Liability, Cyber Liability, and Directors & Officers Liability coverage.",
+          "policies": [
+            {
+              "carrierName": "Northshore Commercial Assurance",
+              "policyNumber": "null",
+              "lineOfBusiness": "Commercial General Liability",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 265000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Construction Projects",
+                "Premises Operations"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Commercial General Liability",
+                  "limitAmount": 5000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 25000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Deductible applies per occurrence.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Commercial General Liability: $5,000,000 limit, $25,000 deductible",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Western Fleet Indemnity Corp.",
+              "policyNumber": "null",
+              "lineOfBusiness": "Commercial Automobile",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 286000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Vehicles"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Commercial Automobile",
+                  "limitAmount": 5000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 10000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Deductible applies per occurrence.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Commercial Automobile: $5,000,000 limit, $10,000 deductible",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Paciﬁc Timber & Heavy Risk",
+              "policyNumber": "null",
+              "lineOfBusiness": "Contractors Equipment",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 138000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Equipment"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Contractors Equipment",
+                  "limitAmount": 18200000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 25000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Deductible applies per occurrence.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Contractors Equipment: $18,200,000 limit, $25,000 deductible",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Paciﬁc Timber & Heavy Risk",
+              "policyNumber": "null",
+              "lineOfBusiness": "Commercial Property",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 92000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Property"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Commercial Property",
+                  "limitAmount": 14500000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 25000,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "Deductible applies per occurrence.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Commercial Property: $14,500,000 limit, $25,000 deductible",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "Granite Peak Excess Insurance",
+              "policyNumber": "null",
+              "lineOfBusiness": "Excess Liability",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 68000,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Liability"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Excess Liability",
+                  "limitAmount": 15000000,
+                  "sublimitAmount": null,
+                  "deductibleAmount": 0,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "No deductible.",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Excess Liability: $15,000,000 limit, no deductible",
+                  "verificationStatus": "VERIFIED_PROVISION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "null",
+              "policyNumber": "null",
+              "lineOfBusiness": "Cyber Liability",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 0,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Cyber Risks"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Cyber Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": null,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "null",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Cyber Liability: null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            },
+            {
+              "carrierName": "null",
+              "policyNumber": "null",
+              "lineOfBusiness": "Directors & Officers Liability",
+              "policyPeriodStart": "2025-01-01",
+              "policyPeriodEnd": "2026-01-01",
+              "annualPremium": 0,
+              "currency": "CAD",
+              "coverageTrigger": "Occurrence",
+              "namedInsureds": [
+                "Pacific Ridge Civil Infrastructure Ltd."
+              ],
+              "exposures": [
+                "Directors & Officers Risks"
+              ],
+              "sourcePageRef": "Page 1",
+              "verificationStatus": "AI_INTERPRETATION",
+              "confidence": 0.8,
+              "coverages": [
+                {
+                  "coverageName": "Directors & Officers Liability",
+                  "limitAmount": null,
+                  "sublimitAmount": null,
+                  "deductibleAmount": null,
+                  "sirAmount": null,
+                  "aggregateLimit": null,
+                  "retentionNotes": "null",
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "Directors & Officers Liability: null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ],
+              "provisions": [
+                {
+                  "provisionType": "ClaimsReporting",
+                  "title": "Claims Reporting Requirements",
+                  "summary": "The policy requires timely reporting of claims to the insurer.",
+                  "impactSeverity": "Low",
+                  "requiresBrokerReview": false,
+                  "sourcePageRef": "Page 1",
+                  "sourceExcerpt": "null",
+                  "verificationStatus": "AI_INTERPRETATION"
+                }
+              ]
+            }
+          ],
+          "provisions": [
+            {
+              "provisionType": "ClaimsReporting",
+              "title": "Claims Reporting Requirements",
+              "summary": "The policy requires timely reporting of claims to the insurer.",
+              "impactSeverity": "Low",
+              "requiresBrokerReview": false,
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "null",
+              "verificationStatus": "AI_INTERPRETATION"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Does the policy require timely reporting of claims to the insurer?",
+              "answer": "Yes, the policy requires timely reporting of claims to the insurer.",
+              "sourcePageRef": "Page 1",
+              "sourceExcerpt": "null",
+              "verificationStatus": "AI_INTERPRETATION"
+            }
+          ],
+          "recommendations": [
+            {
+              "recommendation": "Pacific Ridge Civil Infrastructure Ltd. should consider establishing a captive insurance entity or adopting higher deductibles to improve long-term total cost of risk.",
+              "sourcePageRef": "Page 2",
+              "sourceExcerpt": "null",
+              "verificationStatus": "AI_INTERPRETATION"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "lossRunNormalization": {
+    "results": [
+      {
+        "fileName": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+        "status": "Success",
+        "method": "deterministic_csv",
+        "modelUsed": "deterministic/csv-parser-v1",
+        "durationMs": 14,
+        "claimsCount": 335,
+        "totalIncurred": 4145674.59,
+        "dataQualityNotes": "Parsed 335 claim row(s) deterministically from CSV without LLM inference."
+      },
+      {
+        "fileName": "07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+        "status": "Success",
+        "method": "ai_agent",
+        "modelUsed": "ollama/qwen2.5:14b (v1-benchmark)",
+        "durationMs": 7370,
+        "claimsCount": 3,
+        "carrierName": "Carrier Name",
+        "valuationDate": "2023-12-31",
+        "dataQualityNotes": "No policy year provided for claims. Deductible amounts and exposure basis are missing for some claims. Refer to sourcePageRef for exact page numbers in the document.",
+        "sampleClaims": [
+          {
+            "claimNumber": "CLM12345",
+            "policyYear": null,
+            "lossDate": "2020-03-15",
+            "reportDate": "2020-03-15",
+            "lineOfBusiness": "General Liability",
+            "claimStatus": "Closed",
+            "paidLoss": 15000,
+            "outstandingReserve": 0,
+            "lae": 2000,
+            "incurredLoss": 17000,
+            "recoveries": 0,
+            "deductibleAmount": null,
+            "exposureBasis": null,
+            "description": "Property damage claim",
+            "sourcePageRef": "Page 5"
+          },
+          {
+            "claimNumber": "CLM67890",
+            "policyYear": null,
+            "lossDate": "2021-06-22",
+            "reportDate": "2021-06-22",
+            "lineOfBusiness": "General Liability",
+            "claimStatus": "Open",
+            "paidLoss": 5000,
+            "outstandingReserve": 10000,
+            "lae": 1500,
+            "incurredLoss": 16500,
+            "recoveries": 0,
+            "deductibleAmount": null,
+            "exposureBasis": null,
+            "description": "Personal injury claim",
+            "sourcePageRef": "Page 7"
+          },
+          {
+            "claimNumber": "CLM11223",
+            "policyYear": null,
+            "lossDate": "2022-09-10",
+            "reportDate": "2022-09-10",
+            "lineOfBusiness": "General Liability",
+            "claimStatus": "Reopened",
+            "paidLoss": 8000,
+            "outstandingReserve": 5000,
+            "lae": 1200,
+            "incurredLoss": 14200,
+            "recoveries": 0,
+            "deductibleAmount": null,
+            "exposureBasis": null,
+            "description": "Property damage claim",
+            "sourcePageRef": "Page 9"
+          }
+        ]
+      }
+    ],
+    "deterministicSnapshot": {
+      "engineVersion": "deterministic-claims-v1",
+      "totalClaims": 335,
+      "openClaims": 57,
+      "closedClaims": 278,
+      "totalPaid": 2957811.53,
+      "totalReserve": 677672,
+      "totalLae": 518874.16,
+      "totalIncurred": 4145674.59,
+      "totalRecoveries": 98167.88,
+      "averageSeverity": 12375.15,
+      "medianSeverity": 4389.1,
+      "largestClaim": 362000,
+      "largeLossThreshold": 100000,
+      "largeLossCount": 11,
+      "largeLossTotal": 2177200,
+      "top3ConcentrationPct": 23.18,
+      "openReserveRatioPct": 16.35,
+      "yearsAnalyzed": 7,
+      "historicalLossRatio": 0.2571,
+      "credibilityLevel": "High",
+      "dataQualityWarnings": [],
+      "byPolicyYear": [
+        {
+          "policyYear": 2019,
+          "claimCount": 38,
+          "openCount": 0,
+          "totalPaid": 188961.25,
+          "totalReserve": 76751,
+          "totalLae": 23898.72,
+          "totalIncurred": 209190.98,
+          "largestClaim": 23579.94
+        },
+        {
+          "policyYear": 2020,
+          "claimCount": 43,
+          "openCount": 0,
+          "totalPaid": 336046.61,
+          "totalReserve": 86888,
+          "totalLae": 63400.11,
+          "totalIncurred": 394539.7,
+          "largestClaim": 137700
+        },
+        {
+          "policyYear": 2021,
+          "claimCount": 46,
+          "openCount": 1,
+          "totalPaid": 368603.49,
+          "totalReserve": 92998,
+          "totalLae": 40929.77,
+          "totalIncurred": 382542.41,
+          "largestClaim": 128500
+        },
+        {
+          "policyYear": 2022,
+          "claimCount": 56,
+          "openCount": 6,
+          "totalPaid": 998465.06,
+          "totalReserve": 113275,
+          "totalLae": 169683.94,
+          "totalIncurred": 1404042.48,
+          "largestClaim": 362000
+        },
+        {
+          "policyYear": 2023,
+          "claimCount": 48,
+          "openCount": 8,
+          "totalPaid": 337546.58,
+          "totalReserve": 97140,
+          "totalLae": 51198.39,
+          "totalIncurred": 388845.99,
+          "largestClaim": 114500
+        },
+        {
+          "policyYear": 2024,
+          "claimCount": 55,
+          "openCount": 14,
+          "totalPaid": 531133.92,
+          "totalReserve": 111359,
+          "totalLae": 124983.21,
+          "totalIncurred": 932636.16,
+          "largestClaim": 241000
+        },
+        {
+          "policyYear": 2025,
+          "claimCount": 49,
+          "openCount": 28,
+          "totalPaid": 197054.62,
+          "totalReserve": 99261,
+          "totalLae": 44780.02,
+          "totalIncurred": 433876.87,
+          "largestClaim": 133500
+        }
+      ],
+      "byLineOfBusiness": [
+        {
+          "lineOfBusiness": "Commercial Automobile",
+          "claimCount": 170,
+          "totalIncurred": 1297182.2,
+          "averageSeverity": 7630.48,
+          "largestClaim": 358000,
+          "openReserveSharePct": 26.51
+        },
+        {
+          "lineOfBusiness": "Commercial General Liability",
+          "claimCount": 78,
+          "totalIncurred": 1248309.74,
+          "averageSeverity": 16003.97,
+          "largestClaim": 362000,
+          "openReserveSharePct": 12.64
+        },
+        {
+          "lineOfBusiness": "Contractors Equipment",
+          "claimCount": 55,
+          "totalIncurred": 792060.2,
+          "averageSeverity": 14401.09,
+          "largestClaim": 192000,
+          "openReserveSharePct": 14.05
+        },
+        {
+          "lineOfBusiness": "Commercial Property",
+          "claimCount": 18,
+          "totalIncurred": 255401.07,
+          "averageSeverity": 14188.95,
+          "largestClaim": 165000,
+          "openReserveSharePct": 14.25
+        },
+        {
+          "lineOfBusiness": "Excess Liability",
+          "claimCount": 1,
+          "totalIncurred": 185000,
+          "averageSeverity": 185000,
+          "largestClaim": 185000,
+          "openReserveSharePct": 1.09
+        },
+        {
+          "lineOfBusiness": "Cyber Liability",
+          "claimCount": 3,
+          "totalIncurred": 150109.34,
+          "averageSeverity": 50036.45,
+          "largestClaim": 53278.06,
+          "openReserveSharePct": 4.04
+        },
+        {
+          "lineOfBusiness": "Directors and Officers Liability",
+          "claimCount": 2,
+          "totalIncurred": 128872.07,
+          "averageSeverity": 64436.04,
+          "largestClaim": 79939.3,
+          "openReserveSharePct": 3.14
+        },
+        {
+          "lineOfBusiness": "CGL - Completed Ops",
+          "claimCount": 1,
+          "totalIncurred": 34034.85,
+          "averageSeverity": 34034.85,
+          "largestClaim": 34034.85,
+          "openReserveSharePct": 5.94
+        },
+        {
+          "lineOfBusiness": "Auto - Fleet",
+          "claimCount": 1,
+          "totalIncurred": 23579.94,
+          "averageSeverity": 23579.94,
+          "largestClaim": 23579.94,
+          "openReserveSharePct": 8.57
+        },
+        {
+          "lineOfBusiness": "Inland Marine / Equip",
+          "claimCount": 1,
+          "totalIncurred": 8606.26,
+          "averageSeverity": 8606.26,
+          "largestClaim": 8606.26,
+          "openReserveSharePct": 23.49
+        },
+        {
+          "lineOfBusiness": "Motor Vehicle",
+          "claimCount": 1,
+          "totalIncurred": 7354.14,
+          "averageSeverity": 7354.14,
+          "largestClaim": 7354.14,
+          "openReserveSharePct": 27.47
+        },
+        {
+          "lineOfBusiness": "Gen Liab",
+          "claimCount": 1,
+          "totalIncurred": 4729.63,
+          "averageSeverity": 4729.63,
+          "largestClaim": 4729.63,
+          "openReserveSharePct": 42.75
+        },
+        {
+          "lineOfBusiness": "Equipment Floater",
+          "claimCount": 1,
+          "totalIncurred": 4592.75,
+          "averageSeverity": 4592.75,
+          "largestClaim": 4592.75,
+          "openReserveSharePct": 44.09
+        },
+        {
+          "lineOfBusiness": "CGL",
+          "claimCount": 1,
+          "totalIncurred": 4038.14,
+          "averageSeverity": 4038.14,
+          "largestClaim": 4038.14,
+          "openReserveSharePct": 50.05
+        },
+        {
+          "lineOfBusiness": "Commercial Auto Liability",
+          "claimCount": 1,
+          "totalIncurred": 1804.26,
+          "averageSeverity": 1804.26,
+          "largestClaim": 1804.26,
+          "openReserveSharePct": 112.18
+        }
+      ]
+    }
+  },
+  "missingInformationQueue": [
+    {
+      "id": "3fd8b356-1706-48df-b698-d0234f672684",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "category": "Exposure",
+      "question": "What specific off-road mobile equipment is excluded from this policy and covered under the Contractors Equipment floater?",
+      "rationale": "The exclusion of off-road mobile equipment may impact coverage for certain assets used in construction projects.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T18:41:09.283Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "92a62a7f-2c20-4e84-9cde-52a6ae660ec1",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "category": "Exposure Data",
+      "question": "What is the number of vehicles for PY 2021 and PY 2022?",
+      "rationale": "Missing data points for vehicles in PY 2021 and PY 2022 prevent a complete analysis of the historical exposure schedule.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T18:41:09.283Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "06be5e6e-f772-45da-b6cc-c7da8c7d02c0",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "category": "Revenue Data",
+      "question": "What is the annual revenue for PY 2025?",
+      "rationale": "The annual revenue for PY 2025 is not provided, which is necessary for a comprehensive analysis of revenue growth over the period.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T18:41:09.283Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "03d4f7b6-3ece-4e8c-afe8-bd915d28b4b4",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "category": "Financial",
+      "question": "What is the detailed breakdown of the company's surety bonding facility usage and any captive collateral or letter of credit (LOC) commitments?",
+      "rationale": "To ensure compliance with surety working-capital covenants and to understand the financial implications of any captive collateral or LOC commitments.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T18:41:09.283Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "e83d8b95-0f68-473e-a7f0-82f371036f1d",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "category": "Financial",
+      "question": "What are the specific terms and conditions of the surety bonding facility?",
+      "rationale": "To understand the limitations and requirements of the surety bonding facility, including any restrictions on captive collateral or LOC commitments.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T18:41:09.283Z",
+      "resolvedAt": null
+    }
+  ],
+  "suitabilityAssessment": {
+    "status": "Failed",
+    "error": "NOT NULL constraint failed: suitability_decisions.overall_recommendation"
+  },
+  "reportGeneration": {
+    "serverSideReportGeneratorExists": false,
+    "reportAssemblyAgentImplemented": false,
+    "uiMechanism": "window.print() browser print button only (src/routes/workspace/[engagementId]/+page.svelte:642-648)",
+    "status": "MissingFunctionality"
+  },
+  "agentTasks": [
+    {
+      "id": "ee6ebafc-de95-4c53-832e-4c3697a40dbc",
+      "runId": "e21dc705-02f7-4a60-a978-4fac64c4051d",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "agentId": "claims_analysis",
+      "provider": "ollama",
+      "model": "qwen2.5:14b",
+      "promptVersion": "v1-benchmark",
+      "status": "Completed",
+      "inputTokens": 480,
+      "outputTokens": 632,
+      "latencyMs": 7367,
+      "outputJson": "{\"carrierName\":\"Carrier Name\",\"valuationDate\":\"2023-12-31\",\"policyPeriodStart\":\"2019-01-01\",\"policyPeriodEnd\":\"2025-12-31\",\"lineOfBusiness\":\"General Liability\",\"dataQualityNotes\":\"No policy year provided for claims. Deductible amounts and exposure basis are missing for some claims. Refer to sourcePageRef for exact page numbers in the document.\",\"claims\":[{\"claimNumber\":\"CLM12345\",\"policyYear\":null,\"lossDate\":\"2020-03-15\",\"reportDate\":\"2020-03-15\",\"lineOfBusiness\":\"General Liability\",\"claimStatus\":\"Closed\",\"paidLoss\":15000,\"outstandingReserve\":0,\"lae\":2000,\"incurredLoss\":17000,\"recoveries\":0,\"deductibleAmount\":null,\"exposureBasis\":\"\",\"description\":\"Property damage claim\",\"sourcePageRef\":\"Page 5\"},{\"claimNumber\":\"CLM67890\",\"policyYear\":null,\"lossDate\":\"2021-06-22\",\"reportDate\":\"2021-06-22\",\"lineOfBusiness\":\"General Liability\",\"claimStatus\":\"Open\",\"paidLoss\":5000,\"outstandingReserve\":10000,\"lae\":1500,\"incurredLoss\":16500,\"recoveries\":0,\"deductibleAmount\":null,\"exposureBasis\":\"\",\"description\":\"Personal injury claim\",\"sourcePageRef\":\"Page 7\"},{\"claimNumber\":\"CLM11223\",\"policyYear\":null,\"lossDate\":\"2022-09-10\",\"reportDate\":\"2022-09-10\",\"lineOfBusiness\":\"General Liability\",\"claimStatus\":\"Reopened\",\"paidLoss\":8000,\"outstandingReserve\":5000,\"lae\":1200,\"incurredLoss\":14200,\"recoveries\":0,\"deductibleAmount\":null,\"exposureBasis\":\"\",\"description\":\"Property damage claim\",\"sourcePageRef\":\"Page 9\"}]}",
+      "errorMessage": null,
+      "createdAt": "2026-12-14T18:49:16.946Z"
+    },
+    {
+      "id": "0ab1f3dd-26f1-44ad-a87a-fc6241034293",
+      "runId": "54fc44ca-5309-4893-b825-39e248adff5c",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "agentId": "captive_structuring",
+      "provider": "ollama",
+      "model": "qwen2.5:14b",
+      "promptVersion": "v1-benchmark",
+      "status": "Completed",
+      "inputTokens": 2050,
+      "outputTokens": 11,
+      "latencyMs": 655,
+      "outputJson": "{\"openMissingInfoCount\":5}",
+      "errorMessage": null,
+      "createdAt": "2026-12-14T18:49:24.317Z"
+    },
+    {
+      "id": "6a63b028-cf49-4f85-87bc-dd740cc54381",
+      "runId": "54fc44ca-5309-4893-b825-39e248adff5c",
+      "engagementId": "673ac016-c941-476b-90c2-4b0e4bae21fa",
+      "agentId": "lead_captive_consultant",
+      "provider": "ollama",
+      "model": "qwen2.5:14b",
+      "promptVersion": "v1-benchmark",
+      "status": "Completed",
+      "inputTokens": 2050,
+      "outputTokens": 11,
+      "latencyMs": 682,
+      "outputJson": "{\"openMissingInfoCount\":5}",
+      "errorMessage": null,
+      "createdAt": "2026-12-14T18:49:24.972Z"
+    }
+  ]
+}

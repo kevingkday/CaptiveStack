@@ -1,0 +1,119 @@
+{
+  "executedAt": "2026-12-15T03:56:59.145Z",
+  "durationMs": 34,
+  "totalCostUsd": 0,
+  "toolCallsCount": 4,
+  "deterministicTools": {
+    "missingExposures": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "exposure_adjusted_frequency",
+      "status": "Blocked",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Empirical claim count divided by scaled exposure units",
+      "parameters": {
+        "exposure_unit_scale": 1,
+        "input_years": 2
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:56:59.113210+00:00",
+      "reproducibility_hash": "57125a89f6949ff6",
+      "warnings": [
+        "Excluded 2 policy year(s) with missing or non-positive exposure: [2023, 2024]. Exposure was NOT fabricated."
+      ],
+      "limitations": [
+        "Insufficient exposure data: no policy years have valid positive exposures. Obtain verified historical exposure schedules before computing frequency rates."
+      ],
+      "output": {
+        "yearly": [],
+        "overall_frequency_per_unit": null,
+        "total_claims": 0,
+        "total_exposure_units": 0
+      }
+    },
+    "censoredSeverity": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "historical_severity_analysis",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Empirical severity distribution moments and order statistics",
+      "parameters": {
+        "loss_basis": "net_of_deductible",
+        "sample_size": 7
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:56:59.115832+00:00",
+      "reproducibility_hash": "2bc9f4b81bb1e6ba",
+      "warnings": [
+        "Claims are reported net of deductibles (left-truncated/shifted). Ground-up severity is NOT fabricated.",
+        "Open case reserves represent 62.0% of incurred losses; empirical severity is immature without LDF/IBNR."
+      ],
+      "limitations": [
+        "Small severity sample (n=7); empirical tail percentiles have high sampling error."
+      ],
+      "output": {
+        "count": 7,
+        "total_incurred": 334000,
+        "mean": 47714.29,
+        "std": 37330.57,
+        "cv": 0.7824,
+        "skewness": 0.7023,
+        "kurtosis_excess": -1.2591,
+        "min": 15000,
+        "p50_median": 31000,
+        "p75": 74000,
+        "p90": 100000,
+        "p95": 100000,
+        "p99": 100000,
+        "max": 100000,
+        "open_reserve_ratio_pct": 61.98
+      }
+    },
+    "insufficientSevFit": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "severity_distribution_fitting",
+      "status": "Blocked",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "MLE parametric severity fitting (Lognormal, Gamma, Weibull, Lomax/Pareto)",
+      "parameters": {
+        "sample_size": 7,
+        "left_truncation_deductible": 25000
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:56:59.129436+00:00",
+      "reproducibility_hash": "e8db9858e646b418",
+      "warnings": [],
+      "limitations": [
+        "Only 7 positive claims available; minimum 10 required for parametric severity fitting."
+      ],
+      "output": {
+        "fits": []
+      }
+    },
+    "missingTriangle": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "loss_development_ibnr",
+      "status": "Blocked",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Volume-Weighted Chain-Ladder Development & IBNR",
+      "parameters": {
+        "tail_factor": 1
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:56:59.145245+00:00",
+      "reproducibility_hash": "4e203a845bc69891",
+      "warnings": [],
+      "limitations": [
+        "Historical multi-valuation loss development triangle (minimum 3 origin years x 3 valuation ages) is NOT available. This engine NEVER fabricates missing triangles. Obtain annual historical valuation snapshots or apply benchmark industry LDFs supplied by a credentialed casualty actuary."
+      ],
+      "output": {
+        "supported": false,
+        "ultimate_losses": [],
+        "total_ibnr": null
+      }
+    }
+  }
+}

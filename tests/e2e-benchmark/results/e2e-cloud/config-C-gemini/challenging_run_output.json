@@ -1,0 +1,2391 @@
+{
+  "variant": "challenging",
+  "executedAt": "2026-12-14T23:39:45.771Z",
+  "totalDurationMs": 141439,
+  "runtimeConfig": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "docParserUrl": "http://127.0.0.1:8789",
+    "docParserHealthy": true,
+    "defaultOllamaRouteWithoutOverride": {
+      "provider": "ollama",
+      "model": "qwen3.8:32b"
+    }
+  },
+  "stepTimings": {
+    "step1_create_engagement_ms": 0,
+    "step2_upload_documents_ms": 4,
+    "step3_program_extraction_ms": 141327,
+    "step4_claims_normalization_ms": 100,
+    "step5_missing_info_review_ms": 0,
+    "step6_preliminary_suitability_ms": 0
+  },
+  "telemetry": {
+    "llmCallCount": 10,
+    "failedLlmCalls": 7,
+    "totalInputTokens": 4995,
+    "totalOutputTokens": 7083,
+    "totalTokens": 12078,
+    "totalModelLatencyMs": 141310,
+    "actualCostUsd": 0.019206,
+    "fallbackCount": 0,
+    "fallbackEvents": [],
+    "usageLogs": [
+      {
+        "id": "eb4089c5-f420-4b3c-a861-afd29ea9f599",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "document_extraction",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 68,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "4b36665a-291f-4e62-8a2e-dea37110bafa",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 79,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:39:45.665Z"
+      },
+      {
+        "id": "1e6e95c3-1637-47c7-a582-f6da258ec750",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 79,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:39:45.578Z"
+      },
+      {
+        "id": "2d92335a-ad71-4f40-bb85-494c4d78c083",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 1457,
+        "outputTokens": 2119,
+        "latencyMs": 34066,
+        "status": "Success",
+        "createdAt": "2026-12-14T23:39:45.490Z"
+      },
+      {
+        "id": "0e999df2-8bb6-4de1-8b95-a85fcb8ee2f2",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 85,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:39:11.415Z"
+      },
+      {
+        "id": "3c8d266f-5bbd-4464-a223-f7107d62118d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 74,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:39:11.321Z"
+      },
+      {
+        "id": "d9f2073c-5468-4d39-bb42-3153537455eb",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 1937,
+        "outputTokens": 2752,
+        "latencyMs": 51816,
+        "status": "Success",
+        "createdAt": "2026-12-14T23:39:11.239Z"
+      },
+      {
+        "id": "299cfa41-3492-4bff-a37c-849ee0d8360e",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 86,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:38:19.414Z"
+      },
+      {
+        "id": "1a341e60-683b-4fa5-84e9-f9090c328182",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 82,
+        "status": "Failed",
+        "createdAt": "2026-12-14T23:38:19.319Z"
+      },
+      {
+        "id": "c0ca2a3a-a7a6-47e5-b4d0-a877063c9ea5",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "taskType": "orchestrator",
+        "inputTokens": 1601,
+        "outputTokens": 2212,
+        "latencyMs": 54875,
+        "status": "Success",
+        "createdAt": "2026-12-14T23:38:19.227Z"
+      }
+    ]
+  },
+  "uploadedDocuments": [
+    {
+      "id": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+      "fileName": "01_CGL_Policy_Declarations_and_Schedule.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/b385be68-7ff2-46b2-a234-23ae45e59b92_01_CGL_Policy_Declarations_and_Schedule.pdf",
+      "sizeBytes": 156436
+    },
+    {
+      "id": "8e8d4e36-9883-42b3-9f66-d8585778ef95",
+      "fileName": "02_Commercial_Auto_Policy_Declarations.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/1900eac1-46eb-47d7-9e76-e89c813b45fc_02_Commercial_Auto_Policy_Declarations.pdf",
+      "sizeBytes": 157605
+    },
+    {
+      "id": "74e14cf1-8393-498c-bc12-8f60f991f2ab",
+      "fileName": "03_Contractors_Equipment_and_Property_Package.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/d33dff27-2b91-46aa-a833-d07132b2458f_03_Contractors_Equipment_and_Property_Package.pdf",
+      "sizeBytes": 158169
+    },
+    {
+      "id": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+      "fileName": "04_Excess_Cyber_DO_Executive_Program.pdf",
+      "category": "policy",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/2e29f5b3-09f6-4c1e-b167-29576822dcf7_04_Excess_Cyber_DO_Executive_Program.pdf",
+      "sizeBytes": 161119
+    },
+    {
+      "id": "3e280fd9-2960-4d13-a8a3-911c2ab99cc0",
+      "fileName": "05_Policy_Endorsements_Bundle.pdf",
+      "category": "endorsement",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/e50fbc20-efdf-4b01-b7be-240c07165809_05_Policy_Endorsements_Bundle.pdf",
+      "sizeBytes": 109706
+    },
+    {
+      "id": "0f7b8663-9773-48bc-b508-e4cd6d9108cb",
+      "fileName": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "category": "loss_run",
+      "mimeType": "text/csv",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/2e6bac9d-a8a3-4bee-97f2-a144862ff14a_06_Master_Loss_Run_7Yr_2019_2025.csv",
+      "sizeBytes": 57640
+    },
+    {
+      "id": "a0578330-38b2-4775-a81e-286e2add5135",
+      "fileName": "07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+      "category": "loss_run",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/47af028c-c24c-4fa7-8e78-d0907ac4cd1c_07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+      "sizeBytes": 158978
+    },
+    {
+      "id": "75f1808b-be34-454a-826f-3583002e60d3",
+      "fileName": "08_Historical_Premium_Schedule_2019_2025.pdf",
+      "category": "premium_history",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/c3cc5223-fd15-4d4b-9e41-94f5e670786b_08_Historical_Premium_Schedule_2019_2025.pdf",
+      "sizeBytes": 200069
+    },
+    {
+      "id": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+      "fileName": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+      "category": "exposure_schedule",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/0f23e630-f873-47ed-9f77-754d2f5ad3f6_09_Historical_Exposure_Schedule_2019_2025.pdf",
+      "sizeBytes": 198216
+    },
+    {
+      "id": "bb531b2f-8836-49af-bb1b-54df99ffd29c",
+      "fileName": "10_Company_Financial_Summary_FY2021_FY2025.pdf",
+      "category": "financial_statement",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/9c117cbc-8fcd-44b0-be80-18702ddb85c3_10_Company_Financial_Summary_FY2021_FY2025.pdf",
+      "sizeBytes": 154340
+    },
+    {
+      "id": "bfe70998-2358-425e-8156-53ace2874734",
+      "fileName": "11_Broker_Renewal_Submission_2025_2026.pdf",
+      "category": "quotation",
+      "mimeType": "application/pdf",
+      "blobKey": "orgs/64ecf064-7929-465e-8b61-4bad46d2758a/engagements/c05e2147-9293-4b0b-8601-f838fa3de014/f235b715-e7fb-4b40-a032-9f68995dc3fc_11_Broker_Renewal_Submission_2025_2026.pdf",
+      "sizeBytes": 156597
+    }
+  ],
+  "programExtraction": {
+    "documentsProcessed": 9,
+    "succeeded": 3,
+    "failed": 6,
+    "extractedPoliciesCount": 4,
+    "summedExtractedAnnualPremium": 436500,
+    "extractedPolicies": [
+      {
+        "id": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Northshore Commercial Assurance Company",
+        "policyNumber": "NCA-CGL-2025-88412",
+        "lineOfBusiness": "Commercial General Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 298500,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\",\"Pacific Ridge Aggregates & Hauling Ltd.\"]",
+        "exposuresJson": "[\"municipal water and sewer utilities\",\"highway grading\",\"bridge construction\",\"erection of retaining walls\"]",
+        "canonicalKey": "commercial general liability|2025-10-01|2026-10-01|nca cgl 2025 88412",
+        "provenanceJson": "{\"policy\":{\"sourceDocumentId\":\"49c0e0be-f3c6-4b46-bee4-a73f307135ed\",\"fileName\":\"01_CGL_Policy_Declarations_and_Schedule.pdf\",\"pageRef\":\"Page 1\"},\"effectiveDeductible\":{\"sourceDocumentId\":\"49c0e0be-f3c6-4b46-bee4-a73f307135ed\",\"fileName\":\"01_CGL_Policy_Declarations_and_Schedule.pdf\",\"pageRef\":\"Page 1\"},\"effectiveSublimit\":{\"sourceDocumentId\":\"49c0e0be-f3c6-4b46-bee4-a73f307135ed\",\"fileName\":\"01_CGL_Policy_Declarations_and_Schedule.pdf\",\"pageRef\":\"Page 1\"}}",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 0.98,
+        "createdAt": "2026-12-14T23:39:45.762Z",
+        "coverages": [
+          {
+            "id": "5f668028-15c3-400f-b55c-b6ebd4c3d097",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Bodily Injury & Property Damage Liability",
+            "limitAmount": 5000000,
+            "sublimitAmount": 500000,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": 10000000,
+            "retentionNotes": "Per occurrence deductible amended from $25,000 to $50,000 via Endorsement #04; $500,000 sublimit for Underground Utility Damage via Endorsement #07.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Per occurrence deductible amended from $25,000 to $50,000 via Endorsement #04; $500,000 sublimit for Underground Utility Damage"
+          },
+          {
+            "id": "d96fea81-d598-4232-b1a1-dc6753143709",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Products & Completed Operations Aggregate",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": 10000000,
+            "retentionNotes": "Subject to $50,000 per-occurrence deductible.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Subject to $50,000 per-occurrence deductible."
+          },
+          {
+            "id": "68122049-026c-4f11-82d1-85ed2374e2c2",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Contractors Pollution Liability (Sudden & Accidental)",
+            "limitAmount": 2000000,
+            "sublimitAmount": 2000000,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": 2000000,
+            "retentionNotes": "120-hour discovery and 30-day reporting condition.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "120-hour discovery and 30-day reporting condition."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "7aa21645-4eec-4a50-aaee-366462ad7f85",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Absolute Asbestos and Silica Exclusion",
+            "summary": "Excludes claims arising out of the exposure to, ingestion, inhalation, or presence of asbestos and silica.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Absolute Asbestos and Silica Exclusion"
+          },
+          {
+            "id": "13f142bc-ee23-4ce1-9b9b-56af549a0688",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Professional Services / Design-Build Engineering Exclusion",
+            "summary": "Excludes liability arising out of professional engineering and design-build services, except incidental means and methods.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Professional Services / Design-Build Engineering Exclusion (except incidental construction means & methods)"
+          },
+          {
+            "id": "f5c435e6-466b-4f74-b87e-8c83e18c0ed4",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 1",
+            "provisionType": "RiskFinancing",
+            "title": "Subcontractor Warranty",
+            "summary": "Requires insured to obtain minimum $2,000,000 CGL certificates of insurance from all subcontractors prior to commencement of work.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+          },
+          {
+            "id": "b13b04cd-1bc8-4abb-adc5-4e99c7c146ee",
+            "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+            "sourcePageRef": "Page 2",
+            "provisionType": "ClaimsReporting",
+            "title": "Claims Reporting Condition",
+            "summary": "Written notice of occurrences likely to involve bodily injury, utility damage over $25,000, or litigation must be delivered within 30 days.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered"
+          }
+        ]
+      },
+      {
+        "id": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 1",
+        "carrierName": "Granite Peak Excess Insurance Ltd. (Synthetic)",
+        "policyNumber": "GPE-UMB-2025-19044",
+        "lineOfBusiness": "Excess Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 68000,
+        "currency": "CAD",
+        "coverageTrigger": "Occurrence",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\",\"Pacific Ridge Aggregates & Hauling Ltd.\"]",
+        "exposuresJson": "[]",
+        "canonicalKey": "excess liability|2025-10-01|2026-10-01|gpe umb 2025 19044",
+        "provenanceJson": "{\"policy\":{\"sourceDocumentId\":\"8734cf0d-2ee3-48ff-b6a1-3f42756f647d\",\"fileName\":\"04_Excess_Cyber_DO_Executive_Program.pdf\",\"pageRef\":\"Page 1\"}}",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T23:39:45.762Z",
+        "coverages": [
+          {
+            "id": "0a44ba6d-80fe-405f-a636-293955cb13bd",
+            "policyId": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 1",
+            "coverageName": "Follow-Form Excess Liability over CGL & Commercial Auto ($5M Primary)",
+            "limitAmount": 15000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 0,
+            "sirAmount": null,
+            "aggregateLimit": 15000000,
+            "retentionNotes": "Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Attaches excess of $5,000,000 primary CGL and $5,000,000 primary Commercial Auto; does not drop down over primary deductibles."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "e13465ba-558f-45a3-b52f-d15196263924",
+            "policyId": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "Cyber and D&O Follow-Form Underlying Exclusion",
+            "summary": "Follows underlying exclusions and explicitly excludes cyber and D&O claims.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Follow-form underlying exclusions plus Cyber and D&O exclusion"
+          },
+          {
+            "id": "1d741e1c-fc66-4632-bd28-65b293fe25bd",
+            "policyId": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 1",
+            "provisionType": "Exclusion",
+            "title": "No Drop-Down Over Sublimited Underground Utility Coverage",
+            "summary": "Excess policy will not drop down over sublimited underground utility coverage.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "No Drop-Down Over Sublimited Underground Utility Coverage"
+          }
+        ]
+      },
+      {
+        "id": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "carrierName": "Meridian Digital Risk Specialty (Synthetic)",
+        "policyNumber": "MDR-CYB-2025-77310",
+        "lineOfBusiness": "Cyber Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 38000,
+        "currency": "CAD",
+        "coverageTrigger": "ClaimsMade",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[]",
+        "canonicalKey": "cyber liability|2025-10-01|2026-10-01|mdr cyb 2025 77310",
+        "provenanceJson": "{\"policy\":{\"sourceDocumentId\":\"8734cf0d-2ee3-48ff-b6a1-3f42756f647d\",\"fileName\":\"04_Excess_Cyber_DO_Executive_Program.pdf\",\"pageRef\":\"Page 2\"},\"effectiveSublimit\":{\"sourceDocumentId\":\"8734cf0d-2ee3-48ff-b6a1-3f42756f647d\",\"fileName\":\"04_Excess_Cyber_DO_Executive_Program.pdf\",\"pageRef\":\"Page 2\"}}",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T23:39:45.762Z",
+        "coverages": [
+          {
+            "id": "aa07bbe8-f338-4add-af6d-4f0ced7548c2",
+            "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 2",
+            "coverageName": "Network Security, Privacy Liability & Ransomware Extortion",
+            "limitAmount": 3000000,
+            "sublimitAmount": 100000,
+            "deductibleAmount": 25000,
+            "sirAmount": null,
+            "aggregateLimit": 3000000,
+            "retentionNotes": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]; $25,000 retention; Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000"
+          }
+        ],
+        "provisions": [
+          {
+            "id": "8bc95af8-2740-486a-b6d4-eb5023928adf",
+            "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Exclusion",
+            "title": "MFA Warranty Condition",
+            "summary": "MFA warranty condition required for remote access and cloud email.",
+            "impactSeverity": "High",
+            "requiresBrokerReview": true,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "MFA Warranty Condition for Remote Access & Cloud Email"
+          },
+          {
+            "id": "7f7cf72b-d209-4e31-8ba7-a6cb1200b6cd",
+            "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 2",
+            "provisionType": "Endorsement",
+            "title": "Social Engineering Sublimit Reduction",
+            "summary": "Restricts social engineering and funds transfer fraud recovery to $100,000 under Endorsement #09.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Social Engineering Sublimit $100,000 (Endorsement #09)"
+          }
+        ]
+      },
+      {
+        "id": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "carrierName": "Meridian Digital Risk Specialty (Synthetic)",
+        "policyNumber": "MDR-DO-2025-77311",
+        "lineOfBusiness": "Directors and Officers Liability",
+        "policyPeriodStart": "2025-10-01",
+        "policyPeriodEnd": "2026-10-01",
+        "annualPremium": 32000,
+        "currency": "CAD",
+        "coverageTrigger": "ClaimsMade",
+        "namedInsuredsJson": "[\"Pacific Ridge Civil Infrastructure Ltd.\"]",
+        "exposuresJson": "[]",
+        "canonicalKey": "directors and officers liability|2025-10-01|2026-10-01|mdr do 2025 77311",
+        "provenanceJson": "{\"policy\":{\"sourceDocumentId\":\"8734cf0d-2ee3-48ff-b6a1-3f42756f647d\",\"fileName\":\"04_Excess_Cyber_DO_Executive_Program.pdf\",\"pageRef\":\"Page 2\"}}",
+        "verificationStatus": "VERIFIED_PROVISION",
+        "confidence": 1,
+        "createdAt": "2026-12-14T23:39:45.762Z",
+        "coverages": [
+          {
+            "id": "33930aed-7186-4c86-8280-27010076f7e7",
+            "policyId": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 3",
+            "coverageName": "Private Company D&O (Side A / Side B / Side C)",
+            "limitAmount": 5000000,
+            "sublimitAmount": null,
+            "deductibleAmount": 50000,
+            "sirAmount": null,
+            "aggregateLimit": 5000000,
+            "retentionNotes": "$0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01.",
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "$0 Side A non-indemnifiable retention; $50,000 Side B/C corporate reimbursement & entity retention; Continuity Date 2016-10-01."
+          }
+        ],
+        "provisions": [
+          {
+            "id": "d71fc5c6-5353-4ccb-a2ce-4c38e4f24fd4",
+            "policyId": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 3",
+            "provisionType": "Exclusion",
+            "title": "Bodily Injury / Property Damage Exclusion",
+            "summary": "Excludes claims arising from bodily injury or property damage.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Bodily Injury / Property Damage Exclusion"
+          },
+          {
+            "id": "33f21e0c-e3e5-47c1-af98-baa7f7d367ac",
+            "policyId": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+            "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+            "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+            "sourcePageRef": "Page 3",
+            "provisionType": "Exclusion",
+            "title": "Insured vs. Insured Exclusion",
+            "summary": "Excludes suits brought by insureds against insureds, subject to standard derivative and insolvency carve-backs.",
+            "impactSeverity": "Medium",
+            "requiresBrokerReview": false,
+            "verificationStatus": "VERIFIED_PROVISION",
+            "sourceExcerpt": "Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)"
+          }
+        ]
+      }
+    ],
+    "extractedProvisions": [
+      {
+        "id": "7aa21645-4eec-4a50-aaee-366462ad7f85",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Absolute Asbestos and Silica Exclusion",
+        "summary": "Excludes claims arising out of the exposure to, ingestion, inhalation, or presence of asbestos and silica.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Absolute Asbestos and Silica Exclusion"
+      },
+      {
+        "id": "13f142bc-ee23-4ce1-9b9b-56af549a0688",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Professional Services / Design-Build Engineering Exclusion",
+        "summary": "Excludes liability arising out of professional engineering and design-build services, except incidental means and methods.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Professional Services / Design-Build Engineering Exclusion (except incidental construction means & methods)"
+      },
+      {
+        "id": "f5c435e6-466b-4f74-b87e-8c83e18c0ed4",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "provisionType": "RiskFinancing",
+        "title": "Subcontractor Warranty",
+        "summary": "Requires insured to obtain minimum $2,000,000 CGL certificates of insurance from all subcontractors prior to commencement of work.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+      },
+      {
+        "id": "b13b04cd-1bc8-4abb-adc5-4e99c7c146ee",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 2",
+        "provisionType": "ClaimsReporting",
+        "title": "Claims Reporting Condition",
+        "summary": "Written notice of occurrences likely to involve bodily injury, utility damage over $25,000, or litigation must be delivered within 30 days.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Written notice of any occurrence likely to involve bodily injury, underground utility damage exceeding $25,000, or litigation must be delivered"
+      },
+      {
+        "id": "e13465ba-558f-45a3-b52f-d15196263924",
+        "policyId": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "Cyber and D&O Follow-Form Underlying Exclusion",
+        "summary": "Follows underlying exclusions and explicitly excludes cyber and D&O claims.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Follow-form underlying exclusions plus Cyber and D&O exclusion"
+      },
+      {
+        "id": "1d741e1c-fc66-4632-bd28-65b293fe25bd",
+        "policyId": "a1c3df9d-228d-4a3d-9919-684991a57bf6",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Exclusion",
+        "title": "No Drop-Down Over Sublimited Underground Utility Coverage",
+        "summary": "Excess policy will not drop down over sublimited underground utility coverage.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "No Drop-Down Over Sublimited Underground Utility Coverage"
+      },
+      {
+        "id": "8bc95af8-2740-486a-b6d4-eb5023928adf",
+        "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Exclusion",
+        "title": "MFA Warranty Condition",
+        "summary": "MFA warranty condition required for remote access and cloud email.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "MFA Warranty Condition for Remote Access & Cloud Email"
+      },
+      {
+        "id": "7f7cf72b-d209-4e31-8ba7-a6cb1200b6cd",
+        "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Endorsement",
+        "title": "Social Engineering Sublimit Reduction",
+        "summary": "Restricts social engineering and funds transfer fraud recovery to $100,000 under Endorsement #09.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Social Engineering Sublimit $100,000 (Endorsement #09)"
+      },
+      {
+        "id": "d71fc5c6-5353-4ccb-a2ce-4c38e4f24fd4",
+        "policyId": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 3",
+        "provisionType": "Exclusion",
+        "title": "Bodily Injury / Property Damage Exclusion",
+        "summary": "Excludes claims arising from bodily injury or property damage.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Bodily Injury / Property Damage Exclusion"
+      },
+      {
+        "id": "33f21e0c-e3e5-47c1-af98-baa7f7d367ac",
+        "policyId": "37a8d437-71d3-44f3-b313-cd1cf083c72d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 3",
+        "provisionType": "Exclusion",
+        "title": "Insured vs. Insured Exclusion",
+        "summary": "Excludes suits brought by insureds against insureds, subject to standard derivative and insolvency carve-backs.",
+        "impactSeverity": "Medium",
+        "requiresBrokerReview": false,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Insured vs. Insured Exclusion (with standard derivative & insolvency carve-backs)"
+      },
+      {
+        "id": "ddac2c0a-c2c6-4aca-aaed-ccdc87e49fbd",
+        "policyId": null,
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Underground Utility Damage Sublimit Restriction",
+        "summary": "The policy sublimits Underground Utility Damage to $500,000 per occurrence via Endorsement #07, which represents a potential coverage gap for heavy civil utility excavation.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "$500,000 sublimit for Underground Utility Damage via Endorsement #07."
+      },
+      {
+        "id": "8735a950-2d4a-48d8-9d9d-d306018a1939",
+        "policyId": null,
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "provisionType": "RiskFinancing",
+        "title": "Subcontractor Minimum Insurance Warranty",
+        "summary": "Failure to collect and verify $2,000,000 CGL certificates from all subcontractors may compromise indemnity or policy coverage during a third-party claim.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Subcontractor Warranty: requires $2,000,000 minimum CGL certificates from all subcontractors"
+      },
+      {
+        "id": "9757ab17-b4d4-4a49-8095-5f668edf5407",
+        "policyId": null,
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 1",
+        "provisionType": "Gap",
+        "title": "Missing Schedule of Underlying Policies",
+        "summary": "Page 3 of 4 of the excess policy packet is missing, leaving underlying policy schedule and attachment points unverified in this document.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "DOCUMENT INCOMPLETE — PAGE 3 OF 4 MISSING FROM UPLOADED PACKET: SCHEDULE OF UNDERLYING INSURANCE POLICIES NOT ATTACHED."
+      },
+      {
+        "id": "160a9e3c-9645-4cce-a7fb-acb86471a699",
+        "policyId": null,
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "provisionType": "Gap",
+        "title": "Blank Cyber Retroactive Date",
+        "summary": "The Cyber Liability declarations do not specify a retroactive date, risking potential denial of prior acts coverage under a claims-made policy form.",
+        "impactSeverity": "High",
+        "requiresBrokerReview": true,
+        "verificationStatus": "VERIFIED_PROVISION",
+        "sourceExcerpt": "Retroactive date: [BLANK / NOT SPECIFIED ON DECLARATIONS]"
+      }
+    ],
+    "reconciliationSummary": {
+      "canonicalPolicyCount": 4,
+      "totalCurrentAnnualPremium": 436500,
+      "endorsementsCount": 3,
+      "endorsementsAppliedCount": 3,
+      "conflictsCount": 0,
+      "openHighSeverityConflicts": 0,
+      "historicalPremiumsCount": 0,
+      "missingHistoricalPremiumsCount": 0,
+      "historicalExposuresCount": 42,
+      "missingHistoricalExposuresCount": 3,
+      "deduplicatedMissingInfoCount": 5,
+      "suppressedRedundantMissingInfoCount": 0
+    },
+    "endorsements": [
+      {
+        "id": "38063d21-421d-4773-8dc2-5d3b48b1d32e",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "endorsementNumber": "Endorsement #04",
+        "policyNumber": "NCA-CGL-2025-88412",
+        "lineOfBusiness": "Commercial General Liability",
+        "effectiveDate": "2025-10-01",
+        "title": "Per Occurrence Deductible Amendment",
+        "effectSummary": "Amended per occurrence deductible from $25,000 to $50,000.",
+        "modifiesField": "deductibleAmount",
+        "priorValue": 25000,
+        "newValue": 50000,
+        "sourceExcerpt": "Per occurrence deductible amended from $25,000 to $50,000 via Endorsement #04",
+        "appliedToCanonical": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "21775633-3f29-4a16-a8e1-fcb88844e65c",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "policyId": "acb8d891-0788-4d3c-9a20-4870f98ff5bc",
+        "sourceDocumentId": "49c0e0be-f3c6-4b46-bee4-a73f307135ed",
+        "sourcePageRef": "Page 1",
+        "endorsementNumber": "Endorsement #07",
+        "policyNumber": "NCA-CGL-2025-88412",
+        "lineOfBusiness": "Commercial General Liability",
+        "effectiveDate": "2025-10-01",
+        "title": "Underground Utility Damage Sublimit",
+        "effectSummary": "Imposes a $500,000 sublimit for underground utility damage.",
+        "modifiesField": "sublimitAmount",
+        "priorValue": null,
+        "newValue": 500000,
+        "sourceExcerpt": "$500,000 sublimit for Underground Utility Damage via Endorsement #07.",
+        "appliedToCanonical": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "e727d292-8d49-4a04-9ad0-10b71f180cc1",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "policyId": "cf6da19e-56fc-4566-8bd1-9a18c61e5806",
+        "sourceDocumentId": "8734cf0d-2ee3-48ff-b6a1-3f42756f647d",
+        "sourcePageRef": "Page 2",
+        "endorsementNumber": "Endorsement #09",
+        "policyNumber": "MDR-CYB-2025-77310",
+        "lineOfBusiness": "Cyber Liability",
+        "effectiveDate": "2025-10-01",
+        "title": "Social Engineering / Funds Transfer Fraud Sublimit",
+        "effectSummary": "Sublimits Social Engineering / Funds Transfer Fraud coverage to $100,000.",
+        "modifiesField": "sublimitAmount",
+        "priorValue": null,
+        "newValue": 100000,
+        "sourceExcerpt": "Social Engineering / Funds Transfer Fraud sublimit reduced to $100,000 via Endorsement #09.",
+        "appliedToCanonical": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      }
+    ],
+    "reconciliationConflicts": [],
+    "historicalPremiums": [],
+    "historicalExposures": [
+      {
+        "id": "f64542e1-f332-4d99-a7ed-5dbfcbbb377d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "revenue",
+        "value": 56400000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "ac5157c2-78fb-48a3-b87d-76e21dbcd6b5",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "payroll",
+        "value": 16800000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "a6c3e456-f4cf-4d22-b821-5cd2ff4aae51",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "employees",
+        "value": 158,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "0382bc4f-de59-4df2-8e06-4015055a8e03",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "vehicles",
+        "value": 52,
+        "unit": "units",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "8c7f01b4-f860-415f-bc0e-b2e9b3522ad6",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "equipment_tiv",
+        "value": 11800000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "22cfb30f-2256-4efa-a428-3e7423aebfb3",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2019,
+        "exposureType": "property_tiv",
+        "value": 10200000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2019",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "a72d5fd6-8f93-432d-9718-bb13ed7f623b",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "revenue",
+        "value": 61200000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "b5506e89-294a-4397-8257-96ef954ee08e",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "payroll",
+        "value": 18100000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "7b59a803-ff1c-4030-be7f-045f4b6c8d17",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "employees",
+        "value": 168,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "46c4613c-a6ff-47d0-870f-fe607ef50ac2",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "vehicles",
+        "value": 56,
+        "unit": "units",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "91089120-b8ce-4a3d-b295-dfee2547fea8",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "equipment_tiv",
+        "value": 12900000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "2f9cb6c7-b1bf-44be-a3d9-e0f00d548e00",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2020,
+        "exposureType": "property_tiv",
+        "value": 10800000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2020",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "df90136e-ccd5-41f6-9456-56d5f305b725",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "revenue",
+        "value": 67500000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2021",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "6ab846ef-6206-479c-be73-b56f24235344",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "payroll",
+        "value": 19900000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2021",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "917ee498-93a5-4703-9c6a-6a771ec1429d",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "employees",
+        "value": 181,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2021",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "13cc2334-16af-49ae-99bf-3d017b90a3cc",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "vehicles",
+        "value": null,
+        "unit": "units",
+        "reportingPeriod": "PY 2021",
+        "isMissing": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "b3bb8609-85db-4223-a8c0-b9462ff429c7",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "equipment_tiv",
+        "value": 14300000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2021",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "989738bb-e8ce-4bc9-a6a3-e7d637d61adb",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2021,
+        "exposureType": "property_tiv",
+        "value": 11600000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2021",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "0f645b35-a599-4eee-9c38-e27f6c79b6ac",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "revenue",
+        "value": 72800000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2022",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "1eeab152-92e9-46f4-8e5e-fc069e11782e",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "payroll",
+        "value": 21400000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2022",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "deacf61d-b0a6-44cb-8524-fe99244d4142",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "employees",
+        "value": 192,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2022",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "26d4b91c-46f3-4857-98d7-bd625c869db1",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "vehicles",
+        "value": null,
+        "unit": "units",
+        "reportingPeriod": "PY 2022",
+        "isMissing": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "4ce0fe14-c8fa-4003-8508-1c94435408aa",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "equipment_tiv",
+        "value": 15500000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2022",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "5d897399-5a35-41c2-9330-10c6879efd49",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2022,
+        "exposureType": "property_tiv",
+        "value": 12400000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2022",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "6202cb32-260f-4860-8c63-727914d43ca0",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "revenue",
+        "value": 77100000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "0be1490d-a09e-49c8-8959-23634e70bb1f",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "payroll",
+        "value": 22700000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "df3c5da9-4ef2-4f55-8e81-e92edf34a4d3",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "employees",
+        "value": 203,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "792d0022-01e1-4f31-8384-b0e5522d3130",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "vehicles",
+        "value": 69,
+        "unit": "units",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "4acc10a1-3f3e-4808-a477-778740c100aa",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "equipment_tiv",
+        "value": 16400000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "094a6678-2272-4784-9a0b-d79d3a96ffb1",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2023,
+        "exposureType": "property_tiv",
+        "value": 13200000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2023",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "0b1d9999-4493-497b-a69d-1581210072a3",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "revenue",
+        "value": 81400000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "574e2f7f-799c-490d-83fa-d8ff63fe584b",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "payroll",
+        "value": 24100000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "bc187b21-d417-4d7f-83c8-1c740e83cff8",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "employees",
+        "value": 212,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "7adcfc59-e921-4ab9-b07b-947c451ead4a",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "vehicles",
+        "value": 72,
+        "unit": "units",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "3b78ace0-73fc-4a90-a808-7111154b0b2f",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "equipment_tiv",
+        "value": 17300000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "70a6095c-70f7-4c5d-9df7-84b3f1c4079c",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2024,
+        "exposureType": "property_tiv",
+        "value": 13900000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2024",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "bd01eb81-fd2b-48e3-84c3-7d4526fa0fa0",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "revenue",
+        "value": 85200000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2025",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "c3a8a752-7191-4cbd-8fdf-80078b91988e",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "payroll",
+        "value": null,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2025",
+        "isMissing": true,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "9da09363-dda1-4b6b-85c4-f82165fb26ab",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "employees",
+        "value": 220,
+        "unit": "FTE",
+        "reportingPeriod": "PY 2025",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "1dfe9fba-2cdc-45ec-b2c6-bb5b760c917b",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "vehicles",
+        "value": 75,
+        "unit": "units",
+        "reportingPeriod": "PY 2025",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "7dbda062-ee02-46bd-b6f9-c35e5512ec13",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "equipment_tiv",
+        "value": 18200000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2025",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      },
+      {
+        "id": "7fff49e2-a08f-4202-9720-20c8cacb07ff",
+        "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+        "sourceDocumentId": "62da5d7b-3db3-4e98-ab0f-fcc4b9665765",
+        "sourcePageRef": "Page 1",
+        "policyYear": 2025,
+        "exposureType": "property_tiv",
+        "value": 14500000,
+        "unit": "CAD",
+        "reportingPeriod": "PY 2025",
+        "isMissing": false,
+        "createdAt": "2026-12-14T23:39:45.762Z"
+      }
+    ],
+    "perDocumentResults": [
+      {
+        "fileName": "01_CGL_Policy_Declarations_and_Schedule.pdf",
+        "category": "policy",
+        "status": "Success",
+        "durationMs": 54885,
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "pageCount": 2,
+        "policiesExtracted": 1,
+        "endorsementsExtracted": 2,
+        "historicalPremiumsExtracted": 0,
+        "historicalExposuresExtracted": 0,
+        "missingInfoCount": 1
+      },
+      {
+        "fileName": "02_Commercial_Auto_Policy_Declarations.pdf",
+        "category": "policy",
+        "status": "Failed",
+        "durationMs": 91,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      },
+      {
+        "fileName": "03_Contractors_Equipment_and_Property_Package.pdf",
+        "category": "policy",
+        "status": "Failed",
+        "durationMs": 95,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      },
+      {
+        "fileName": "04_Excess_Cyber_DO_Executive_Program.pdf",
+        "category": "policy",
+        "status": "Success",
+        "durationMs": 51826,
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "pageCount": 3,
+        "policiesExtracted": 3,
+        "endorsementsExtracted": 1,
+        "historicalPremiumsExtracted": 0,
+        "historicalExposuresExtracted": 0,
+        "missingInfoCount": 2
+      },
+      {
+        "fileName": "05_Policy_Endorsements_Bundle.pdf",
+        "category": "endorsement",
+        "status": "Failed",
+        "durationMs": 81,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      },
+      {
+        "fileName": "08_Historical_Premium_Schedule_2019_2025.pdf",
+        "category": "premium_history",
+        "status": "Failed",
+        "durationMs": 94,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      },
+      {
+        "fileName": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+        "category": "exposure_schedule",
+        "status": "Success",
+        "durationMs": 34075,
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "pageCount": 1,
+        "policiesExtracted": 0,
+        "endorsementsExtracted": 0,
+        "historicalPremiumsExtracted": 0,
+        "historicalExposuresExtracted": 42,
+        "missingInfoCount": 2
+      },
+      {
+        "fileName": "10_Company_Financial_Summary_FY2021_FY2025.pdf",
+        "category": "financial_statement",
+        "status": "Failed",
+        "durationMs": 88,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      },
+      {
+        "fileName": "11_Broker_Renewal_Submission_2025_2026.pdf",
+        "category": "quotation",
+        "status": "Failed",
+        "durationMs": 88,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      }
+    ]
+  },
+  "lossRunNormalization": {
+    "results": [
+      {
+        "fileName": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+        "status": "Success",
+        "method": "deterministic_csv",
+        "modelUsed": "deterministic/csv-parser-v2",
+        "durationMs": 15,
+        "claimsCount": 335,
+        "totalIncurred": 4145674.59,
+        "dataQualityNotes": "Parsed 335 claim row(s) deterministically from CSV without LLM inference."
+      },
+      {
+        "fileName": "07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+        "status": "Failed",
+        "durationMs": 77,
+        "error": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+      }
+    ],
+    "deterministicSnapshot": {
+      "engineVersion": "deterministic-claims-v2",
+      "rawClaimCount": 335,
+      "confirmedDuplicateCount": 5,
+      "ambiguousDuplicateCount": 0,
+      "supersededValuationCount": 0,
+      "totalClaims": 330,
+      "openClaims": 57,
+      "closedClaims": 273,
+      "totalPaid": 2932967.52,
+      "totalReserve": 767156.78,
+      "totalLae": 516271.79,
+      "totalIncurred": 4118228.21,
+      "totalRecoveries": 98167.88,
+      "averageSeverity": 12479.48,
+      "medianSeverity": 4388.72,
+      "largestClaim": 362000,
+      "largeLossThreshold": 100000,
+      "largeLossCount": 11,
+      "largeLossTotal": 2177200,
+      "top3ConcentrationPct": 23.34,
+      "openReserveRatioPct": 18.63,
+      "yearsAnalyzed": 7,
+      "completeHistoricalLossRatio": null,
+      "matchedPeriodHistoricalLossRatio": null,
+      "historicalLossRatio": null,
+      "historicalLossRatioExLae": null,
+      "historicalLossRatioGrossOfRecoveries": null,
+      "lossRatioBasis": "unavailable",
+      "laeIncludedInLossRatio": true,
+      "recoveriesNettedInLossRatio": true,
+      "totalHistoricalPremiumMatched": null,
+      "totalMatchedIncurred": null,
+      "premiumCompletenessPct": 0,
+      "claimsCompletenessIndicators": {
+        "yearsWithClaims": 7,
+        "lobsWithClaims": 7,
+        "claimsMissingLossDate": 0,
+        "confirmedDuplicatesExcluded": 5,
+        "ambiguousDuplicatesRetained": 0
+      },
+      "excludedPeriodsAndLines": [],
+      "credibilityLevel": "High",
+      "dataQualityWarnings": [
+        "Identified and excluded 5 confirmed duplicate claim record(s) totaling $27,446.38 incurred.",
+        "Historical earned premiums / Annual premium not yet linked; historical loss ratio cannot be computed deterministically.",
+        "2 claim(s) show potential LOB/description misclassification and require manual review."
+      ],
+      "unrecognizedLobLabels": [],
+      "suspectedMisclassifications": [
+        "Claim PR-2019-AUT-0010 classified as \"Commercial Property\" has vehicle/auto loss description (\"Highway 99 multi-vehicle wet-weather collision\").",
+        "Claim PR-2019-AUT-0011 classified as \"Commercial Property\" has vehicle/auto loss description (\"Highway 99 multi-vehicle wet-weather collision\")."
+      ],
+      "duplicateClaimRecords": [
+        {
+          "claim": {
+            "claimNumber": "PR-2019-AUT-0013",
+            "policyYear": 2019,
+            "lossDate": "2020-09-09",
+            "reportDate": "2020-09-17",
+            "lineOfBusiness": "Commercial Automobile",
+            "originalLineOfBusiness": "Commercial Automobile",
+            "claimStatus": "Closed",
+            "paidLoss": 2710.99,
+            "outstandingReserve": 0,
+            "lae": 363.14,
+            "incurredLoss": 3074.13,
+            "recoveries": 0,
+            "deductibleAmount": 5000,
+            "exposureBasis": null,
+            "description": "Hydro-vac truck curb and parked vehicle contact",
+            "sourcePageRef": "CSV Row 332",
+            "sourceExcerpt": "PR-2019-AUT-0013,2019,2020-09-09,2020-09-17,Commercial Automobile,Closed,2710.99,0.00,363.14,0.00,3074.13,5000.00,Hydro-vac truck curb and parked vehicle contact"
+          },
+          "duplicateOfClaimNumber": "PR-2019-AUT-0013",
+          "classification": "confirmed_duplicate",
+          "reason": "Confirmed duplicate of PR-2019-AUT-0013 (identical loss date 2020-09-09 and financials: paid $2710.99, reserve $0, incurred $3074.13)."
+        },
+        {
+          "claim": {
+            "claimNumber": "PR-2020-AUT-0049",
+            "policyYear": 2020,
+            "lossDate": "2020-12-16",
+            "reportDate": "2021-01-06",
+            "lineOfBusiness": "Commercial Automobile",
+            "originalLineOfBusiness": "Commercial Automobile",
+            "claimStatus": "Closed",
+            "paidLoss": 3708.02,
+            "outstandingReserve": 0,
+            "lae": 376.45,
+            "incurredLoss": 4084.47,
+            "recoveries": 0,
+            "deductibleAmount": 5000,
+            "exposureBasis": null,
+            "description": "Hydro-vac truck curb and parked vehicle contact",
+            "sourcePageRef": "CSV Row 333",
+            "sourceExcerpt": "PR-2020-AUT-0049,2020,2020-12-16,2021-01-06,Commercial Automobile,Closed,3708.02,0.00,376.45,0.00,4084.47,5000.00,Hydro-vac truck curb and parked vehicle contact"
+          },
+          "duplicateOfClaimNumber": "PR-2020-AUT-0049",
+          "classification": "confirmed_duplicate",
+          "reason": "Confirmed duplicate of PR-2020-AUT-0049 (identical loss date 2020-12-16 and financials: paid $3708.02, reserve $0, incurred $4084.47)."
+        },
+        {
+          "claim": {
+            "claimNumber": "PR-2021-CEQ-0116",
+            "policyYear": 2021,
+            "lossDate": "2021-10-24",
+            "reportDate": "2021-11-13",
+            "lineOfBusiness": "Contractors Equipment",
+            "originalLineOfBusiness": "Contractors Equipment",
+            "claimStatus": "Closed",
+            "paidLoss": 4167.22,
+            "outstandingReserve": 0,
+            "lae": 447.3,
+            "incurredLoss": 4614.52,
+            "recoveries": 0,
+            "deductibleAmount": 10000,
+            "exposureBasis": null,
+            "description": "Articulated haul truck hydraulic line rupture and engine fire",
+            "sourcePageRef": "CSV Row 334",
+            "sourceExcerpt": "PR-2021-CEQ-0116,2021,2021-10-24,2021-11-13,Contractors Equipment,Closed,4167.22,0.00,447.30,0.00,4614.52,10000.00,Articulated haul truck hydraulic line rupture and engine fire"
+          },
+          "duplicateOfClaimNumber": "PR-2021-CEQ-0116",
+          "classification": "confirmed_duplicate",
+          "reason": "Confirmed duplicate of PR-2021-CEQ-0116 (identical loss date 2021-10-24 and financials: paid $4167.22, reserve $0, incurred $4614.52)."
+        },
+        {
+          "claim": {
+            "claimNumber": "PR-2023-AUT-0199",
+            "policyYear": 2023,
+            "lossDate": "2024-08-05",
+            "reportDate": "2024-08-11",
+            "lineOfBusiness": "Commercial Automobile",
+            "originalLineOfBusiness": "Commercial Automobile",
+            "claimStatus": "Closed",
+            "paidLoss": 5098.31,
+            "outstandingReserve": 0,
+            "lae": 290.68,
+            "incurredLoss": 5388.99,
+            "recoveries": 0,
+            "deductibleAmount": 10000,
+            "exposureBasis": null,
+            "description": "Flatbed load shift damaging third-party guardrail (duplicate carrier feed entry)",
+            "sourcePageRef": "CSV Row 335",
+            "sourceExcerpt": "PR-2023-AUT-0199,2023,2024-08-05,2024-08-11,Commercial Automobile,Closed,5098.31,0.00,290.68,0.00,5388.99,10000.00,Flatbed load shift damaging third-party guardrail (duplicate carrier feed entry)"
+          },
+          "duplicateOfClaimNumber": "PR-2023-AUT-0199",
+          "classification": "confirmed_duplicate",
+          "reason": "Confirmed duplicate of PR-2023-AUT-0199 (identical loss date 2024-08-05 and financials: paid $5098.31, reserve $0, incurred $5388.99)."
+        },
+        {
+          "claim": {
+            "claimNumber": "PR-2024-CEQ-0277",
+            "policyYear": 2024,
+            "lossDate": "2025-09-27",
+            "reportDate": "2025-10-13",
+            "lineOfBusiness": "Contractors Equipment",
+            "originalLineOfBusiness": "Contractors Equipment",
+            "claimStatus": "Closed",
+            "paidLoss": 9159.47,
+            "outstandingReserve": 0,
+            "lae": 1124.8,
+            "incurredLoss": 10284.27,
+            "recoveries": 0,
+            "deductibleAmount": 25000,
+            "exposureBasis": null,
+            "description": "Vandalism and copper wiring theft at Abbotsford laydown yard (duplicate carrier feed entry)",
+            "sourcePageRef": "CSV Row 336",
+            "sourceExcerpt": "PR-2024-CEQ-0277,2024,2025-09-27,2025-10-13,Contractors Equipment,Closed,9159.47,0.00,1124.80,0.00,10284.27,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard (duplicate carrier feed entry)"
+          },
+          "duplicateOfClaimNumber": "PR-2024-CEQ-0277",
+          "classification": "confirmed_duplicate",
+          "reason": "Confirmed duplicate of PR-2024-CEQ-0277 (identical loss date 2025-09-27 and financials: paid $9159.47, reserve $0, incurred $10284.27)."
+        }
+      ],
+      "byPolicyYear": [
+        {
+          "policyYear": 2019,
+          "claimCount": 37,
+          "openCount": 0,
+          "totalPaid": 186250.26,
+          "totalReserve": 0,
+          "totalLae": 23535.58,
+          "totalRecoveries": 3668.99,
+          "totalIncurred": 206116.85,
+          "largestClaim": 23579.94,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2020,
+          "claimCount": 42,
+          "openCount": 0,
+          "totalPaid": 332338.59,
+          "totalReserve": 0,
+          "totalLae": 63023.66,
+          "totalRecoveries": 4907.02,
+          "totalIncurred": 390455.23,
+          "largestClaim": 137700,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2021,
+          "claimCount": 45,
+          "openCount": 1,
+          "totalPaid": 364436.27,
+          "totalReserve": 1932.88,
+          "totalLae": 40482.47,
+          "totalRecoveries": 28923.73,
+          "totalIncurred": 377927.89,
+          "largestClaim": 128500,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2022,
+          "claimCount": 56,
+          "openCount": 6,
+          "totalPaid": 998465.06,
+          "totalReserve": 276919.94,
+          "totalLae": 169683.94,
+          "totalRecoveries": 41026.46,
+          "totalIncurred": 1404042.48,
+          "largestClaim": 362000,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2023,
+          "claimCount": 47,
+          "openCount": 8,
+          "totalPaid": 332448.27,
+          "totalReserve": 15728.79,
+          "totalLae": 50907.71,
+          "totalRecoveries": 15627.77,
+          "totalIncurred": 383457,
+          "largestClaim": 114500,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2024,
+          "claimCount": 54,
+          "openCount": 14,
+          "totalPaid": 521974.45,
+          "totalReserve": 279717.27,
+          "totalLae": 123858.41,
+          "totalRecoveries": 3198.24,
+          "totalIncurred": 922351.89,
+          "largestClaim": 241000,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        },
+        {
+          "policyYear": 2025,
+          "claimCount": 49,
+          "openCount": 28,
+          "totalPaid": 197054.62,
+          "totalReserve": 192857.9,
+          "totalLae": 44780.02,
+          "totalRecoveries": 815.67,
+          "totalIncurred": 433876.87,
+          "largestClaim": 133500,
+          "historicalPremium": null,
+          "premiumBasis": "unavailable",
+          "lossRatio": null
+        }
+      ],
+      "byLineOfBusiness": [
+        {
+          "lineOfBusiness": "Commercial Automobile",
+          "claimCount": 170,
+          "totalIncurred": 1317372.95,
+          "totalPaid": 1046040.3,
+          "totalReserve": 155969.58,
+          "totalLae": 145665.73,
+          "totalRecoveries": 30302.66,
+          "averageSeverity": 7749.25,
+          "largestClaim": 358000,
+          "openReserveSharePct": 11.84,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Commercial General Liability",
+          "claimCount": 81,
+          "totalIncurred": 1291112.36,
+          "totalPaid": 761955.17,
+          "totalReserve": 346578.49,
+          "totalLae": 182578.7,
+          "totalRecoveries": 0,
+          "averageSeverity": 15939.66,
+          "largestClaim": 362000,
+          "openReserveSharePct": 26.84,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Contractors Equipment",
+          "claimCount": 55,
+          "totalIncurred": 790360.42,
+          "totalPaid": 678652.35,
+          "totalReserve": 119389.9,
+          "totalLae": 60183.39,
+          "totalRecoveries": 67865.22,
+          "averageSeverity": 14370.19,
+          "largestClaim": 192000,
+          "openReserveSharePct": 15.11,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Commercial Property",
+          "claimCount": 18,
+          "totalIncurred": 255401.07,
+          "totalPaid": 234606.11,
+          "totalReserve": 1888.47,
+          "totalLae": 18906.49,
+          "totalRecoveries": 0,
+          "averageSeverity": 14188.95,
+          "largestClaim": 165000,
+          "openReserveSharePct": 0.74,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Excess Liability",
+          "claimCount": 1,
+          "totalIncurred": 185000,
+          "totalPaid": 45000,
+          "totalReserve": 115000,
+          "totalLae": 25000,
+          "totalRecoveries": 0,
+          "averageSeverity": 185000,
+          "largestClaim": 185000,
+          "openReserveSharePct": 62.16,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Cyber Liability",
+          "claimCount": 3,
+          "totalIncurred": 150109.34,
+          "totalPaid": 89080.32,
+          "totalReserve": 28330.34,
+          "totalLae": 32698.68,
+          "totalRecoveries": 0,
+          "averageSeverity": 50036.45,
+          "largestClaim": 53278.06,
+          "openReserveSharePct": 18.87,
+          "historicalPremium": null,
+          "lossRatio": null
+        },
+        {
+          "lineOfBusiness": "Directors and Officers Liability",
+          "claimCount": 2,
+          "totalIncurred": 128872.07,
+          "totalPaid": 77633.27,
+          "totalReserve": 0,
+          "totalLae": 51238.8,
+          "totalRecoveries": 0,
+          "averageSeverity": 64436.04,
+          "largestClaim": 79939.3,
+          "openReserveSharePct": 0,
+          "historicalPremium": null,
+          "lossRatio": null
+        }
+      ]
+    }
+  },
+  "missingInformationQueue": [
+    {
+      "id": "4f181a52-aaaa-48ff-8795-ed99b92d42da",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "category": "Endorsement Full Wording",
+      "question": "Are the complete text and terms of Endorsement #04 and Endorsement #07 verified against the primary policy jacket?",
+      "rationale": "The declaration notes refer to Endorsements #04 and #07 for deductible increases and utility sublimits, but the declaration page only presents brief summaries.",
+      "priority": "Recommended",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T23:39:45.762Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "5bc2f1b4-b28f-478d-8eee-86cc82542953",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "category": "Excess Underlying Schedule",
+      "question": "Can the broker provide Page 3 of 4 of the Excess Liability policy packet containing the Schedule of Underlying Insurance Policies?",
+      "rationale": "The document explicitly states Page 3 of 4 is missing, preventing verification of the underlying policy numbers, limits, and attachment requirements.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T23:39:45.762Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "4f00946e-faa7-436a-b579-7ab7e502fb8a",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "category": "Cyber Retroactive Date",
+      "question": "What is the confirmed retroactive date for Cyber Liability policy MDR-CYB-2025-77310?",
+      "rationale": "The retroactive date field is blank on the declarations page, posing a coverage gap risk for prior cyber incidents.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T23:39:45.762Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "1c691429-262f-4a0d-b776-8b4c62b564ed",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "category": "historical_exposures",
+      "question": "What were the vehicle fleet counts for policy years 2021 and 2022?",
+      "rationale": "Vehicle fleet counts are marked as [MISSING] on the schedule for PY 2021 and PY 2022, preventing full fleet exposure trend modeling.",
+      "priority": "Recommended",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T23:39:45.762Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "12f3ee96-5d0d-4b51-ba23-863aa4662042",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "category": "historical_exposures",
+      "question": "What is the gross payroll figure for policy year 2025?",
+      "rationale": "Gross payroll for PY 2025 is marked as [NOT PROVIDED], which is necessary for rating workers compensation and payroll-audited lines.",
+      "priority": "Required",
+      "status": "Open",
+      "clientResponse": null,
+      "createdAt": "2026-12-14T23:39:45.762Z",
+      "resolvedAt": null
+    }
+  ],
+  "dataQualityGate": {
+    "gateStatus": "BLOCKED",
+    "canRunDefinitiveSuitability": false,
+    "canRunQualifiedPreliminary": false,
+    "blockingErrors": [
+      {
+        "code": "CORE_DOC_PARSE_FAILED",
+        "dimension": "document_completeness",
+        "tier": "Blocking",
+        "severity": "Blocking",
+        "message": "2 core document(s) failed extraction (02_Commercial_Auto_Policy_Declarations.pdf, 03_Contractors_Equipment_and_Property_Package.pdf). Reprocess core policy/loss-run documents before suitability assessment."
+      }
+    ],
+    "conditionalLimitations": [
+      {
+        "code": "SUPPLEMENTARY_DOC_PARSE_FAILED",
+        "dimension": "document_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "4 supplementary document(s) failed extraction (05_Policy_Endorsements_Bundle.pdf [endorsement], 08_Historical_Premium_Schedule_2019_2025.pdf [premium_history], 10_Company_Financial_Summary_FY2021_FY2025.pdf [financial_statement], 11_Broker_Renewal_Submission_2025_2026.pdf [quotation]). Cross-document checks against those supplementary files are incomplete; preliminary assessment must be explicitly qualified."
+      },
+      {
+        "code": "NO_HISTORICAL_PREMIUMS",
+        "dimension": "premium_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "No multi-year historical premium records extracted; earned-premium historical loss ratio is unavailable."
+      },
+      {
+        "code": "SUSPECTED_LOB_MISCLASSIFICATION",
+        "dimension": "claims_reconciliation",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "2 claim(s) show suspected line-of-business misclassification requiring manual review."
+      },
+      {
+        "code": "LOSS_RATIO_UNAVAILABLE",
+        "dimension": "premium_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "Historical loss ratio is unavailable due to unlinked historical earned premiums."
+      },
+      {
+        "code": "MISSING_EXPOSURE_DATA",
+        "dimension": "exposure_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "3 historical exposure field(s) are missing (PY 2021 vehicles, PY 2022 vehicles, PY 2025 payroll)."
+      },
+      {
+        "code": "OPEN_REQUIRED_MISSING_INFO",
+        "dimension": "missing_required_info",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "3 Required missing-information item(s) remain open."
+      }
+    ],
+    "informationalWarnings": [
+      {
+        "code": "DUPLICATE_CLAIMS_EXCLUDED",
+        "dimension": "claims_reconciliation",
+        "tier": "InformationalWarning",
+        "severity": "Warning",
+        "message": "5 confirmed duplicate claim record(s) were detected and excluded from aggregate totals."
+      },
+      {
+        "code": "PRIOR_AGENT_FAILURES",
+        "dimension": "agent_execution",
+        "tier": "InformationalWarning",
+        "severity": "Warning",
+        "message": "1 prior agent task failure(s) logged in this engagement."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "SUPPLEMENTARY_DOC_PARSE_FAILED",
+        "dimension": "document_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "4 supplementary document(s) failed extraction (05_Policy_Endorsements_Bundle.pdf [endorsement], 08_Historical_Premium_Schedule_2019_2025.pdf [premium_history], 10_Company_Financial_Summary_FY2021_FY2025.pdf [financial_statement], 11_Broker_Renewal_Submission_2025_2026.pdf [quotation]). Cross-document checks against those supplementary files are incomplete; preliminary assessment must be explicitly qualified."
+      },
+      {
+        "code": "NO_HISTORICAL_PREMIUMS",
+        "dimension": "premium_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "No multi-year historical premium records extracted; earned-premium historical loss ratio is unavailable."
+      },
+      {
+        "code": "SUSPECTED_LOB_MISCLASSIFICATION",
+        "dimension": "claims_reconciliation",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "2 claim(s) show suspected line-of-business misclassification requiring manual review."
+      },
+      {
+        "code": "LOSS_RATIO_UNAVAILABLE",
+        "dimension": "premium_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "Historical loss ratio is unavailable due to unlinked historical earned premiums."
+      },
+      {
+        "code": "MISSING_EXPOSURE_DATA",
+        "dimension": "exposure_completeness",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "3 historical exposure field(s) are missing (PY 2021 vehicles, PY 2022 vehicles, PY 2025 payroll)."
+      },
+      {
+        "code": "OPEN_REQUIRED_MISSING_INFO",
+        "dimension": "missing_required_info",
+        "tier": "ConditionalLimitation",
+        "severity": "Warning",
+        "message": "3 Required missing-information item(s) remain open."
+      },
+      {
+        "code": "DUPLICATE_CLAIMS_EXCLUDED",
+        "dimension": "claims_reconciliation",
+        "tier": "InformationalWarning",
+        "severity": "Warning",
+        "message": "5 confirmed duplicate claim record(s) were detected and excluded from aggregate totals."
+      },
+      {
+        "code": "PRIOR_AGENT_FAILURES",
+        "dimension": "agent_execution",
+        "tier": "InformationalWarning",
+        "severity": "Warning",
+        "message": "1 prior agent task failure(s) logged in this engagement."
+      }
+    ],
+    "coverageAssessability": [
+      {
+        "lineOfBusiness": "Commercial General Liability",
+        "status": "QUALIFIED",
+        "hasPolicyDeclaration": true,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": []
+      },
+      {
+        "lineOfBusiness": "Excess Liability",
+        "status": "QUALIFIED",
+        "hasPolicyDeclaration": true,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": []
+      },
+      {
+        "lineOfBusiness": "Cyber Liability",
+        "status": "QUALIFIED",
+        "hasPolicyDeclaration": true,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": []
+      },
+      {
+        "lineOfBusiness": "Directors and Officers Liability",
+        "status": "QUALIFIED",
+        "hasPolicyDeclaration": true,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": []
+      },
+      {
+        "lineOfBusiness": "Commercial Automobile",
+        "status": "INSUFFICIENT_DATA",
+        "hasPolicyDeclaration": false,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": [
+          "No canonical policy declaration on file."
+        ]
+      },
+      {
+        "lineOfBusiness": "Contractors Equipment",
+        "status": "INSUFFICIENT_DATA",
+        "hasPolicyDeclaration": false,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": [
+          "No canonical policy declaration on file."
+        ]
+      },
+      {
+        "lineOfBusiness": "Commercial Property",
+        "status": "INSUFFICIENT_DATA",
+        "hasPolicyDeclaration": false,
+        "hasClaimsHistory": true,
+        "hasHistoricalPremiums": false,
+        "unresolvedHighConflicts": 0,
+        "limitations": [
+          "No canonical policy declaration on file."
+        ]
+      }
+    ],
+    "summary": "Data-Quality Gate BLOCKED (1 blocking error(s), 6 conditional limitation(s), 2 informational warning(s))."
+  },
+  "suitabilityAssessment": {
+    "status": "BlockedByDataQualityGate",
+    "dataQualityGate": {
+      "gateStatus": "BLOCKED",
+      "canRunDefinitiveSuitability": false,
+      "canRunQualifiedPreliminary": false,
+      "blockingErrors": [
+        {
+          "code": "CORE_DOC_PARSE_FAILED",
+          "dimension": "document_completeness",
+          "tier": "Blocking",
+          "severity": "Blocking",
+          "message": "2 core document(s) failed extraction (02_Commercial_Auto_Policy_Declarations.pdf, 03_Contractors_Equipment_and_Property_Package.pdf). Reprocess core policy/loss-run documents before suitability assessment."
+        }
+      ],
+      "conditionalLimitations": [
+        {
+          "code": "SUPPLEMENTARY_DOC_PARSE_FAILED",
+          "dimension": "document_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "4 supplementary document(s) failed extraction (05_Policy_Endorsements_Bundle.pdf [endorsement], 08_Historical_Premium_Schedule_2019_2025.pdf [premium_history], 10_Company_Financial_Summary_FY2021_FY2025.pdf [financial_statement], 11_Broker_Renewal_Submission_2025_2026.pdf [quotation]). Cross-document checks against those supplementary files are incomplete; preliminary assessment must be explicitly qualified."
+        },
+        {
+          "code": "NO_HISTORICAL_PREMIUMS",
+          "dimension": "premium_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "No multi-year historical premium records extracted; earned-premium historical loss ratio is unavailable."
+        },
+        {
+          "code": "SUSPECTED_LOB_MISCLASSIFICATION",
+          "dimension": "claims_reconciliation",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "2 claim(s) show suspected line-of-business misclassification requiring manual review."
+        },
+        {
+          "code": "LOSS_RATIO_UNAVAILABLE",
+          "dimension": "premium_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "Historical loss ratio is unavailable due to unlinked historical earned premiums."
+        },
+        {
+          "code": "MISSING_EXPOSURE_DATA",
+          "dimension": "exposure_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "3 historical exposure field(s) are missing (PY 2021 vehicles, PY 2022 vehicles, PY 2025 payroll)."
+        },
+        {
+          "code": "OPEN_REQUIRED_MISSING_INFO",
+          "dimension": "missing_required_info",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "3 Required missing-information item(s) remain open."
+        }
+      ],
+      "informationalWarnings": [
+        {
+          "code": "DUPLICATE_CLAIMS_EXCLUDED",
+          "dimension": "claims_reconciliation",
+          "tier": "InformationalWarning",
+          "severity": "Warning",
+          "message": "5 confirmed duplicate claim record(s) were detected and excluded from aggregate totals."
+        },
+        {
+          "code": "PRIOR_AGENT_FAILURES",
+          "dimension": "agent_execution",
+          "tier": "InformationalWarning",
+          "severity": "Warning",
+          "message": "1 prior agent task failure(s) logged in this engagement."
+        }
+      ],
+      "warnings": [
+        {
+          "code": "SUPPLEMENTARY_DOC_PARSE_FAILED",
+          "dimension": "document_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "4 supplementary document(s) failed extraction (05_Policy_Endorsements_Bundle.pdf [endorsement], 08_Historical_Premium_Schedule_2019_2025.pdf [premium_history], 10_Company_Financial_Summary_FY2021_FY2025.pdf [financial_statement], 11_Broker_Renewal_Submission_2025_2026.pdf [quotation]). Cross-document checks against those supplementary files are incomplete; preliminary assessment must be explicitly qualified."
+        },
+        {
+          "code": "NO_HISTORICAL_PREMIUMS",
+          "dimension": "premium_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "No multi-year historical premium records extracted; earned-premium historical loss ratio is unavailable."
+        },
+        {
+          "code": "SUSPECTED_LOB_MISCLASSIFICATION",
+          "dimension": "claims_reconciliation",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "2 claim(s) show suspected line-of-business misclassification requiring manual review."
+        },
+        {
+          "code": "LOSS_RATIO_UNAVAILABLE",
+          "dimension": "premium_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "Historical loss ratio is unavailable due to unlinked historical earned premiums."
+        },
+        {
+          "code": "MISSING_EXPOSURE_DATA",
+          "dimension": "exposure_completeness",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "3 historical exposure field(s) are missing (PY 2021 vehicles, PY 2022 vehicles, PY 2025 payroll)."
+        },
+        {
+          "code": "OPEN_REQUIRED_MISSING_INFO",
+          "dimension": "missing_required_info",
+          "tier": "ConditionalLimitation",
+          "severity": "Warning",
+          "message": "3 Required missing-information item(s) remain open."
+        },
+        {
+          "code": "DUPLICATE_CLAIMS_EXCLUDED",
+          "dimension": "claims_reconciliation",
+          "tier": "InformationalWarning",
+          "severity": "Warning",
+          "message": "5 confirmed duplicate claim record(s) were detected and excluded from aggregate totals."
+        },
+        {
+          "code": "PRIOR_AGENT_FAILURES",
+          "dimension": "agent_execution",
+          "tier": "InformationalWarning",
+          "severity": "Warning",
+          "message": "1 prior agent task failure(s) logged in this engagement."
+        }
+      ],
+      "coverageAssessability": [
+        {
+          "lineOfBusiness": "Commercial General Liability",
+          "status": "QUALIFIED",
+          "hasPolicyDeclaration": true,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": []
+        },
+        {
+          "lineOfBusiness": "Excess Liability",
+          "status": "QUALIFIED",
+          "hasPolicyDeclaration": true,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": []
+        },
+        {
+          "lineOfBusiness": "Cyber Liability",
+          "status": "QUALIFIED",
+          "hasPolicyDeclaration": true,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": []
+        },
+        {
+          "lineOfBusiness": "Directors and Officers Liability",
+          "status": "QUALIFIED",
+          "hasPolicyDeclaration": true,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": []
+        },
+        {
+          "lineOfBusiness": "Commercial Automobile",
+          "status": "INSUFFICIENT_DATA",
+          "hasPolicyDeclaration": false,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": [
+            "No canonical policy declaration on file."
+          ]
+        },
+        {
+          "lineOfBusiness": "Contractors Equipment",
+          "status": "INSUFFICIENT_DATA",
+          "hasPolicyDeclaration": false,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": [
+            "No canonical policy declaration on file."
+          ]
+        },
+        {
+          "lineOfBusiness": "Commercial Property",
+          "status": "INSUFFICIENT_DATA",
+          "hasPolicyDeclaration": false,
+          "hasClaimsHistory": true,
+          "hasHistoricalPremiums": false,
+          "unresolvedHighConflicts": 0,
+          "limitations": [
+            "No canonical policy declaration on file."
+          ]
+        }
+      ],
+      "summary": "Data-Quality Gate BLOCKED (1 blocking error(s), 6 conditional limitation(s), 2 informational warning(s))."
+    }
+  },
+  "reportGeneration": {
+    "serverSideReportGeneratorExists": false,
+    "reportAssemblyAgentImplemented": false,
+    "uiMechanism": "window.print() browser print button only",
+    "status": "DeferredPerRemediationScope"
+  },
+  "agentTasks": [
+    {
+      "id": "38606b0c-710e-4cf2-b016-7a1c1bf433ba",
+      "runId": "cb3c74ce-5993-4379-be16-bb170a79a623",
+      "engagementId": "c05e2147-9293-4b0b-8601-f838fa3de014",
+      "agentId": "claims_analysis",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "promptVersion": "v3-suitability-eval",
+      "status": "Failed",
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": 0,
+      "outputJson": null,
+      "errorMessage": "Gemini API error (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* ",
+      "createdAt": "2026-12-14T23:39:45.694Z"
+    }
+  ]
+}

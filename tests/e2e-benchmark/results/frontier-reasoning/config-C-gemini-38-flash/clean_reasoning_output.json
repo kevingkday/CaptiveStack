@@ -1,0 +1,347 @@
+{
+  "configId": "C",
+  "configLabel": "Config C — Google Gemini (gemini-3.8-flash; gemini-3.1-pro-preview HTTP 429 quota exceeded)",
+  "variant": "clean",
+  "executedAt": "2026-12-14T22:45:35.694Z",
+  "durationMs": 123716,
+  "status": "Success",
+  "errorMessage": null,
+  "totalInputTokens": 26299,
+  "totalOutputTokens": 9473,
+  "totalTokens": 35772,
+  "actualApiCostUsd": 0.031572,
+  "perAgentStats": {
+    "captive_structuring": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "reasoningEffort": "medium",
+      "inputTokens": 11859,
+      "outputTokens": 2319,
+      "latencyMs": 43787,
+      "costUsd": 0.009355
+    },
+    "lead_captive_consultant": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "reasoningEffort": "high",
+      "inputTokens": 14440,
+      "outputTokens": 7154,
+      "latencyMs": 79927,
+      "costUsd": 0.022217
+    }
+  },
+  "structuringData": {
+    "structureOptionsEvaluation": [
+      {
+        "structureName": "Maintaining Traditional Insurance",
+        "applicability": "Viable",
+        "economicRationale": "Provides guaranteed cost coverage and eliminates corporate balance sheet volatility from adverse loss development. However, with an overall 7-year loss ratio of 75.28% and total program premium of CAD 952,500, commercial carrier underwriting margins, brokerage commissions, and risk loadings are built into the premiums without client opportunity for underwriting profit recapture.",
+        "volatilityAndCollateralNotes": "Requires zero collateral or letters of credit beyond standard deductible reimbursement terms. Minimal loss volatility risk to corporate earnings, though renewal pricing remains highly sensitive to macro commercial market hardening.",
+        "operationalComplexity": "Low"
+      },
+      {
+        "structureName": "Increasing Existing Deductibles",
+        "applicability": "Recommended",
+        "economicRationale": "Directly reduces guaranteed-cost premium spend by absorbing high-frequency, low-severity losses directly within operating units (such as fleet collision/comprehensive and contractor equipment losses below CAD 25,000–50,000). Specific premium credit depends entirely on formal insurer rating schedules and actuarial deductible pricing studies.",
+        "volatilityAndCollateralNotes": "Increases annual retained cash flow volatility. Traditional carriers may require collateralization (e.g., letters of credit) for high-deductible casualty programs to secure unbilled deductible reimbursements; specific collateral amounts cannot be calculated without insurer-specific credit assessment.",
+        "operationalComplexity": "Low"
+      },
+      {
+        "structureName": "Self-Insurance Without a Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "Directly funding losses off the corporate balance sheet without a formal vehicle creates potential regulatory non-compliance in compulsory statutory lines (such as commercial motor vehicle liability under BC ICBC regulations). Unfunded loss reserves are generally not immediately tax-deductible until paid under Canadian tax principles.",
+        "volatilityAndCollateralNotes": "Exposes operating cash flows to direct loss spikes with zero risk pooling or structured reinsurance protection. Third-party counterparties (e.g., project owners, general contractors) frequently reject uninsured or informally self-insured civil contractor operations.",
+        "operationalComplexity": "Medium"
+      },
+      {
+        "structureName": "Joining an Existing Group Captive",
+        "applicability": "Viable",
+        "economicRationale": "Allows pooling of predictable working-layer casualty risks (Auto, CGL) with peer contractors, capturing potential underwriting profit and investment income without bearing 100% of the operational overhead. Feasibility depends on specific group captive admission underwriting guidelines, loss assessment history, and proprietary actuarial loss funding models.",
+        "volatilityAndCollateralNotes": "Involves joint-and-several or risk-sharing obligations (e.g., mutualized tail exposure, assessment risks if peer loss ratios deteriorate). Requires collateral (typically letters of credit or trust deposits) based on the group captive's bylaws; exact collateralization requires group actuarial quotation.",
+        "operationalComplexity": "Medium"
+      },
+      {
+        "structureName": "Forming a New Group Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "Incurs high upfront establishment costs (legal, actuarial feasibility study, licensing, domicile capital requirements) without existing peer scale. A single contractor with CAD 952,500 in total premium lacks the critical mass to independently sponsor and organize a new multi-member risk-bearing pool.",
+        "volatilityAndCollateralNotes": "Requires substantial front-loaded capital, peer recruitment, shared counterparty credit risk, and complex regulatory licensing across Canadian or offshore domiciles.",
+        "operationalComplexity": "High"
+      },
+      {
+        "structureName": "Establishing a Single-Parent Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "With an annual total gross premium of CAD 952,500 across all lines, annual ongoing management, auditing, legal, actuarial, and regulatory costs (often CAD 100,000 to CAD 175,000 annually) would consume an excessive percentage of potential underwriting margin. Actuarial modeling would be needed to test economic viability if premium scale or retained risk expands.",
+        "volatilityAndCollateralNotes": "Requires direct statutory capital contributions and letters of credit to fronting insurers. All volatility below reinsurance attachment points rests entirely on the single parent company.",
+        "operationalComplexity": "High"
+      },
+      {
+        "structureName": "Partial Captive Retention Combined with Traditional Insurance",
+        "applicability": "Viable",
+        "economicRationale": "A protected cell or sponsored captive facility could isolate working-layer retentions (CAD 25,000 to CAD 100,000) for high-frequency lines (Auto, CGL, Contractors Equipment) while traditional insurers retain upper buffer and excess layers. A comprehensive actuarial feasibility study and fronting carrier terms are required to determine net financial benefit after cell fees.",
+        "volatilityAndCollateralNotes": "Collateral is typically demanded by fronting carriers to backstop unearned premium and unpaid loss reserves within the cell. Volatility is bounded by stop-loss or aggregate reinsurance protection, the cost of which requires formal market placement quotes.",
+        "operationalComplexity": "Medium"
+      }
+    ],
+    "candidateRetentionLayers": [
+      {
+        "lineOfBusiness": "Commercial General Liability",
+        "layerDescription": "Primary Working Layer Retention (Deductible/SIR or Reinsured Working Layer)",
+        "attachmentPoint": 50000,
+        "layerLimit": 200000,
+        "aggregateProtectionNote": "Requires an annual aggregate deductible stop-loss or captive aggregate reinsurance attachment; specific pricing and availability require commercial fronting quotes and actuarial loss distribution modeling.",
+        "retentionSuitabilityNote": "Suitable for working-layer retention given high claim frequency (80 claims over 7 years) and average severity of CAD 16,006. Catastrophic and severe underground utility risk above retention must remain with the licensed commercial insurer."
+      },
+      {
+        "lineOfBusiness": "Commercial Automobile",
+        "layerDescription": "Working Fleet Physical Damage and Excess Third-Party Liability Working Layer",
+        "attachmentPoint": 10000,
+        "layerLimit": 90000,
+        "aggregateProtectionNote": "Subject to fleet aggregate stop-loss; market pricing and detachment thresholds require insurer quotation.",
+        "retentionSuitabilityNote": "High frequency (174 claims) and predictable average loss severity of CAD 7,540 make this suitable for structured retention or higher deductibles, sitting excess of BC statutory ICBC basic limits. Severe third-party liability must remain fully transferred to traditional excess coverage."
+      },
+      {
+        "lineOfBusiness": "Contractors Equipment",
+        "layerDescription": "Physical Damage Working Layer / All-Perils Equipment Floater Retention",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateProtectionNote": "Requires aggregate monitoring to protect against multi-unit natural catastrophe or staging yard loss events; requires actuarial modeling.",
+        "retentionSuitabilityNote": "Historical loss ratio of 100.27% across 54 claims suggests high frequency; retaining the CAD 25,000 to CAD 100,000 band could instill enhanced loss-control accountability, while scheduled total constructive loss and crane boom collapse above CAD 100,000 must remain insured."
+      },
+      {
+        "lineOfBusiness": "Commercial Property",
+        "layerDescription": "All Other Perils (AOP) Property Buffer Layer",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateProtectionNote": "Aggregate stop-loss required to avoid earnings drag from repetitive attritional weather or yard losses.",
+        "retentionSuitabilityNote": "Property loss experience is low frequency (16 claims over 7 years) with an overall 45.53% loss ratio. Working losses up to CAD 100,000 can be retained, but BC Earthquake (CAD 5M sublimit with 10% deductible) and Flood perils represent severe catastrophic exposures that must remain transferred to commercial markets."
+      },
+      {
+        "lineOfBusiness": "Excess Liability",
+        "layerDescription": "Catastrophic Umbrella Layer ($15M excess of $5M Primary)",
+        "attachmentPoint": 5000000,
+        "layerLimit": 15000000,
+        "aggregateProtectionNote": "Subject to full policy aggregate limit; retention by the client or captive vehicle is not feasible.",
+        "retentionSuitabilityNote": "Not suitable for retention. Catastrophic clash, wrongful death, and massive civil liability must be 100% placed with traditional commercial excess and reinsurance markets."
+      },
+      {
+        "lineOfBusiness": "Cyber Liability",
+        "layerDescription": "First-Party Network Security & Ransomware Working Layer",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateProtectionNote": "Requires commercial aggregate stop-loss; uninsurable catastrophic systemic cyber events must be carved out.",
+        "retentionSuitabilityNote": "Only attritional incident response and breach forensics (e.g., up to CAD 100,000) are candidates for retention. Highly volatile catastrophic ransomware extortion and broad privacy liability require full traditional insurance transfer."
+      },
+      {
+        "lineOfBusiness": "Directors and Officers Liability",
+        "layerDescription": "Side B / Side C Corporate Reimbursement & Entity Working Layer",
+        "attachmentPoint": 50000,
+        "layerLimit": 150000,
+        "aggregateProtectionNote": "Aggregate stop-loss required; Side A individual director liability cannot be self-funded or retained without compromising director protection.",
+        "retentionSuitabilityNote": "Side B/C defence and corporate reimbursement costs can absorb modest working retentions up to CAD 200,000, but low historical claim count (2 claims) and high tail exposure make independent captive funding uneconomic; traditional primary coverage should remain in place."
+      }
+    ]
+  },
+  "leadData": {
+    "overallRecommendation": "PARTIAL",
+    "executiveSummary": "This report provides a preliminary AI-assisted captive suitability assessment for Pacific Ridge Civil Infrastructure Ltd. and is NOT a signed actuarial opinion, legal advice, or a completed feasibility study. Overall program suitability is classified as PARTIAL. With a 2025 total program annual premium of CAD 952,500 and a 7-year historical loss ratio of 75.28% across 330 claims, the client exhibits sufficient frequency and loss predictability in primary casualty lines (Commercial Automobile, Commercial General Liability, and Contractors Equipment) to evaluate structured retention. However, standalone single-parent captive formation or new group captive sponsorship is uneconomic due to administrative overhead and operating friction at this premium scale. The most viable pathways are: (1) selective deductible increases within traditional programs, (2) joining an existing group captive for casualty risks, or (3) participating in a protected cell/sponsored captive facility with traditional excess transfer. Catastrophic risks, Excess Liability, Property catastrophe perils (BC Earthquake/Flood), and management liability must remain fully transferred to traditional commercial carriers.",
+    "structureComparisonNotes": "Evaluation of the 7 alternative risk-financing pathways: (1) Traditional Insurance: Viable; eliminates balance sheet volatility, but forfeits underwriting margin recapture given an aggregate 75.28% loss ratio. (2) Higher Deductibles: Recommended; immediately addresses attritional losses in Auto and Contractors Equipment without captive overhead, though carrier collateral terms require negotiation. (3) Unfunded Self-Insurance: Not Recommended; creates regulatory non-compliance for compulsory BC auto liability, lacks tax deductibility for unfiled reserves, and is unacceptable to project owners. (4) Existing Group Captive: Viable; provides risk-pooling, scale, and potential dividend recapture for Auto and CGL, subject to admission guidelines and mutualized tail risk. (5) New Group Captive: Not Recommended; severe lack of scale and prohibitive upfront formation costs for a single CAD 952,500 premium entity. (6) Single-Parent Captive: Not Recommended; annual fixed governance, audit, actuarial, and fronting friction costs would erode economic margin. (7) Partial Captive Retention + Traditional Excess (e.g., Protected Cell): Viable; isolates predictable working-layer casualty retentions while capping severity via commercial reinsurance/excess policies.",
+    "verifiedHistoricalFacts": [
+      "Client is Pacific Ridge Civil Infrastructure Ltd., operating in civil infrastructure contracting in British Columbia, CAD currency.",
+      "2025 program annual premium totals CAD 952,500 across 7 verified commercial policies: CGL (CAD 298,500), Commercial Automobile (CAD 286,000), Contractors Equipment (CAD 138,000), Commercial Property (CAD 92,000), Excess Liability (CAD 68,000), Cyber Liability (CAD 38,000), and D&O Liability (CAD 32,000).",
+      "Commercial General Liability policy carries CAD 5,000,000 per occurrence / CAD 10,000,000 general aggregate with a CAD 50,000 deductible (amended via Endorsement #04) and a CAD 500,000 sublimit for underground utility damage (Endorsement #07).",
+      "Commercial Automobile program comprises statutory primary ICBC basic ($200,000) with optional excess third-party liability ($5,000,000 limit) and fleet physical damage ($6,450,000 limit) subject to a CAD 10,000 deductible (amended via Endorsement #02).",
+      "Contractors Equipment carries an CAD 18,200,000 limit with an all-perils deductible and SIR of CAD 25,000 (amended via Endorsement #08) and an 80% co-insurance clause.",
+      "Commercial Property covers CAD 14,500,000 TIV with a CAD 25,000 standard AOP deductible, a CAD 5,000,000 BC Earthquake sublimit (10% deductible, minimum CAD 100,000), and CAD 50,000 Flood deductible.",
+      "Excess Liability attaches at CAD 5,000,000 excess of primary CGL and Auto with a CAD 15,000,000 limit, with no drop-down over sublimits.",
+      "Historical exposures expanded from 2019 to 2025: revenue grew from CAD 56.4M to CAD 85.2M; vehicles from 52 to 75 units; equipment TIV from CAD 11.8M to CAD 18.2M; property TIV from CAD 10.2M to CAD 14.5M; headcount from 158 to 220 FTEs."
+    ],
+    "deterministicCalculationsCited": [
+      "7-year claims experience (PY 2019 to PY 2025) comprises exactly 330 claims: 273 closed and 57 open.",
+      "Cumulative total incurred losses are CAD 4,118,228.21, consisting of CAD 2,932,967.52 paid, CAD 767,156.78 outstanding reserves, CAD 516,271.79 LAE, less CAD 98,167.88 recoveries.",
+      "Cumulative 7-year matched historical premium is CAD 5,470,500, resulting in a matched period historical loss ratio of 75.28% (65.84% excluding LAE; 77.08% gross of recoveries).",
+      "Average claim severity across all lines is CAD 12,479.48; median claim severity is CAD 4,388.72.",
+      "There are 11 large losses exceeding CAD 100,000, totaling CAD 2,177,200. The largest single loss is CAD 362,000 (CGL, PY 2022). Top 3 claim concentration represents 23.34% of total incurred losses.",
+      "Open reserve ratio stands at 18.63% of total incurred losses (CAD 767,156.78 on 57 open claims).",
+      "By line: Commercial Automobile incurred CAD 1,311,898.65 across 174 claims (loss ratio 79.95%, average severity CAD 7,539.65); CGL incurred CAD 1,280,495.94 across 80 claims (loss ratio 76.56%, average severity CAD 16,006.20); Contractors Equipment incurred CAD 811,196.26 across 54 claims (loss ratio 100.27%, average severity CAD 15,022.15); Commercial Property incurred CAD 250,655.95 across 16 claims (loss ratio 45.53%); Excess Liability incurred CAD 185,000 across 1 claim (loss ratio 47.07%); Cyber incurred CAD 150,109.34 across 3 claims (loss ratio 69.98%); D&O incurred CAD 128,872.07 across 2 claims (loss ratio 67.83%)."
+    ],
+    "aiInterpretations": [
+      "Commercial Automobile and Commercial General Liability demonstrate high historical frequency and consistent loss emergence, making working layers technically suitable for structured retention under a group captive or cell facility.",
+      "Contractors Equipment has generated an aggregate loss ratio of 100.27%, indicating that traditional carriers are currently operating at an underwriting deficit on this line and may impose future rate increases or deductible surcharges.",
+      "Low-frequency, high-severity lines (Commercial Property catastrophe perils, Excess Liability, Cyber, and D&O) show limited individual statistical credibility and are inappropriate for primary retention in a small captive facility.",
+      "A single-parent captive is deemed economically inefficient because standalone fixed running expenses would absorb a disproportionate share of potential underwriting margin on CAD 952,500 total premium."
+    ],
+    "unverifiedEstimatesAndLimitations": [
+      "Data-Quality Gate status is QUALIFIED_PASS due to two open required items: missing schedule of underlying insurance details for the excess liability policy and formal verification of original policy numbers/effective dates in source filings.",
+      "Pricing reductions, premium credits, or deductible relief from commercial carriers for increasing deductibles have not been quoted and cannot be calculated without formal underwriter negotiations.",
+      "Fronting fees, reinsurance attachment rate loads, letter of credit fees, and cell rental fees are unverified and require market-specific solicitations.",
+      "Potential capital contributions and collateral requirements demanded by group captive boards or fronting reinsurers cannot be deterministically computed from current loss runs alone."
+    ],
+    "assumptionsRequiringActuarialReview": [
+      "Ultimate loss development factors (IBNR and reserve development) must be actuarially estimated, especially for the 57 open claims and recent policy years (2024 loss ratio of 102.14% and 2025 loss ratio of 45.55% with 28 open claims).",
+      "Actuarial loss distribution fitting and severity curves are required to price candidate retention layers (e.g., CAD 50,000 xs CAD 50,000 or CAD 90,000 xs CAD 10,000) and establish formal expected loss rates.",
+      "Aggregate stop-loss detachment points and reinsurance attachment modeling must be actuarially evaluated to prevent captive insolvency.",
+      "Tail risk development for CGL bodily injury and long-tail construction defect exposures requires formal actuarial reserving methods."
+    ],
+    "keyAssumptions": [
+      "The 7-year claims dataset represents a complete and unmanipulated record of historical loss activity.",
+      "Exposure growth trends reflect ongoing civil construction operational volume without unrecorded mergers, acquisitions, or discontinued operations.",
+      "Traditional commercial fronting and excess reinsurance capacity will remain accessible in the Canadian commercial marketplace.",
+      "BC statutory automobile insurance frameworks and ICBC basic coverage mandates remain unchanged."
+    ],
+    "unresolvedIssues": [
+      "Detailed underlying schedule of insurance attaching to the CAD 15,000,000 Granite Peak Excess Liability policy remains unverified.",
+      "Specific carrier underwriting guidelines and collateral terms for high-deductible endorsements have not been obtained.",
+      "Third-party certificate requirements from major public and civil project owners must be audited to verify whether captive or cell certificates are acceptable."
+    ],
+    "recommendedNextSteps": [
+      "Commission a formal, signed actuarial feasibility study to project ultimate losses, determine baseline IBNR, and model loss frequency/severity distributions across casualty lines.",
+      "Resolve the two open Data-Quality Gate information items by obtaining the complete underlying policy schedule and verified policy endorsements.",
+      "Solicit indicative terms from established Canadian or offshore contractor group captives and protected cell company (PCC) managers.",
+      "Request deductible credit rating schedules from incumbent commercial carriers (Northshore Commercial Assurance, Western Fleet Indemnity, and Pacific Timber) for evaluation against cell retention models.",
+      "Conduct legal and tax review regarding British Columbia provincial insurance tax, excise tax, and deductibility of captive premium reserves under the Income Tax Act (Canada)."
+    ],
+    "riskLayerAssessments": [
+      {
+        "lineOfBusiness": "Commercial General Liability",
+        "existingArrangementSummary": "Carrier: Northshore Commercial Assurance Company; Policy: NCA-CGL-2025-88412; Annual Premium: CAD 298,500; Limits: CAD 5,000,000 per occurrence / CAD 10,000,000 aggregate; Sublimit: CAD 500,000 Underground Utility Damage; Deductible: CAD 50,000 per occurrence (amended via Endorsement #04); Trigger: Occurrence.",
+        "historicalClaimsSummary": "80 claims over 7 years totaling CAD 1,280,495.94 incurred (CAD 748,940.87 paid, CAD 346,578.49 reserve, CAD 184,976.58 LAE); average severity CAD 16,006.20; largest claim CAD 362,000; historical line loss ratio 76.56%.",
+        "exposureContext": "Revenue expanded from CAD 56.4M (2019) to CAD 85.2M (2025); payroll grew from CAD 16.8M to CAD 25.4M across 220 FTEs.",
+        "proposedLayerDescription": "Preliminary hypothesis: Primary Working Layer Retention of CAD 200,000 excess of CAD 50,000 per occurrence (subject to formal actuarial modeling).",
+        "attachmentPoint": 50000,
+        "layerLimit": 200000,
+        "aggregateCapNote": "Annual aggregate stop-loss protection required; attachment and pricing subject to commercial market quotation.",
+        "risksRemainingTraditional": "Premises and operations liability exceeding CAD 250,000, completed operations aggregate above CAD 250,000, and full CAD 5,000,000 primary limit remain transferred to commercial insurer.",
+        "volatilityAndCatastrophicRisks": "Underground utility strikes, major trench collapses, and multi-party construction defect claims.",
+        "reinsuranceRequirements": "Requires fronted policy structure with commercial excess reinsurance attaching above retained layer.",
+        "credibilityLimitations": "Moderate-to-high credibility with 80 claims, though bodily injury litigation exhibits substantial development lag.",
+        "suitabilityCategory": "PARTIAL",
+        "recommendedStructureHint": "Group captive working layer or protected cell facility combined with traditional commercial policy.",
+        "rationale": "High claim frequency and predictable working severity make the CAD 50,000 to CAD 250,000 layer technically retentive, but single-parent retention is limited by overall company scale.",
+        "keyRisks": "Reserve volatility on open bodily injury claims (CAD 346,578.49 in open reserves) and utility damage sublimit restrictions.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.85
+      },
+      {
+        "lineOfBusiness": "Commercial Automobile",
+        "existingArrangementSummary": "Carrier: Western Fleet Indemnity Corp. / ICBC; Policy: WFI-AUT-2025-44109; Annual Premium: CAD 286,000; Limits: CAD 5,000,000 Third-Party Liability (excess of ICBC CAD 200,000 basic) and CAD 6,450,000 Fleet Physical Damage (CAD 250,000 sublimit); Deductible: CAD 10,000 per vehicle (Endorsement #02); Trigger: Occurrence.",
+        "historicalClaimsSummary": "174 claims over 7 years totaling CAD 1,311,898.65 incurred (CAD 1,039,475.08 paid, CAD 159,641.15 reserve, CAD 143,085.08 LAE, CAD 30,302.66 recoveries); average severity CAD 7,539.65; largest claim CAD 358,000; historical line loss ratio 79.95%.",
+        "exposureContext": "Fleet size grew from 52 power units in 2019 to 75 units in 2025.",
+        "proposedLayerDescription": "Preliminary hypothesis: Fleet Physical Damage and Excess Third-Party Working Retention of CAD 90,000 excess of CAD 10,000 per occurrence (subject to formal actuarial modeling).",
+        "attachmentPoint": 10000,
+        "layerLimit": 90000,
+        "aggregateCapNote": "Requires fleet aggregate stop-loss endorsement or reinsurance treaty.",
+        "risksRemainingTraditional": "ICBC statutory basic coverage ($200,000), severe third-party bodily injury exceeding CAD 100,000, and catastrophic multi-vehicle accidents remain fully insured.",
+        "volatilityAndCatastrophicRisks": "Severe highway collision liability, multiple vehicle yard fire, or total loss lowboy accidents.",
+        "reinsuranceRequirements": "Commercial fronting insurer or traditional excess motor carrier backing layers above CAD 100,000.",
+        "credibilityLimitations": "High statistical credibility based on 174 historical events over 7 years.",
+        "suitabilityCategory": "SUITABLE",
+        "recommendedStructureHint": "Existing contractor group captive or higher traditional deductible structure.",
+        "rationale": "High frequency and low average severity (CAD 7,539.65) represent textbook working-layer casualty risk suitable for captive pooling or increased deductible retention.",
+        "keyRisks": "Underage driver exclusions, severe third-party tort claims, and adverse winter driving loss clusters in BC interior.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.9
+      },
+      {
+        "lineOfBusiness": "Contractors Equipment",
+        "existingArrangementSummary": "Carrier: Pacific Timber & Heavy Risk Underwriters; Policy: PTH-PKG-2025-61205; Annual Premium: CAD 138,000; Limits: CAD 18,200,000 scheduled floater (CAD 1,500,000 unscheduled leased sublimit); Deductible/SIR: CAD 25,000 (Endorsement #08); Co-insurance: 80%; Trigger: Occurrence.",
+        "historicalClaimsSummary": "54 claims over 7 years totaling CAD 811,196.26 incurred (CAD 702,637.94 paid, CAD 115,718.33 reserve, CAD 60,705.21 LAE, CAD 67,865.22 recoveries); average severity CAD 15,022.15; largest claim CAD 192,000; historical line loss ratio 100.27%.",
+        "exposureContext": "Equipment total insured value increased from CAD 11.8M (2019) to CAD 18.2M (2025).",
+        "proposedLayerDescription": "Preliminary hypothesis: Equipment Physical Damage Working Retention of CAD 75,000 excess of CAD 25,000 per occurrence (subject to formal actuarial modeling).",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateCapNote": "Mandatory aggregate deductible stop-loss required to avoid earnings exhaustion from repetitive machine damage.",
+        "risksRemainingTraditional": "Total constructive losses, crane boom collapses above CAD 100,000, and floater limits up to CAD 18,200,000 remain with commercial underwriter.",
+        "volatilityAndCatastrophicRisks": "Staging yard forest fires, river flooding at excavation sites, and crane overturns.",
+        "reinsuranceRequirements": "Inland marine excess floater coverage required above CAD 100,000.",
+        "credibilityLimitations": "Moderate credibility with 54 claims; high historical loss ratio (100.27%) reflects persistent attritional frequency.",
+        "suitabilityCategory": "PARTIAL",
+        "recommendedStructureHint": "Higher traditional deductible (e.g., CAD 50,000) or protected cell retention.",
+        "rationale": "High loss ratio indicates commercial carrier pricing is currently favorable to client; retaining CAD 25,000 to CAD 100,000 would demand strong internal loss control and telematics.",
+        "keyRisks": "Boom overload exclusions without certified lift plans, unscheduled rental equipment damage, and high parts inflation.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.85
+      },
+      {
+        "lineOfBusiness": "Commercial Property",
+        "existingArrangementSummary": "Carrier: Pacific Timber & Heavy Risk Underwriters; Policy: PTH-PKG-2025-61205; Annual Premium: CAD 92,000; Limits: CAD 14,500,000; Sublimits: CAD 5,000,000 BC Earthquake; Deductible: CAD 25,000 standard AOP, 10% (min CAD 100,000) BC Earthquake, CAD 50,000 Flood; Trigger: Occurrence.",
+        "historicalClaimsSummary": "16 claims over 7 years totaling CAD 250,655.95 incurred (CAD 230,200.04 paid, CAD 1,888.47 reserve, CAD 18,567.44 LAE); average severity CAD 15,666.00; largest claim CAD 165,000; historical line loss ratio 45.53%.",
+        "exposureContext": "Total property insurable value expanded from CAD 10.2M (2019) to CAD 14.5M (2025) across Surrey HQ and Abbotsford yard.",
+        "proposedLayerDescription": "Preliminary hypothesis: All Other Perils (AOP) Buffer Layer of CAD 75,000 excess of CAD 25,000 (subject to formal actuarial modeling).",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateCapNote": "Annual aggregate stop-loss necessary to guard against repetitive yard freeze/water damage.",
+        "risksRemainingTraditional": "100% of BC Earthquake (CAD 5M sublimit), Flood, yard structure catastrophic collapse, and property values up to CAD 14.5M remain commercially placed.",
+        "volatilityAndCatastrophicRisks": "Cascadia subduction zone earthquake, Fraser River flood events, and marine bulkhead failure.",
+        "reinsuranceRequirements": "Standard commercial property primary and catastrophic reinsurance placement.",
+        "credibilityLimitations": "Low credibility (16 claims in 7 years); loss history dominated by minor yard property incidents.",
+        "suitabilityCategory": "TRADITIONAL",
+        "recommendedStructureHint": "Maintain traditional commercial property insurance with standard AOP deductible.",
+        "rationale": "Property exposures in southwestern BC are heavily exposed to unretentive low-probability, high-consequence earthquake and flood perils. The modest CAD 92,000 premium does not justify captive financing.",
+        "keyRisks": "Earthquake percentage deductibles (minimum CAD 100,000) creating sudden unbudgeted retention, and waterborne/bulkhead exclusions.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.85
+      },
+      {
+        "lineOfBusiness": "Excess Liability",
+        "existingArrangementSummary": "Carrier: Granite Peak Excess Insurance Ltd.; Policy: GPE-UMB-2025-19044; Annual Premium: CAD 68,000; Limits: CAD 15,000,000 aggregate/occurrence; Attachment: CAD 5,000,000 excess of primary CGL and Auto; Deductible: CAD 0; Trigger: Occurrence.",
+        "historicalClaimsSummary": "1 claim over 7 years totaling CAD 185,000 incurred (CAD 45,000 paid, CAD 115,000 reserve, CAD 25,000 LAE); average severity CAD 185,000; largest claim CAD 185,000; historical line loss ratio 47.07%.",
+        "exposureContext": "Covers operations supporting CAD 85.2M revenue and 75-vehicle fleet.",
+        "proposedLayerDescription": "Preliminary hypothesis: Catastrophic commercial excess layer attaching at CAD 5,000,000; retention not viable.",
+        "attachmentPoint": 5000000,
+        "layerLimit": 15000000,
+        "aggregateCapNote": "Subject to policy aggregate; captive retention is strictly not recommended.",
+        "risksRemainingTraditional": "100% of the CAD 15,000,000 excess limit remains in traditional commercial markets.",
+        "volatilityAndCatastrophicRisks": "Catastrophic civil liability, mass-casualty motor coach collision with fleet unit, structural bridge failure, or major gas pipeline rupture.",
+        "reinsuranceRequirements": "Direct commercial excess umbrella carrier capacity.",
+        "credibilityLimitations": "Virtually non-credible (1 historical claim); purely severe tail risk.",
+        "suitabilityCategory": "TRADITIONAL",
+        "recommendedStructureHint": "Maintain 100% traditional excess liability placement.",
+        "rationale": "High-limit excess liability is exposed to severe, low-frequency shock losses that would immediately impair captive solvency. Captive retention is unfeasible.",
+        "keyRisks": "Absence of drop-down over underground utility sublimits, follow-form exclusions, and open required data gate item regarding complete schedule of underlying coverage.",
+        "missingDataFlags": "Open Required Data-Quality Gate item: Detailed underlying insurance schedule missing from declarations file.",
+        "confidence": 0.8
+      },
+      {
+        "lineOfBusiness": "Cyber Liability",
+        "existingArrangementSummary": "Carrier: Meridian Digital Risk Specialty; Policy: MDR-CYB-2025-77310; Annual Premium: CAD 38,000; Limits: CAD 3,000,000; Sublimits: CAD 100,000 Social Engineering (Endorsement #09); Deductible: CAD 25,000; Trigger: Claims-Made (Retroactive Date 2018-10-01).",
+        "historicalClaimsSummary": "3 claims over 7 years totaling CAD 150,109.34 incurred (CAD 89,080.32 paid, CAD 28,330.34 reserve, CAD 32,698.68 LAE); average severity CAD 50,036.45; largest claim CAD 53,278.06; historical line loss ratio 69.98%.",
+        "exposureContext": "Corporate operations supporting CAD 85.2M in civil contracting contracts and 220 employees.",
+        "proposedLayerDescription": "Preliminary hypothesis: Working retention of CAD 75,000 excess of CAD 25,000 (subject to formal actuarial modeling).",
+        "attachmentPoint": 25000,
+        "layerLimit": 75000,
+        "aggregateCapNote": "Aggregate stop-loss required for ransomware incidents.",
+        "risksRemainingTraditional": "Catastrophic business interruption, systemic network outage, and privacy regulatory liability above CAD 100,000 remain commercially insured.",
+        "volatilityAndCatastrophicRisks": "Ransomware extortion demands, widespread operational technology shutdowns, and wire fraud.",
+        "reinsuranceRequirements": "Specialty standalone cyber reinsurance required above retention.",
+        "credibilityLimitations": "Extremely low statistical credibility (3 claims in 7 years).",
+        "suitabilityCategory": "TRADITIONAL",
+        "recommendedStructureHint": "Maintain traditional commercial cyber liability policy.",
+        "rationale": "Cyber risk exhibits systemic aggregation risk and rapidly shifting attack profiles. With an annual premium of CAD 38,000, captive retention offers negligible financial gain while exposing capital to severe digital volatility.",
+        "keyRisks": "Mandatory multi-factor authentication (MFA) warranty breaches voiding coverage; social engineering sublimit of CAD 100,000.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.85
+      },
+      {
+        "lineOfBusiness": "Directors and Officers Liability",
+        "existingArrangementSummary": "Carrier: Meridian Digital Risk Specialty; Policy: MDR-DO-2025-77311; Annual Premium: CAD 32,000; Limits: CAD 5,000,000 (Side A/B/C); Deductible: CAD 0 Side A non-indemnifiable, CAD 50,000 Side B/C entity/corporate reimbursement; Trigger: Claims-Made (Continuity Date 2016-10-01).",
+        "historicalClaimsSummary": "2 claims over 7 years totaling CAD 128,872.07 incurred (CAD 77,633.27 paid, CAD 0 reserve, CAD 51,238.80 LAE); average severity CAD 64,436.04; largest claim CAD 79,939.30; historical line loss ratio 67.83%.",
+        "exposureContext": "Private civil contracting enterprise with CAD 85.2M annual revenue.",
+        "proposedLayerDescription": "Preliminary hypothesis: Side B Corporate Reimbursement Retention of CAD 150,000 excess of CAD 50,000 (subject to formal actuarial modeling).",
+        "attachmentPoint": 50000,
+        "layerLimit": 150000,
+        "aggregateCapNote": "Aggregate stop-loss required; Side A must not be retained.",
+        "risksRemainingTraditional": "100% of Side A non-indemnifiable coverage and limits up to CAD 5,000,000 remain with commercial underwriter.",
+        "volatilityAndCatastrophicRisks": "Shareholder disputes, regulatory non-compliance investigations, and insolvency litigation.",
+        "reinsuranceRequirements": "Commercial D&O facility.",
+        "credibilityLimitations": "Non-credible loss sample (2 claims in 7 years).",
+        "suitabilityCategory": "TRADITIONAL",
+        "recommendedStructureHint": "Maintain traditional commercial D&O insurance.",
+        "rationale": "Small premium volume (CAD 32,000) and personal asset exposure of executive directors make captive self-funding inappropriate. Independent directors require traditional A-rated insurer indemnification.",
+        "keyRisks": "Insured vs. Insured exclusion restrictions and bodily injury/property damage carve-outs in contracting disputes.",
+        "missingDataFlags": "None on primary policy; subject to overall QUALIFIED_PASS gate status.",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "independentReviewData": null
+}

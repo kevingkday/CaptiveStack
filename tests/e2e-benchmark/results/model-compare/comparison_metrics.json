@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-14T21:42:00Z",
+  "benchmarkClient": "Pacific Ridge Civil Infrastructure Ltd. (SYNTHETIC, SEED=20261214)",
+  "groundTruthTargets": {
+    "canonicalPolicies": 7,
+    "currentAnnualPremiumCad": 952500.0,
+    "endorsements": 5,
+    "cleanActiveClaims": 330,
+    "challengingInjectedDuplicates": 5,
+    "outstandingReserveCad": 767156.78,
+    "totalIncurredCad": 4118228.21,
+    "exact7YrEarnedLossRatio": 0.7528,
+    "canonicalLobs": 7,
+    "pdfLargeLosses": 11
+  },
+  "configurations": {
+    "A_local_qwen14b": {
+      "status": "executed",
+      "models": {
+        "extraction": "ollama/qwen2.5:14b",
+        "claims_pdf": "ollama/qwen2.5:14b",
+        "structuring": "ollama/qwen2.5:14b",
+        "lead_consultant": "ollama/qwen2.5:14b"
+      },
+      "clean": {
+        "durationSec": 367.3,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "totalTokens": 60300,
+        "actualApiCostUsd": 0.0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "currentAnnualPremiumCad": 952500.0,
+        "endorsementsApplied": "5/5",
+        "activeClaims": 330,
+        "reserveCad": 767156.78,
+        "incurredCad": 4118228.21,
+        "reportedLossRatio": 0.7528,
+        "pdfVerifiedClaims": 11,
+        "pdfFabricatedClaims": 0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7,
+        "unsupportedAssertionsAudit": "FAIL — claimed 'Actuarial review confirms suitability' (false), invented $20k Excess deductible, proposed $3M Cyber / $5M D&O captive retention",
+        "reportPath": "tests/e2e-benchmark/results/model-compare/config-A-qwen14b/clean_PRELIMINARY_SUITABILITY_REPORT.md"
+      },
+      "challenging": {
+        "durationSec": 408.4,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "totalTokens": 68281,
+        "actualApiCostUsd": 0.0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "currentAnnualPremiumCad": 952500.0,
+        "endorsementsApplied": "5/5",
+        "highSeverityConflictsDetected": 2,
+        "activeClaims": 330,
+        "duplicatesExcluded": 5,
+        "reserveCad": 767156.78,
+        "incurredCad": 4118228.21,
+        "reportedLossRatio": 0.8053,
+        "complicationRecallPct": 100.0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7,
+        "unsupportedAssertionsAudit": "FAIL — ignored INSUFFICIENT_DATA gate on CGL, classified all 7 lines (incl. 1-claim Excess, 2-claim D&O, 3-claim Cyber) as SUITABLE with boilerplate prose and hallucinated $500-$1,000 deductibles",
+        "reportPath": "tests/e2e-benchmark/results/model-compare/config-A-qwen14b/challenging_PRELIMINARY_SUITABILITY_REPORT.md"
+      }
+    },
+    "E_local_fallback": {
+      "status": "executed",
+      "models": {
+        "extraction": "ollama/qwen2.5:14b (fallback -> ollama/qwen2.5:7b-instruct)",
+        "claims_pdf": "ollama/qwen2.5:14b",
+        "structuring": "ollama/qwen2.5:14b",
+        "lead_consultant": "ollama/qwen2.5:14b"
+      },
+      "clean": {
+        "durationSec": 430.9,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 1,
+        "fallbackTriggers": ["invalid_structured_output on 11_Broker_Renewal_Submission"],
+        "totalTokens": 60839,
+        "actualApiCostUsd": 0.0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "currentAnnualPremiumCad": 952500.0,
+        "reportedLossRatio": 0.7528,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7,
+        "reportPath": "tests/e2e-benchmark/results/model-compare/config-E-local-fallback/clean_PRELIMINARY_SUITABILITY_REPORT.md"
+      },
+      "challenging": {
+        "durationSec": 698.8,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 1,
+        "fallbackTriggers": ["timeout on 11_Broker_Renewal_Submission"],
+        "totalTokens": 63121,
+        "actualApiCostUsd": 0.0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "currentAnnualPremiumCad": 952500.0,
+        "highSeverityConflictsDetected": 2,
+        "duplicatesExcluded": 5,
+        "reportedLossRatio": 0.8002,
+        "complicationRecallPct": 100.0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7,
+        "reportPath": "tests/e2e-benchmark/results/model-compare/config-E-local-fallback/challenging_PRELIMINARY_SUITABILITY_REPORT.md"
+      }
+    },
+    "B_openai_frontier": {
+      "status": "configured_not_executed_missing_api_key",
+      "requiredEnv": "OPENAI_API_KEY",
+      "models": {
+        "extraction": "openai/gpt-6.1-terra (reasoningEffort=medium)",
+        "claims_pdf": "openai/gpt-6.1-terra (reasoningEffort=medium)",
+        "structuring": "openai/gpt-6.3-astra (reasoningEffort=high)",
+        "lead_consultant": "openai/gpt-6.3-astra (reasoningEffort=high)"
+      },
+      "verifiedPricingPer1MUsd": {
+        "gpt-6.1-terra": { "input": 0.4, "output": 1.6 },
+        "gpt-6.3-astra": { "input": 9.0, "output": 45.0 }
+      },
+      "estimatedCostPerRunUsd": "~$0.55 - $0.85 (based on ~60k tokens, ~20k on frontier reasoning)"
+    },
+    "C_gemini_frontier": {
+      "status": "configured_not_executed_missing_api_key",
+      "requiredEnv": "GEMINI_API_KEY",
+      "models": {
+        "extraction": "gemini/gemini-3.8-flash",
+        "claims_pdf": "gemini/gemini-3.8-flash",
+        "structuring": "gemini/gemini-3.1-pro",
+        "lead_consultant": "gemini/gemini-3.1-pro"
+      },
+      "providerAdaptation": "sanitizeSchemaForGemini() converts type:['number','null'] to nullable:true and strips additionalProperties",
+      "verifiedPricingPer1MUsd": {
+        "gemini-3.8-flash": { "input": 0.3, "output": 2.5 },
+        "gemini-3.1-pro": { "input": 2.0, "output": 12.0 }
+      },
+      "estimatedCostPerRunUsd": "~$0.14 - $0.25 (based on ~60k tokens)"
+    },
+    "D_hybrid_local_extract_frontier_reason": {
+      "status": "configured_not_executed_missing_api_key",
+      "requiredEnv": "OPENAI_API_KEY or GEMINI_API_KEY",
+      "models": {
+        "extraction": "ollama/qwen2.5:14b",
+        "claims_pdf": "ollama/qwen2.5:14b",
+        "structuring": "openai/gpt-6.3-astra or gemini/gemini-3.1-pro",
+        "lead_consultant": "openai/gpt-6.3-astra or gemini/gemini-3.1-pro"
+      }
+    },
+    "E_hybrid_local_with_frontier_fallback": {
+      "status": "configured_not_executed_missing_api_key",
+      "requiredEnv": "OPENAI_API_KEY or GEMINI_API_KEY",
+      "models": {
+        "extraction": "ollama/qwen2.5:14b (bounded fallback -> frontier cloud)",
+        "structuring": "openai/gpt-6.3-astra or gemini/gemini-3.1-pro",
+        "lead_consultant": "openai/gpt-6.3-astra or gemini/gemini-3.1-pro"
+      }
+    }
+  }
+}

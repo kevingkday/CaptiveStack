@@ -1,0 +1,17 @@
+{
+  "configId": "A",
+  "configLabel": "Config A — Local Ollama (qwen2.5:14b)",
+  "variant": "challenging",
+  "executedAt": "2026-12-14T22:21:17.000Z",
+  "durationMs": 78330,
+  "status": "Failed",
+  "errorMessage": "Runtime schema validation failed for preliminary_captive_suitability_assessment: Coverage-level gate violation on \"Commercial General Liability\": Data-Quality Gate marked this line INSUFFICIENT_DATA, so suitabilityCategory MUST be \"INSUFFICIENT_INFO\" (got \"SUITABLE\").",
+  "totalInputTokens": 0,
+  "totalOutputTokens": 0,
+  "totalTokens": 0,
+  "actualApiCostUsd": 0,
+  "perAgentStats": {},
+  "structuringData": null,
+  "leadData": null,
+  "independentReviewData": null
+}

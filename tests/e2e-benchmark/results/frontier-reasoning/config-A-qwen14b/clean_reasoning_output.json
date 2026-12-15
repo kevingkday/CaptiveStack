@@ -1,0 +1,224 @@
+{
+  "configId": "A",
+  "configLabel": "Config A — Local Ollama (qwen2.5:14b)",
+  "variant": "clean",
+  "executedAt": "2026-12-14T22:19:58.654Z",
+  "durationMs": 50703,
+  "status": "Success",
+  "errorMessage": null,
+  "totalInputTokens": 17270,
+  "totalOutputTokens": 2996,
+  "totalTokens": 20266,
+  "actualApiCostUsd": 0,
+  "perAgentStats": {
+    "captive_structuring": {
+      "provider": "ollama",
+      "model": "qwen2.5:14b",
+      "reasoningEffort": "medium",
+      "inputTokens": 11124,
+      "outputTokens": 1600,
+      "latencyMs": 29046,
+      "costUsd": 0
+    },
+    "lead_captive_consultant": {
+      "provider": "ollama",
+      "model": "qwen2.5:14b",
+      "reasoningEffort": "high",
+      "inputTokens": 6146,
+      "outputTokens": 1396,
+      "latencyMs": 21655,
+      "costUsd": 0
+    }
+  },
+  "structuringData": {
+    "structureOptionsEvaluation": [
+      {
+        "structureName": "Maintaining Traditional Insurance",
+        "applicability": "Recommended",
+        "economicRationale": "Current traditional insurance provides comprehensive coverage with established risk transfer mechanisms.",
+        "volatilityAndCollateralNotes": "Premium rates may fluctuate annually based on loss history and market conditions; no collateral required from the insured.",
+        "operationalComplexity": "Low"
+      },
+      {
+        "structureName": "Increasing Existing Deductibles",
+        "applicability": "Recommended",
+        "economicRationale": "Reduces premium costs by shifting more risk to the client, potentially increasing retention but lowering overall cost of insurance.",
+        "volatilityAndCollateralNotes": "Increased financial burden on insured in case of claims; no collateral required from the insured.",
+        "operationalComplexity": "Low"
+      },
+      {
+        "structureName": "Self-Insurance Without a Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "High risk without adequate financial reserves to cover potential large losses, leading to significant volatility and liquidity risks.",
+        "volatilityAndCollateralNotes": "Requires substantial collateral or reserve funds; no external reinsurance mechanism for catastrophic events.",
+        "operationalComplexity": "High"
+      },
+      {
+        "structureName": "Joining an Existing Group Captive",
+        "applicability": "Recommended",
+        "economicRationale": "Shares risk with other similar businesses, potentially reducing costs and providing access to reinsurance at favorable rates.",
+        "volatilityAndCollateralNotes": "Requires collateral or reserve contributions; group dynamics can affect individual member's financial stability.",
+        "operationalComplexity": "Medium"
+      },
+      {
+        "structureName": "Forming a New Group Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "High initial setup costs and operational complexities, with uncertain risk-sharing benefits until the group stabilizes.",
+        "volatilityAndCollateralNotes": "Significant collateral or reserve requirements; requires detailed actuarial studies to establish proper funding levels.",
+        "operationalComplexity": "High"
+      },
+      {
+        "structureName": "Establishing a Single-Parent Captive",
+        "applicability": "NotRecommended",
+        "economicRationale": "Requires substantial capital and expertise for management, with limited risk diversification benefits compared to traditional insurance.",
+        "volatilityAndCollateralNotes": "High collateral or reserve requirements; complex regulatory compliance issues.",
+        "operationalComplexity": "High"
+      },
+      {
+        "structureName": "Partial Captive Retention Combined with Traditional Insurance",
+        "applicability": "Recommended",
+        "economicRationale": "Combines the benefits of risk retention for predictable losses and traditional insurance for catastrophic events, balancing cost and coverage.",
+        "volatilityAndCollateralNotes": "Requires collateral or reserve funds for retained layers; reinsurance agreements needed for excess layers.",
+        "operationalComplexity": "Medium"
+      }
+    ],
+    "candidateRetentionLayers": [
+      {
+        "lineOfBusiness": "Commercial General Liability",
+        "layerDescription": "Working Layer: Retain up to $50,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $10 million.",
+        "attachmentPoint": 50000,
+        "layerLimit": 10000000,
+        "aggregateProtectionNote": "Aggregate limit of $10,000,000 applies to working layer; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Commercial Automobile",
+        "layerDescription": "Working Layer: Retain up to $10,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $5 million.",
+        "attachmentPoint": 10000,
+        "layerLimit": 5000000,
+        "aggregateProtectionNote": "No aggregate limit specified in policy; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Contractors Equipment",
+        "layerDescription": "Working Layer: Retain up to $25,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $18.2 million.",
+        "attachmentPoint": 25000,
+        "layerLimit": 18200000,
+        "aggregateProtectionNote": "Aggregate limit of $18,200,000 applies to working layer; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Commercial Property",
+        "layerDescription": "Working Layer: Retain up to $25,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $14.5 million.",
+        "attachmentPoint": 25000,
+        "layerLimit": 14500000,
+        "aggregateProtectionNote": "Aggregate limit of $14,500,000 applies to working layer; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Excess Liability",
+        "layerDescription": "Working Layer: Retain up to $10 million (underlying insurance); Excess/Catastrophic Layer: Traditional insurance for amounts over $25 million.",
+        "attachmentPoint": 10000000,
+        "layerLimit": 25000000,
+        "aggregateProtectionNote": "No aggregate limit specified in policy; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Cyber Liability",
+        "layerDescription": "Working Layer: Retain up to $10,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $5 million.",
+        "attachmentPoint": 10000,
+        "layerLimit": 5000000,
+        "aggregateProtectionNote": "No aggregate limit specified in policy; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      },
+      {
+        "lineOfBusiness": "Directors and Officers Liability",
+        "layerDescription": "Working Layer: Retain up to $10,000 per occurrence; Excess/Catastrophic Layer: Traditional insurance for amounts over $5 million.",
+        "attachmentPoint": 10000,
+        "layerLimit": 5000000,
+        "aggregateProtectionNote": "No aggregate limit specified in policy; excess coverage provides additional protection beyond this threshold.",
+        "retentionSuitabilityNote": "Suitable for predictable losses with low volatility."
+      }
+    ]
+  },
+  "leadData": {
+    "overallRecommendation": "PARTIAL",
+    "executiveSummary": "The analysis of the provided data suggests a balanced approach to risk management, combining traditional insurance and partial captive retention. This strategy leverages the stability and comprehensive coverage offered by traditional insurance while allowing for cost savings through retained layers in predictable loss scenarios.",
+    "structureComparisonNotes": "Traditional insurance offers broad protection but at higher costs due to premium fluctuations based on market conditions. Increasing deductibles reduces premiums but increases financial risk. Joining an existing group captive can provide shared risk and favorable reinsurance rates, while forming a new group or single-parent captive involves high initial setup costs and operational complexities.",
+    "verifiedHistoricalFacts": [
+      "The company has experienced consistent growth in revenue, payroll, employees, vehicles, equipment TIV, and property TIV over the past years.",
+      "There have been 330 claims reported with a total paid of $2.9 million and an average severity of approximately $12,479 per claim.",
+      "The historical loss ratio is 0.7528 (including LAE) or 0.6584 excluding LAE, indicating moderate but manageable losses relative to premiums."
+    ],
+    "deterministicCalculationsCited": [
+      "Total paid claims: $2,932,967.52",
+      "Total reserve: $767,156.78",
+      "Average severity of claims: $12,479.48 per claim"
+    ],
+    "aiInterpretations": [
+      "The data indicates a stable and growing business with moderate historical loss ratios.",
+      "There is potential for cost savings through partial captive retention in lines like Commercial General Liability and Commercial Automobile where losses are predictable."
+    ],
+    "unverifiedEstimatesAndLimitations": [
+      "Assumptions about future premium rates and loss trends may not accurately reflect actual outcomes due to market volatility.",
+      "The analysis does not account for potential changes in business operations or external factors that could impact risk profiles."
+    ],
+    "assumptionsRequiringActuarialReview": [
+      "Loss trend assumptions used in the deterministic calculations should be reviewed by an actuary to ensure accuracy and appropriateness given current economic conditions.",
+      "Premium rate projections need validation against actual market data for each line of business."
+    ],
+    "keyAssumptions": [
+      "Historical loss ratios are expected to remain stable or improve slightly over the next few years.",
+      "The company will continue its growth trajectory with similar risk profiles in terms of revenue, payroll, and employee count."
+    ],
+    "unresolvedIssues": [],
+    "recommendedNextSteps": [
+      "Conduct a detailed actuarial review of historical loss data and premium trends to refine future projections.",
+      "Evaluate the feasibility of joining an existing group captive or establishing partial retention layers for certain lines of business.",
+      "Review current policy terms and conditions, especially regarding exclusions and coverage limits, with legal counsel."
+    ],
+    "riskLayerAssessments": [
+      {
+        "lineOfBusiness": "Commercial General Liability",
+        "existingArrangementSummary": "Traditional insurance with moderate loss ratios but high premiums due to market rates.",
+        "historicalClaimsSummary": "37 claims in 2019, increasing to 80 by 2024; average severity of $16,006 per claim.",
+        "exposureContext": "High exposure to liability risks with significant potential for large losses.",
+        "proposedLayerDescription": "Retain up to $50,000 per occurrence and traditional insurance above $10 million.",
+        "attachmentPoint": 50000,
+        "layerLimit": 10000000,
+        "aggregateCapNote": "Aggregate limit of $10 million applies to working layer; excess coverage beyond this threshold.",
+        "risksRemainingTraditional": "High risk retention for catastrophic events but lower premiums due to partial self-insurance.",
+        "volatilityAndCatastrophicRisks": "Moderate volatility in retained layers with potential for large losses managed through traditional insurance above $10 million.",
+        "reinsuranceRequirements": "Reinsurance agreements needed for excess layers beyond the working layer limit.",
+        "credibilityLimitations": "Loss history is credible and sufficient to support partial retention, but detailed actuarial review recommended.",
+        "suitabilityCategory": "SUITABLE",
+        "recommendedStructureHint": "Joining an existing group captive could further reduce costs while maintaining adequate coverage for catastrophic events.",
+        "rationale": "Balances cost savings with comprehensive protection against large losses through traditional insurance above the retention limit.",
+        "keyRisks": "Potential volatility in retained layers; need for robust reinsurance agreements to manage excess risk exposure.",
+        "missingDataFlags": "None",
+        "confidence": 85
+      },
+      {
+        "lineOfBusiness": "Commercial Automobile",
+        "existingArrangementSummary": "Traditional insurance with moderate loss ratios but high premiums due to market rates.",
+        "historicalClaimsSummary": "37 claims in 2019, increasing to 45 by 2021; average severity of $7,539 per claim.",
+        "exposureContext": "Moderate exposure to liability risks with potential for large losses but generally lower than Commercial General Liability.",
+        "proposedLayerDescription": "Retain up to $10,000 per occurrence and traditional insurance above $5 million.",
+        "attachmentPoint": 10000,
+        "layerLimit": 5000000,
+        "aggregateCapNote": "No aggregate limit specified in policy; excess coverage provides additional protection beyond this threshold.",
+        "risksRemainingTraditional": "Moderate risk retention for catastrophic events but lower premiums due to partial self-insurance.",
+        "volatilityAndCatastrophicRisks": "Low volatility in retained layers with potential for large losses managed through traditional insurance above $5 million.",
+        "reinsuranceRequirements": "Reinsurance agreements needed for excess layers beyond the working layer limit.",
+        "credibilityLimitations": "Loss history is credible and sufficient to support partial retention, but detailed actuarial review recommended.",
+        "suitabilityCategory": "SUITABLE",
+        "recommendedStructureHint": "Joining an existing group captive could further reduce costs while maintaining adequate coverage for catastrophic events.",
+        "rationale": "Balances cost savings with comprehensive protection against large losses through traditional insurance above the retention limit.",
+        "keyRisks": "Potential volatility in retained layers; need for robust reinsurance agreements to manage excess risk exposure.",
+        "missingDataFlags": "None",
+        "confidence": 80
+      }
+    ]
+  },
+  "independentReviewData": null
+}

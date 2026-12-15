@@ -1,0 +1,337 @@
+Claim #,Policy Year,Loss Date,Report Date,Line of Business,Status,Paid Loss,Outstanding Reserve,LAE,Recoveries,Total Incurred,Deductible,Description
+PR-2019-CGL-0001,2019,2019-11-17,2019-12-07,Commercial General Liability,Closed,1874.84,0.00,440.78,0.00,2315.62,10000.00,Traffic control lane closure third-party vehicle damage
+PR-2019-CGL-0002,2019,2020-07-07,2020-07-09,Commercial General Liability,Closed,14685.76,0.00,1963.26,0.00,16649.02,10000.00,Subcontractor concrete washout runoff complaint
+PR-2019-CGL-0003,2019,2020-01-03,2020-01-08,Commercial General Liability,Closed,5284.55,0.00,1191.09,0.00,6475.64,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2019-CGL-0004,2019,2020-09-04,2020-09-17,Commercial General Liability,Closed,6350.64,0.00,846.17,0.00,7196.81,10000.00,Retaining wall settlement claim post-completion
+PR-2019-CGL-0005,2019,2020-01-04,2020-02-15,Commercial General Liability,Closed,2751.23,0.00,455.03,0.00,3206.26,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2019-CGL-0006,2019,2020-01-11,2020-02-25,Auto - Fleet,Closed,19560.22,0.00,4019.72,0.00,23579.94,10000.00,Vibration damage allegation from adjacent commercial building
+PR-2019-CGL-0007,2019,2020-03-28,2020-05-07,Commercial General Liability,Closed,4153.48,0.00,843.17,0.00,4996.65,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2019-CGL-0008,2019,2019-10-04,2019-11-06,Commercial General Liability,Closed,3301.19,0.00,655.68,0.00,3956.87,10000.00,Traffic control lane closure third-party vehicle damage
+PR-2019-CGL-0009,2019,2020-07-27,2020-08-12,Commercial General Liability,Closed,4568.39,0.00,899.75,0.00,5468.14,10000.00,Retaining wall settlement claim post-completion
+PR-2019-AUT-0010,2019,2020-08-13,2020-08-27,Commercial Property,Closed,2023.65,0.00,154.81,0.00,2178.46,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2019-AUT-0011,2019,2019-12-20,2019-12-26,Commercial Property,Closed,2382.42,0.00,184.24,0.00,2566.66,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2019-AUT-0012,2019,2020-05-10,2020-05-14,Commercial Automobile,Closed,5647.46,0.00,378.99,0.00,6026.45,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2019-AUT-0013,2019,2020-09-09,2020-09-17,Commercial Automobile,Closed,2710.99,0.00,363.14,0.00,3074.13,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2019-AUT-0014,2019,2020-02-19,2020-03-08,Commercial Automobile,Closed,6432.12,0.00,430.39,0.00,6862.51,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2019-AUT-0015,2019,2020-09-04,2020-09-23,Commercial Automobile,Closed,1762.90,0.00,198.71,464.42,1497.19,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2019-AUT-0016,2019,2020-08-18,2020-09-08,Commercial Automobile,Closed,1532.10,0.00,165.69,0.00,1697.79,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2019-AUT-0017,2019,2020-03-09,2020-03-20,Commercial Automobile,Closed,5925.36,0.00,383.77,0.00,6309.13,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2019-AUT-0018,2019,2020-01-31,2020-02-05,Commercial Automobile,Closed,2534.01,0.00,130.23,678.85,1985.39,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2019-AUT-0019,2019,2019-12-04,2019-12-13,Commercial Automobile,Closed,4411.09,0.00,257.87,0.00,4668.96,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2019-AUT-0020,2019,2020-04-05,2020-04-26,Commercial Automobile,Closed,6906.72,0.00,384.39,0.00,7291.11,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2019-AUT-0021,2019,2020-08-22,2020-09-01,Commercial Automobile,Closed,5188.00,0.00,387.39,0.00,5575.39,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2019-AUT-0022,2019,2020-04-05,2020-04-25,Commercial Automobile,Closed,959.32,0.00,127.47,0.00,1086.79,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2019-AUT-0023,2019,2020-01-13,2020-01-22,Commercial Automobile,Closed,6653.20,0.00,767.83,0.00,7421.03,5000.00,Service truck intersection collision in Burnaby
+PR-2019-AUT-0024,2019,2020-02-29,2020-03-07,Commercial Automobile,Closed,5212.00,0.00,694.87,0.00,5906.87,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2019-AUT-0025,2019,2020-09-30,2020-10-13,Commercial Automobile,Closed,1506.75,0.00,125.02,0.00,1631.77,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2019-AUT-0026,2019,2019-10-29,2019-11-01,Commercial Automobile,Closed,1381.79,0.00,103.48,0.00,1485.27,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2019-AUT-0027,2019,2020-02-24,2020-02-25,Commercial Automobile,Closed,3538.53,0.00,213.74,639.25,3113.02,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2019-AUT-0028,2019,2019-11-17,2019-11-21,Commercial Automobile,Closed,1655.49,0.00,152.05,314.27,1493.27,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2019-AUT-0029,2019,2020-03-22,2020-03-28,Motor Vehicle,Closed,6743.73,0.00,610.41,0.00,7354.14,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2019-CEQ-0030,2019,2019-11-07,2019-11-26,Contractors Equipment,Closed,10805.16,0.00,1353.34,913.27,11245.23,10000.00,Skid-steer loader rollover on wet embankment
+PR-2019-CEQ-0031,2019,2020-09-05,2020-09-22,Contractors Equipment,Closed,3972.21,0.00,541.47,0.00,4513.68,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2019-CEQ-0032,2019,2019-12-02,2019-12-12,Contractors Equipment,Closed,5490.40,0.00,701.32,0.00,6191.72,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2019-CEQ-0033,2019,2020-09-28,2020-10-06,Contractors Equipment,Closed,8045.03,0.00,1106.12,0.00,9151.15,10000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2019-CEQ-0034,2019,2020-04-16,2020-05-05,Contractors Equipment,Closed,4605.20,0.00,442.06,658.93,4388.33,10000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2019-CEQ-0035,2019,2020-05-21,2020-06-01,Contractors Equipment,Closed,1690.28,0.00,141.56,0.00,1831.84,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2019-PRP-0036,2019,2020-09-30,2020-10-12,Commercial Property,Closed,11522.70,0.00,1435.51,0.00,12958.21,15000.00,Yard perimeter gate impact and security fence damage
+PR-2019-PRP-0037,2019,2019-12-02,2019-12-15,Commercial Property,Closed,2481.35,0.00,285.06,0.00,2766.41,15000.00,Electrical panel arc fault in equipment welding bay
+PR-2020-CGL-0038,2020,2021-08-19,2021-08-23,Commercial General Liability,Closed,118500.00,0.00,19200.00,0.00,137700.00,10000.00,Municipal 600mm water main rupture during trenching in Coquitlam — third-party commercial flooding
+PR-2020-CGL-0039,2020,2020-11-03,2020-11-28,Commercial General Liability,Closed,3261.29,0.00,446.00,0.00,3707.29,10000.00,Subcontractor concrete washout runoff complaint
+PR-2020-CGL-0040,2020,2021-09-26,2021-10-04,Commercial General Liability,Closed,8421.68,0.00,1516.24,0.00,9937.92,10000.00,Retaining wall settlement claim post-completion
+PR-2020-CGL-0041,2020,2021-09-10,2021-10-18,Commercial General Liability,Closed,5629.18,0.00,1011.10,0.00,6640.28,10000.00,Retaining wall settlement claim post-completion
+PR-2020-CGL-0042,2020,2021-06-08,2021-07-03,Commercial General Liability,Closed,9555.74,0.00,1371.54,0.00,10927.28,10000.00,Retaining wall settlement claim post-completion
+PR-2020-CGL-0043,2020,2020-10-02,2020-10-21,Commercial General Liability,Closed,9266.61,0.00,2155.70,0.00,11422.31,10000.00,Vibration damage allegation from adjacent commercial building
+PR-2020-CGL-0044,2020,2021-03-17,2021-04-17,Commercial General Liability,Closed,2464.16,0.00,307.71,0.00,2771.87,10000.00,Subcontractor concrete washout runoff complaint
+PR-2020-CGL-0045,2020,2021-03-17,2021-04-02,Commercial General Liability,Closed,10547.58,0.00,1604.15,0.00,12151.73,10000.00,Subcontractor concrete washout runoff complaint
+PR-2020-CGL-0046,2020,2021-06-16,2021-06-21,Commercial General Liability,Closed,4037.09,0.00,570.24,0.00,4607.33,10000.00,Traffic control lane closure third-party vehicle damage
+PR-2020-CGL-0047,2020,2021-08-10,2021-08-30,Commercial General Liability,Closed,3895.28,0.00,852.66,0.00,4747.94,10000.00,Subcontractor concrete washout runoff complaint
+PR-2020-AUT-0048,2020,2021-05-28,2021-05-31,Commercial Automobile,Closed,950.00,0.00,131.96,0.00,1081.96,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2020-AUT-0049,2020,2020-12-16,2021-01-06,Commercial Automobile,Closed,3708.02,0.00,376.45,0.00,4084.47,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2020-AUT-0050,2020,2020-11-07,2020-11-26,Commercial Automobile,Closed,4097.87,0.00,567.00,0.00,4664.87,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2020-AUT-0051,2020,2021-02-19,2021-02-26,Commercial Automobile,Closed,2470.58,0.00,339.29,0.00,2809.87,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2020-AUT-0052,2020,2020-12-26,2021-01-03,Commercial Automobile,Closed,3518.63,0.00,425.74,0.00,3944.37,5000.00,Service truck intersection collision in Burnaby
+PR-2020-AUT-0053,2020,2021-05-02,2021-05-13,Commercial Automobile,Closed,950.00,0.00,89.39,0.00,1039.39,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2020-AUT-0054,2020,2021-01-14,2021-01-27,Commercial Automobile,Closed,4434.22,0.00,455.33,0.00,4889.55,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2020-AUT-0055,2020,2020-11-05,2020-11-16,Commercial Automobile,Closed,5041.33,0.00,641.55,0.00,5682.88,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2020-AUT-0056,2020,2021-08-16,2021-08-27,Commercial Automobile,Closed,3666.42,0.00,378.64,466.00,3579.06,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2020-AUT-0057,2020,2021-06-10,2021-06-13,Commercial Automobile,Closed,1688.33,0.00,130.45,0.00,1818.78,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2020-AUT-0058,2020,2020-12-24,2021-01-04,Commercial Automobile,Closed,6283.43,0.00,754.96,0.00,7038.39,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2020-AUT-0059,2020,2021-07-16,2021-07-26,Commercial Automobile,Closed,4095.79,0.00,552.13,0.00,4647.92,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2020-AUT-0060,2020,2021-08-15,2021-08-20,Commercial Automobile,Closed,3273.42,0.00,366.10,0.00,3639.52,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2020-AUT-0061,2020,2020-12-30,2021-01-20,Commercial Automobile,Closed,1500.49,0.00,168.32,202.49,1466.32,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2020-AUT-0062,2020,2021-05-05,2021-05-14,CGL,Closed,3588.34,0.00,449.80,0.00,4038.14,5000.00,Service truck intersection collision in Burnaby
+PR-2020-AUT-0063,2020,2021-09-02,2021-09-23,Commercial Automobile,Closed,1307.97,0.00,78.44,369.79,1016.62,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2020-AUT-0064,2020,2020-11-06,2020-11-27,Commercial Automobile,Closed,2189.95,0.00,138.17,0.00,2328.12,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2020-AUT-0065,2020,2021-08-09,2021-08-22,Commercial Automobile,Closed,1598.02,0.00,203.92,0.00,1801.94,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2020-AUT-0066,2020,2020-11-23,2020-12-10,Commercial Automobile,Closed,2684.67,0.00,199.73,0.00,2884.40,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2020-AUT-0067,2020,2021-05-08,2021-05-21,Commercial Automobile,Closed,5649.37,0.00,661.97,0.00,6311.34,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2020-AUT-0068,2020,2021-03-11,2021-03-23,Commercial Automobile,Closed,2434.16,0.00,125.18,0.00,2559.34,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2020-AUT-0069,2020,2021-06-24,2021-07-01,Commercial Automobile,Closed,1361.94,0.00,187.41,0.00,1549.35,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2020-CEQ-0070,2020,2021-08-23,2021-09-04,Contractors Equipment,Closed,2635.77,0.00,299.52,0.00,2935.29,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2020-CEQ-0071,2020,2020-11-29,2020-12-16,Contractors Equipment,Closed,4106.69,0.00,327.19,1130.70,3303.18,10000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2020-CEQ-0072,2020,2021-06-28,2021-07-16,Contractors Equipment,Closed,2776.40,0.00,305.90,0.00,3082.30,10000.00,Mobile crane boom contact with overhead gantry
+PR-2020-CEQ-0073,2020,2021-08-05,2021-08-13,Contractors Equipment,Closed,2864.28,0.00,222.10,0.00,3086.38,10000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2020-CEQ-0074,2020,2021-07-24,2021-08-02,Contractors Equipment,Closed,11168.64,0.00,1347.00,1904.50,10611.14,10000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2020-CEQ-0075,2020,2021-08-06,2021-08-11,Contractors Equipment,Closed,17222.51,0.00,1667.87,0.00,18890.38,10000.00,Skid-steer loader rollover on wet embankment
+PR-2020-CEQ-0076,2020,2020-10-31,2020-11-01,Contractors Equipment,Closed,6089.16,0.00,810.41,833.54,6066.03,10000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2020-PRP-0077,2020,2021-05-07,2021-05-15,Commercial Property,Closed,4890.77,0.00,449.74,0.00,5340.51,15000.00,Electrical panel arc fault in equipment welding bay
+PR-2020-PRP-0078,2020,2020-12-17,2021-01-01,Commercial Property,Closed,9712.57,0.00,1004.13,0.00,10716.70,15000.00,Electrical panel arc fault in equipment welding bay
+PR-2020-DO-0079,2020,2020-12-31,2021-01-02,Directors and Officers Liability,Closed,28800.24,0.00,20132.53,0.00,48932.77,25000.00,Regulatory governance inquiry defense costs (BC employment/safety)
+PR-2021-CGL-0080,2021,2022-04-06,2022-04-17,Commercial General Liability,Closed,2387.63,0.00,412.35,0.00,2799.98,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2021-CGL-0081,2021,2022-01-25,2022-02-23,Commercial General Liability,Closed,5716.08,0.00,1200.76,0.00,6916.84,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2021-CGL-0082,2021,2022-03-23,2022-04-14,Commercial General Liability,Closed,4333.95,0.00,792.35,0.00,5126.30,10000.00,Subcontractor concrete washout runoff complaint
+PR-2021-CGL-0083,2021,2021-12-09,2021-12-23,Commercial General Liability,Closed,2208.65,0.00,266.20,0.00,2474.85,10000.00,Retaining wall settlement claim post-completion
+PR-2021-CGL-0084,2021,2022-08-18,2022-08-27,Commercial General Liability,Closed,10020.28,0.00,1675.40,0.00,11695.68,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2021-CGL-0085,2021,2022-08-09,2022-09-21,Commercial General Liability,Closed,1035.79,0.00,140.18,0.00,1175.97,10000.00,Subcontractor concrete washout runoff complaint
+PR-2021-CGL-0086,2021,2022-02-26,2022-03-05,Commercial General Liability,Closed,2511.36,0.00,391.45,0.00,2902.81,10000.00,Water main valve failure flooding adjacent basement
+PR-2021-CGL-0087,2021,2021-11-05,2021-12-06,Commercial General Liability,Closed,3644.71,0.00,872.13,0.00,4516.84,10000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2021-CGL-0088,2021,2022-04-28,2022-05-09,Commercial General Liability,Closed,5721.97,0.00,843.99,0.00,6565.96,10000.00,Water main valve failure flooding adjacent basement
+PR-2021-CGL-0089,2021,2022-07-27,2022-09-04,Commercial General Liability,Closed,4779.73,0.00,641.66,0.00,5421.39,10000.00,Subcontractor concrete washout runoff complaint
+PR-2021-CGL-0090,2021,2022-06-11,2022-07-15,Commercial General Liability,Closed,10001.92,0.00,1960.59,0.00,11962.51,10000.00,Vibration damage allegation from adjacent commercial building
+PR-2021-AUT-0091,2021,2021-11-28,2021-12-08,Commercial Automobile,Closed,1586.69,0.00,201.55,0.00,1788.24,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2021-AUT-0092,2021,2022-05-29,2022-06-10,Commercial Automobile,Closed,7429.15,0.00,736.88,1818.81,6347.22,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2021-AUT-0093,2021,2022-07-11,2022-07-22,Commercial Automobile,Closed,1833.23,0.00,115.14,0.00,1948.37,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2021-AUT-0094,2021,2021-11-21,2021-12-09,Commercial Automobile,Closed,1429.94,0.00,190.27,0.00,1620.21,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2021-AUT-0095,2021,2022-02-20,2022-03-04,Gen Liab,Closed,4332.68,0.00,396.95,0.00,4729.63,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2021-AUT-0096,2021,2021-12-02,2021-12-04,Commercial Automobile,Closed,2437.54,0.00,204.98,0.00,2642.52,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2021-AUT-0097,2021,2022-05-16,2022-05-19,Commercial Automobile,Closed,3149.47,0.00,174.54,0.00,3324.01,5000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2021-AUT-0098,2021,2022-02-11,2022-02-27,Commercial Automobile,Closed,950.00,0.00,54.68,0.00,1004.68,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2021-AUT-0099,2021,2022-04-10,2022-04-30,Commercial Automobile,Closed,3507.01,0.00,308.86,317.87,3498.00,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2021-AUT-0100,2021,2022-03-18,2022-03-28,Commercial Automobile,Closed,2921.01,0.00,227.28,875.05,2273.24,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2021-AUT-0101,2021,2022-05-27,2022-06-13,Commercial Automobile,Closed,9614.31,0.00,684.21,0.00,10298.52,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2021-AUT-0102,2021,2021-12-21,2022-01-05,Commercial Automobile,Closed,3573.70,0.00,379.02,0.00,3952.72,5000.00,Service truck intersection collision in Burnaby
+PR-2021-AUT-0103,2021,2022-05-24,2022-06-14,Commercial Automobile,Closed,4767.23,0.00,395.44,0.00,5162.67,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2021-AUT-0104,2021,2021-12-18,2022-01-02,Commercial Automobile,Open,1288.69,1932.88,410.80,0.00,3632.37,5000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2021-AUT-0105,2021,2022-03-30,2022-04-16,Commercial Automobile,Closed,17667.84,0.00,1937.57,2423.53,17181.88,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2021-AUT-0106,2021,2022-09-19,2022-10-03,Commercial Automobile,Closed,997.21,0.00,89.77,0.00,1086.98,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2021-AUT-0107,2021,2021-10-28,2021-11-05,Commercial Automobile,Closed,8899.32,0.00,989.60,0.00,9888.92,5000.00,Lowboy trailer backing into municipal utility pole
+PR-2021-AUT-0108,2021,2022-06-20,2022-06-24,Commercial Automobile,Closed,1800.31,0.00,142.22,0.00,1942.53,5000.00,Service truck intersection collision in Burnaby
+PR-2021-AUT-0109,2021,2022-07-21,2022-08-10,Commercial Automobile,Closed,2406.95,0.00,299.83,397.11,2309.67,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2021-AUT-0110,2021,2022-03-23,2022-03-25,Commercial Automobile,Closed,1296.42,0.00,142.05,0.00,1438.47,5000.00,Service truck intersection collision in Burnaby
+PR-2021-AUT-0111,2021,2022-01-07,2022-01-08,Commercial Automobile,Closed,8015.32,0.00,529.44,0.00,8544.76,5000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2021-AUT-0112,2021,2022-09-13,2022-10-03,Commercial Automobile,Closed,1078.61,0.00,141.14,0.00,1219.75,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2021-AUT-0113,2021,2022-08-05,2022-08-12,Commercial Automobile,Closed,950.00,0.00,109.25,0.00,1059.25,5000.00,Flatbed load shift damaging third-party guardrail
+PR-2021-AUT-0114,2021,2021-12-09,2021-12-18,Commercial Automobile,Closed,2185.56,0.00,213.65,0.00,2399.21,5000.00,Gravel truck windshield and hood impact from road debris
+PR-2021-CEQ-0115,2021,2022-05-26,2022-05-31,Contractors Equipment,Closed,142000.00,0.00,8500.00,22000.00,128500.00,10000.00,Articulated rock truck rollover on Sea-to-Sky quarry haul road (salvage recovered)
+PR-2021-CEQ-0116,2021,2021-10-24,2021-11-13,Contractors Equipment,Closed,4167.22,0.00,447.30,0.00,4614.52,10000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2021-CEQ-0117,2021,2022-09-12,2022-09-15,Contractors Equipment,Closed,11198.72,0.00,1258.63,0.00,12457.35,10000.00,Skid-steer loader rollover on wet embankment
+PR-2021-CEQ-0118,2021,2022-01-22,2022-02-11,Contractors Equipment,Closed,2016.63,0.00,151.68,0.00,2168.31,10000.00,Mobile crane boom contact with overhead gantry
+PR-2021-CEQ-0119,2021,2021-10-05,2021-10-19,Contractors Equipment,Closed,4160.66,0.00,520.30,1091.36,3589.60,10000.00,Skid-steer loader rollover on wet embankment
+PR-2021-CEQ-0120,2021,2022-09-20,2022-09-22,Contractors Equipment,Closed,8556.58,0.00,724.79,0.00,9281.37,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2021-CEQ-0121,2021,2021-12-17,2021-12-30,Contractors Equipment,Closed,2599.50,0.00,272.90,0.00,2872.40,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2021-PRP-0122,2021,2022-02-02,2022-02-17,Commercial Property,Closed,4003.26,0.00,473.47,0.00,4476.73,25000.00,Yard perimeter gate impact and security fence damage
+PR-2021-PRP-0123,2021,2022-02-05,2022-02-10,Commercial Property,Closed,2130.44,0.00,219.50,0.00,2349.94,25000.00,Frozen pipe burst in maintenance bay washroom
+PR-2021-CYB-0124,2021,2021-11-04,2021-11-14,Cyber Liability,Closed,37123.00,0.00,9641.72,0.00,46764.72,10000.00,Ransomware containment and forensic investigation on file server
+PR-2022-CGL-0125,2022,2023-05-12,2023-06-17,Commercial General Liability,Open,165000.00,145000.00,52000.00,0.00,362000.00,25000.00,Shoring wall movement causing structural cracking at neighbouring retail plaza in Burnaby
+PR-2022-CGL-0126,2022,2023-06-03,2023-06-22,Commercial General Liability,Closed,5108.40,0.00,739.89,0.00,5848.29,25000.00,Water main valve failure flooding adjacent basement
+PR-2022-CGL-0127,2022,2023-04-29,2023-05-21,Commercial General Liability,Closed,8454.17,0.00,1780.00,0.00,10234.17,25000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2022-CGL-0128,2022,2023-01-23,2023-02-17,Commercial General Liability,Open,964.16,2240.28,548.08,0.00,3752.52,25000.00,Subcontractor concrete washout runoff complaint
+PR-2022-CGL-0129,2022,2023-06-30,2023-08-04,Commercial General Liability,Closed,6892.98,0.00,1044.32,0.00,7937.30,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2022-CGL-0130,2022,2023-05-26,2023-06-26,Commercial General Liability,Closed,11323.46,0.00,2646.20,0.00,13969.66,25000.00,Retaining wall settlement claim post-completion
+PR-2022-CGL-0131,2022,2023-05-16,2023-06-19,Commercial General Liability,Closed,1745.60,0.00,290.63,0.00,2036.23,25000.00,Traffic control lane closure third-party vehicle damage
+PR-2022-CGL-0132,2022,2023-01-01,2023-02-15,Commercial General Liability,Closed,3677.50,0.00,711.60,0.00,4389.10,25000.00,Vibration damage allegation from adjacent commercial building
+PR-2022-CGL-0133,2022,2022-12-29,2023-02-10,Inland Marine / Equip,Closed,7476.23,0.00,1130.03,0.00,8606.26,25000.00,Retaining wall settlement claim post-completion
+PR-2022-CGL-0134,2022,2023-03-06,2023-03-12,Commercial General Liability,Closed,1003.52,0.00,157.91,0.00,1161.43,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2022-CGL-0135,2022,2023-05-25,2023-06-12,Commercial General Liability,Closed,5526.36,0.00,1130.83,0.00,6657.19,25000.00,Water main valve failure flooding adjacent basement
+PR-2022-CGL-0136,2022,2023-09-08,2023-09-25,Commercial General Liability,Closed,4626.26,0.00,968.38,0.00,5594.64,25000.00,Water main valve failure flooding adjacent basement
+PR-2022-CGL-0137,2022,2023-09-19,2023-10-07,Commercial General Liability,Closed,9118.30,0.00,2075.06,0.00,11193.36,25000.00,Vibration damage allegation from adjacent commercial building
+PR-2022-CGL-0138,2022,2023-04-20,2023-04-29,Commercial General Liability,Open,452.37,1103.32,327.49,0.00,1883.18,25000.00,Water main valve failure flooding adjacent basement
+PR-2022-AUT-0139,2022,2023-06-08,2023-06-14,Commercial Automobile,Closed,310000.00,0.00,48000.00,0.00,358000.00,10000.00,Severe Hwy 1 multi-vehicle bodily injury collision involving loaded tandem dump truck
+PR-2022-AUT-0140,2022,2023-01-09,2023-01-28,Commercial Automobile,Closed,1061.10,0.00,135.65,0.00,1196.75,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2022-AUT-0141,2022,2023-09-26,2023-10-09,Commercial Automobile,Closed,3609.02,0.00,209.81,0.00,3818.83,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2022-AUT-0142,2022,2023-05-26,2023-06-15,Commercial Automobile,Closed,2350.05,0.00,146.55,205.53,2291.07,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2022-AUT-0143,2022,2022-11-17,2022-12-01,Commercial Automobile,Closed,3249.56,0.00,417.58,483.91,3183.23,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2022-AUT-0144,2022,2022-10-18,2022-10-29,Commercial Automobile,Closed,1758.80,0.00,95.66,427.69,1426.77,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2022-AUT-0145,2022,2022-12-20,2022-12-30,Commercial Automobile,Closed,2669.31,0.00,203.59,0.00,2872.90,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2022-AUT-0146,2022,2023-05-25,2023-06-04,Commercial Automobile,Closed,1829.34,0.00,220.29,0.00,2049.63,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2022-AUT-0147,2022,2023-07-17,2023-07-20,Commercial Automobile,Closed,6091.77,0.00,354.41,1079.70,5366.48,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2022-AUT-0148,2022,2023-06-13,2023-06-18,Commercial Automobile,Closed,950.00,0.00,57.84,0.00,1007.84,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0149,2022,2023-05-11,2023-05-25,Commercial Automobile,Closed,6150.77,0.00,629.18,0.00,6779.95,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0150,2022,2023-07-17,2023-07-19,Commercial Automobile,Closed,3063.45,0.00,190.33,0.00,3253.78,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2022-AUT-0151,2022,2023-06-20,2023-06-23,Commercial Automobile,Closed,1451.22,0.00,180.10,0.00,1631.32,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0152,2022,2023-06-01,2023-06-10,Commercial Automobile,Closed,3124.85,0.00,221.59,0.00,3346.44,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2022-AUT-0153,2022,2023-09-17,2023-09-24,Commercial Automobile,Closed,7762.71,0.00,928.70,0.00,8691.41,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2022-AUT-0154,2022,2023-09-04,2023-09-05,Commercial Automobile,Closed,1518.49,0.00,209.88,0.00,1728.37,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2022-AUT-0155,2022,2022-10-03,2022-10-12,Commercial Automobile,Closed,6004.68,0.00,755.69,0.00,6760.37,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2022-AUT-0156,2022,2023-05-01,2023-05-04,Commercial Automobile,Closed,5503.04,0.00,594.11,0.00,6097.15,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2022-AUT-0157,2022,2023-05-26,2023-06-16,Commercial Automobile,Closed,2656.26,0.00,318.58,0.00,2974.84,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0158,2022,2023-06-12,2023-06-13,Commercial Automobile,Closed,4353.46,0.00,520.46,0.00,4873.92,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2022-AUT-0159,2022,2023-01-27,2023-02-07,Commercial Automobile,Closed,11888.43,0.00,854.94,0.00,12743.37,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2022-AUT-0160,2022,2023-06-27,2023-07-01,Commercial Automobile,Closed,1474.25,0.00,177.70,0.00,1651.95,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0161,2022,2023-07-11,2023-07-17,Commercial Automobile,Open,2041.18,9662.94,769.12,0.00,12473.24,10000.00,Service truck intersection collision in Burnaby
+PR-2022-AUT-0162,2022,2022-10-28,2022-11-09,Commercial Automobile,Closed,3332.83,0.00,363.37,0.00,3696.20,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2022-AUT-0163,2022,2023-05-07,2023-05-10,Commercial Automobile,Closed,2500.39,0.00,165.37,0.00,2665.76,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2022-AUT-0164,2022,2023-03-04,2023-03-07,Commercial Automobile,Closed,3012.25,0.00,252.40,0.00,3264.65,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2022-AUT-0165,2022,2023-08-21,2023-09-07,Commercial Automobile,Closed,3221.30,0.00,327.44,0.00,3548.74,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2022-AUT-0166,2022,2022-11-13,2022-11-25,Commercial Automobile,Closed,3249.18,0.00,172.02,806.13,2615.07,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2022-AUT-0167,2022,2022-10-07,2022-10-12,Commercial Automobile,Open,860.70,3913.40,581.20,0.00,5355.30,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2022-CEQ-0168,2022,2023-09-17,2023-10-07,Contractors Equipment,Closed,215000.00,0.00,12000.00,35000.00,192000.00,10000.00,Hydraulic fire destroying 2021 CAT 336 excavator on Fraser Valley bridge project
+PR-2022-CEQ-0169,2022,2023-02-16,2023-03-02,Contractors Equipment,Closed,5856.66,0.00,657.91,0.00,6514.57,10000.00,Job-site overnight theft of plate compactors and laser levels
+PR-2022-CEQ-0170,2022,2022-11-20,2022-11-23,Contractors Equipment,Closed,5441.24,0.00,624.64,0.00,6065.88,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2022-CEQ-0171,2022,2023-07-03,2023-07-08,CGL - Completed Ops,Closed,32129.73,0.00,1905.12,0.00,34034.85,10000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2022-CEQ-0172,2022,2023-02-26,2023-03-09,Contractors Equipment,Closed,3476.10,0.00,384.81,0.00,3860.91,10000.00,Mobile crane boom contact with overhead gantry
+PR-2022-CEQ-0173,2022,2022-12-26,2022-12-31,Contractors Equipment,Closed,9866.60,0.00,632.61,0.00,10499.21,10000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2022-CEQ-0174,2022,2023-02-20,2023-03-04,Contractors Equipment,Closed,3814.49,0.00,354.73,0.00,4169.22,10000.00,Mobile crane boom contact with overhead gantry
+PR-2022-CEQ-0175,2022,2022-12-09,2022-12-14,Contractors Equipment,Closed,22674.57,0.00,3042.78,2278.97,23438.38,10000.00,Mobile crane boom contact with overhead gantry
+PR-2022-CEQ-0176,2022,2022-12-23,2022-12-29,Contractors Equipment,Closed,2838.56,0.00,257.32,744.53,2351.35,10000.00,Mobile crane boom contact with overhead gantry
+PR-2022-PRP-0177,2022,2022-10-11,2022-10-29,Commercial Property,Closed,4186.17,0.00,306.44,0.00,4492.61,25000.00,Heavy winter windstorm roof membrane tear at Surrey shop
+PR-2022-PRP-0178,2022,2023-04-18,2023-05-01,Commercial Property,Closed,5602.49,0.00,648.49,0.00,6250.98,25000.00,Yard perimeter gate impact and security fence damage
+PR-2022-PRP-0179,2022,2023-09-24,2023-10-04,Commercial Property,Closed,4470.75,0.00,265.11,0.00,4735.86,25000.00,Frozen pipe burst in maintenance bay washroom
+PR-2022-EXC-0180,2022,2023-08-22,2023-09-07,Excess Liability,Open,45000.00,115000.00,25000.00,0.00,185000.00,0.00,Precautionary excess BI attachment reserve on 2022 Hwy 1 multi-vehicle bodily injury litigation
+PR-2023-CGL-0181,2023,2024-09-16,2024-10-10,Commercial General Liability,Open,152.56,861.68,216.54,0.00,1230.78,25000.00,Traffic control lane closure third-party vehicle damage
+PR-2023-CGL-0182,2023,2023-10-02,2023-10-08,Commercial General Liability,Closed,5171.64,0.00,816.49,0.00,5988.13,25000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2023-CGL-0183,2023,2024-05-24,2024-06-22,Commercial General Liability,Closed,2559.11,0.00,495.72,0.00,3054.83,25000.00,Retaining wall settlement claim post-completion
+PR-2023-CGL-0184,2023,2024-02-07,2024-03-16,Commercial General Liability,Closed,2451.39,0.00,336.82,0.00,2788.21,25000.00,Water main valve failure flooding adjacent basement
+PR-2023-CGL-0185,2023,2024-06-22,2024-07-03,Commercial General Liability,Closed,3608.45,0.00,670.67,0.00,4279.12,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2023-CGL-0186,2023,2024-02-02,2024-03-05,Commercial General Liability,Closed,13654.43,0.00,2271.18,0.00,15925.61,25000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2023-CGL-0187,2023,2024-07-05,2024-08-19,Commercial General Liability,Open,759.65,2325.10,476.03,0.00,3560.78,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2023-CGL-0188,2023,2024-09-17,2024-10-23,Commercial General Liability,Closed,4510.36,0.00,845.26,0.00,5355.62,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2023-CGL-0189,2023,2024-09-29,2024-11-04,Commercial General Liability,Open,2790.70,2572.07,695.46,0.00,6058.23,25000.00,Retaining wall settlement claim post-completion
+PR-2023-CGL-0190,2023,2024-01-29,2024-02-17,Commercial General Liability,Open,946.97,1353.95,454.68,0.00,2755.60,25000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2023-CGL-0191,2023,2024-02-19,2024-03-12,Commercial General Liability,Closed,7460.62,0.00,1683.13,0.00,9143.75,25000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2023-AUT-0192,2023,2024-09-15,2024-10-05,Commercial Automobile,Closed,112000.00,0.00,16500.00,14000.00,114500.00,10000.00,Lowboy transport collision with overpass signage on Hwy 91
+PR-2023-AUT-0193,2023,2024-05-06,2024-05-22,Commercial Automobile,Closed,6089.08,0.00,345.80,0.00,6434.88,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2023-AUT-0194,2023,2024-02-29,2024-03-13,Commercial Automobile,Closed,15773.12,0.00,1654.00,0.00,17427.12,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2023-AUT-0195,2023,2023-12-27,2024-01-01,Commercial Automobile,Closed,950.00,0.00,94.13,0.00,1044.13,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2023-AUT-0196,2023,2023-10-22,2023-10-24,Commercial Automobile,Closed,3296.77,0.00,343.55,0.00,3640.32,10000.00,Service truck intersection collision in Burnaby
+PR-2023-AUT-0197,2023,2024-09-18,2024-10-07,Commercial Automobile,Closed,2921.51,0.00,253.31,0.00,3174.82,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2023-AUT-0198,2023,2023-10-28,2023-11-09,Commercial Automobile,Closed,5647.39,0.00,571.32,0.00,6218.71,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2023-AUT-0199,2023,2024-08-05,2024-08-11,Commercial Automobile,Closed,5098.31,0.00,290.68,0.00,5388.99,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2023-AUT-0200,2023,2024-05-31,2024-06-02,Commercial Automobile,Closed,1682.99,0.00,95.19,318.35,1459.83,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2023-AUT-0201,2023,2024-01-20,2024-02-01,Commercial Automobile,Closed,1160.25,0.00,80.35,0.00,1240.60,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2023-AUT-0202,2023,2024-02-18,2024-02-27,Commercial Automobile,Closed,3388.25,0.00,193.75,0.00,3582.00,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2023-AUT-0203,2023,2024-02-25,2024-03-13,Commercial Automobile,Closed,991.94,0.00,88.08,0.00,1080.02,10000.00,Service truck intersection collision in Burnaby
+PR-2023-AUT-0204,2023,2023-12-04,2023-12-17,Commercial Automobile,Closed,3784.65,0.00,216.63,0.00,4001.28,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2023-AUT-0205,2023,2024-09-23,2024-09-28,Commercial Automobile,Closed,13774.94,0.00,1631.61,0.00,15406.55,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2023-AUT-0206,2023,2024-02-01,2024-02-03,Commercial Automobile,Closed,1960.69,0.00,185.06,0.00,2145.75,10000.00,Service truck intersection collision in Burnaby
+PR-2023-AUT-0207,2023,2024-06-11,2024-06-20,Commercial Automobile,Open,1346.84,1839.16,178.03,0.00,3364.03,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2023-AUT-0208,2023,2024-03-16,2024-03-19,Commercial Automobile,Closed,2473.05,0.00,243.46,0.00,2716.51,10000.00,Service truck intersection collision in Burnaby
+PR-2023-AUT-0209,2023,2024-01-25,2024-02-14,Commercial Automobile,Closed,1786.89,0.00,100.83,0.00,1887.72,10000.00,Service truck intersection collision in Burnaby
+PR-2023-AUT-0210,2023,2023-11-08,2023-11-23,Commercial Automobile,Closed,950.00,0.00,112.40,0.00,1062.40,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2023-AUT-0211,2023,2024-03-28,2024-03-31,Commercial Automobile,Closed,4108.18,0.00,309.00,0.00,4417.18,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2023-AUT-0212,2023,2024-02-06,2024-02-13,Commercial Automobile,Closed,2417.54,0.00,283.29,0.00,2700.83,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2023-AUT-0213,2023,2023-12-10,2023-12-29,Commercial Automobile,Open,3208.20,3293.32,372.89,0.00,6874.41,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2023-AUT-0214,2023,2024-03-17,2024-03-30,Commercial Automobile,Open,1484.84,2328.76,379.16,0.00,4192.76,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2023-AUT-0215,2023,2023-11-11,2023-12-02,Commercial Automobile,Closed,4022.33,0.00,555.50,0.00,4577.83,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2023-AUT-0216,2023,2024-06-23,2024-07-10,Commercial Auto Liability,Closed,1674.99,0.00,129.27,0.00,1804.26,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2023-CEQ-0217,2023,2023-12-10,2023-12-23,Contractors Equipment,Closed,5115.89,0.00,262.46,1309.42,4068.93,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2023-CEQ-0218,2023,2023-11-16,2023-11-27,Contractors Equipment,Closed,6317.14,0.00,607.05,0.00,6924.19,25000.00,Skid-steer loader rollover on wet embankment
+PR-2023-CEQ-0219,2023,2024-09-27,2024-10-16,Contractors Equipment,Closed,12006.73,0.00,830.47,0.00,12837.20,25000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2023-CEQ-0220,2023,2024-09-23,2024-10-04,Contractors Equipment,Closed,5029.28,0.00,569.61,0.00,5598.89,25000.00,Skid-steer loader rollover on wet embankment
+PR-2023-CEQ-0221,2023,2024-08-07,2024-08-15,Contractors Equipment,Closed,1831.75,0.00,136.96,0.00,1968.71,25000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2023-CEQ-0222,2023,2023-12-26,2024-01-16,Contractors Equipment,Reopened,528.43,1154.75,168.17,0.00,1851.35,25000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2023-CEQ-0223,2023,2024-05-02,2024-05-05,Contractors Equipment,Closed,1526.66,0.00,81.22,0.00,1607.88,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2023-CEQ-0224,2023,2023-12-13,2023-12-19,Contractors Equipment,Closed,4697.43,0.00,332.02,0.00,5029.45,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2023-PRP-0225,2023,2024-04-02,2024-04-16,Commercial Property,Closed,3273.05,0.00,274.15,0.00,3547.20,25000.00,Heavy winter windstorm roof membrane tear at Surrey shop
+PR-2023-PRP-0226,2023,2024-04-02,2024-04-11,Commercial Property,Closed,8618.23,0.00,854.82,0.00,9473.05,25000.00,Heavy winter windstorm roof membrane tear at Surrey shop
+PR-2023-CYB-0227,2023,2024-03-05,2024-03-16,Cyber Liability,Closed,37445.05,0.00,12621.51,0.00,50066.56,25000.00,Compromised subcontractor portal credentials & privacy notification
+PR-2024-CGL-0228,2024,2024-11-13,2024-11-14,Commercial General Liability,Open,72000.00,138000.00,31000.00,0.00,241000.00,50000.00,High-pressure natural gas distribution line strike during utility excavation in Delta
+PR-2024-CGL-0229,2024,2025-02-27,2025-03-20,Commercial General Liability,Closed,11141.56,0.00,1558.62,0.00,12700.18,50000.00,Water main valve failure flooding adjacent basement
+PR-2024-CGL-0230,2024,2024-12-10,2025-01-24,Commercial General Liability,Closed,1183.96,0.00,256.59,0.00,1440.55,50000.00,Retaining wall settlement claim post-completion
+PR-2024-CGL-0231,2024,2025-05-24,2025-06-25,Commercial General Liability,Open,1633.30,5380.89,1667.34,0.00,8681.53,50000.00,Subcontractor concrete washout runoff complaint
+PR-2024-CGL-0232,2024,2024-11-04,2024-12-18,Commercial General Liability,Closed,7676.90,0.00,1745.68,0.00,9422.58,50000.00,Retaining wall settlement claim post-completion
+PR-2024-CGL-0233,2024,2025-05-19,2025-06-04,Commercial General Liability,Closed,1756.39,0.00,247.84,0.00,2004.23,50000.00,Traffic control lane closure third-party vehicle damage
+PR-2024-CGL-0234,2024,2025-05-22,2025-07-02,Commercial General Liability,Closed,6265.68,0.00,1183.70,0.00,7449.38,50000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2024-CGL-0235,2024,2025-08-26,2025-09-14,Commercial General Liability,Closed,982.42,0.00,231.56,0.00,1213.98,50000.00,Subcontractor concrete washout runoff complaint
+PR-2024-CGL-0236,2024,2025-09-03,2025-10-08,Commercial General Liability,Closed,7222.00,0.00,1427.41,0.00,8649.41,50000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2024-CGL-0237,2024,2025-07-08,2025-08-04,Commercial General Liability,Open,775.22,2135.00,618.97,0.00,3529.19,50000.00,Vibration damage allegation from adjacent commercial building
+PR-2024-CGL-0238,2024,2025-09-16,2025-10-16,Commercial General Liability,Closed,15230.21,0.00,2277.66,0.00,17507.87,50000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2024-CGL-0239,2024,2025-03-25,2025-04-01,Commercial General Liability,Open,6674.75,21243.25,4447.40,0.00,32365.40,50000.00,Retaining wall settlement claim post-completion
+PR-2024-CGL-0240,2024,2025-05-18,2025-06-17,Commercial General Liability,Closed,8868.69,0.00,2050.49,0.00,10919.18,50000.00,Traffic control lane closure third-party vehicle damage
+PR-2024-AUT-0241,2024,2024-10-22,2024-11-11,Commercial Automobile,Open,58000.00,84000.00,18000.00,0.00,160000.00,10000.00,Commercial dump truck intersection bodily injury collision in Chilliwack
+PR-2024-AUT-0242,2024,2025-06-21,2025-06-30,Commercial Automobile,Closed,1251.93,0.00,142.71,0.00,1394.64,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2024-AUT-0243,2024,2025-09-08,2025-09-14,Commercial Automobile,Closed,1636.00,0.00,165.09,0.00,1801.09,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2024-AUT-0244,2024,2024-12-26,2025-01-16,Commercial Automobile,Closed,3769.64,0.00,212.65,0.00,3982.29,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2024-AUT-0245,2024,2025-05-15,2025-05-17,Commercial Automobile,Closed,5052.27,0.00,526.06,0.00,5578.33,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2024-AUT-0246,2024,2025-06-13,2025-07-02,Commercial Automobile,Closed,5119.81,0.00,604.59,0.00,5724.40,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2024-AUT-0247,2024,2025-06-10,2025-06-25,Commercial Automobile,Closed,4220.33,0.00,570.94,0.00,4791.27,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2024-AUT-0248,2024,2025-06-23,2025-07-01,Commercial Automobile,Closed,3914.90,0.00,486.71,0.00,4401.61,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0249,2024,2025-01-12,2025-01-27,Commercial Automobile,Closed,2518.35,0.00,127.96,0.00,2646.31,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2024-AUT-0250,2024,2025-04-22,2025-05-13,Commercial Automobile,Closed,2054.97,0.00,249.36,0.00,2304.33,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2024-AUT-0251,2024,2025-05-09,2025-05-23,Equipment Floater,Open,667.91,3671.57,253.27,0.00,4592.75,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2024-AUT-0252,2024,2024-11-30,2024-12-11,Commercial Automobile,Open,2686.97,2370.64,525.05,0.00,5582.66,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2024-AUT-0253,2024,2025-07-07,2025-07-21,Commercial Automobile,Closed,2526.73,0.00,132.28,275.62,2383.39,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0254,2024,2024-10-12,2024-10-27,Commercial Automobile,Closed,4228.03,0.00,265.54,0.00,4493.57,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2024-AUT-0255,2024,2025-02-24,2025-03-03,Commercial Automobile,Open,676.65,1889.00,234.64,0.00,2800.29,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2024-AUT-0256,2024,2025-05-09,2025-05-13,Commercial Automobile,Closed,2888.90,0.00,397.38,0.00,3286.28,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2024-AUT-0257,2024,2024-11-09,2024-11-10,Commercial Automobile,Closed,2469.82,0.00,209.66,0.00,2679.48,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2024-AUT-0258,2024,2024-11-10,2024-11-30,Commercial Automobile,Open,170.09,785.67,121.59,0.00,1077.35,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0259,2024,2024-11-12,2024-11-20,Commercial Automobile,Open,1705.13,1956.79,456.11,0.00,4118.03,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0260,2024,2025-03-12,2025-03-14,Commercial Automobile,Closed,5470.26,0.00,635.06,670.76,5434.56,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2024-AUT-0261,2024,2025-08-15,2025-08-17,Commercial Automobile,Closed,1829.35,0.00,167.80,150.43,1846.72,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0262,2024,2024-10-04,2024-10-11,Commercial Automobile,Closed,4287.08,0.00,582.75,853.57,4016.26,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2024-AUT-0263,2024,2025-06-22,2025-06-26,Commercial Automobile,Closed,1121.33,0.00,85.86,0.00,1207.19,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2024-AUT-0264,2024,2025-01-30,2025-02-14,Commercial Automobile,Closed,3652.62,0.00,341.60,0.00,3994.22,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2024-AUT-0265,2024,2025-05-09,2025-05-10,Commercial Automobile,Closed,5314.44,0.00,701.70,1247.86,4768.28,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2024-AUT-0266,2024,2025-07-16,2025-07-28,Commercial Automobile,Closed,3857.96,0.00,516.56,0.00,4374.52,10000.00,Service truck intersection collision in Burnaby
+PR-2024-AUT-0267,2024,2025-04-26,2025-05-06,Commercial Automobile,Closed,1157.36,0.00,114.98,0.00,1272.34,10000.00,Service truck intersection collision in Burnaby
+PR-2024-AUT-0268,2024,2024-10-05,2024-10-23,Commercial Automobile,Closed,3587.89,0.00,397.93,0.00,3985.82,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2024-CEQ-0269,2024,2025-05-21,2025-05-29,Contractors Equipment,Open,843.65,3243.59,347.83,0.00,4435.07,25000.00,Mobile crane boom contact with overhead gantry
+PR-2024-CEQ-0270,2024,2024-12-09,2024-12-17,Contractors Equipment,Closed,1924.88,0.00,185.99,0.00,2110.87,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2024-CEQ-0271,2024,2024-12-25,2024-12-31,Contractors Equipment,Closed,4582.26,0.00,275.85,0.00,4858.11,25000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2024-CEQ-0272,2024,2024-12-15,2025-01-04,Contractors Equipment,Closed,9623.86,0.00,929.10,0.00,10552.96,25000.00,Mobile crane boom contact with overhead gantry
+PR-2024-CEQ-0273,2024,2025-01-16,2025-01-17,Contractors Equipment,Open,2318.53,5027.25,812.86,0.00,8158.64,25000.00,Mobile crane boom contact with overhead gantry
+PR-2024-CEQ-0274,2024,2025-04-29,2025-05-20,Contractors Equipment,Open,2657.49,2584.35,592.13,0.00,5833.97,25000.00,Skid-steer loader rollover on wet embankment
+PR-2024-CEQ-0275,2024,2024-12-03,2024-12-23,Contractors Equipment,Open,1311.53,7429.27,836.83,0.00,9577.63,25000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2024-CEQ-0276,2024,2025-08-05,2025-08-09,Contractors Equipment,Closed,1922.03,0.00,259.58,0.00,2181.61,25000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2024-CEQ-0277,2024,2025-09-27,2025-10-13,Contractors Equipment,Closed,9159.47,0.00,1124.80,0.00,10284.27,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2024-PRP-0278,2024,2025-09-07,2025-09-20,Commercial Property,Closed,154000.00,0.00,11000.00,0.00,165000.00,25000.00,Electrical fire and smoke remediation in Surrey welding and fleet maintenance bay
+PR-2024-PRP-0279,2024,2025-08-17,2025-08-26,Commercial Property,Closed,1732.76,0.00,121.37,0.00,1854.13,25000.00,Yard perimeter gate impact and security fence damage
+PR-2024-PRP-0280,2024,2025-09-20,2025-09-24,Commercial Property,Closed,5817.16,0.00,326.71,0.00,6143.87,25000.00,Frozen pipe burst in maintenance bay washroom
+PR-2024-DO-0281,2024,2025-09-13,2025-10-03,Directors and Officers Liability,Closed,48833.03,0.00,31106.27,0.00,79939.30,50000.00,Minority shareholder & joint-venture accounting dispute defense
+PR-2025-CGL-0282,2025,2026-07-14,2026-08-27,Commercial General Liability,Closed,13456.31,0.00,2383.82,0.00,15840.13,50000.00,Retaining wall settlement claim post-completion
+PR-2025-CGL-0283,2025,2026-04-11,2026-05-23,Commercial General Liability,Open,2239.30,1976.79,756.27,0.00,4972.36,50000.00,Traffic control lane closure third-party vehicle damage
+PR-2025-CGL-0284,2025,2026-07-19,2026-08-05,Commercial General Liability,Open,1086.32,2982.60,618.38,0.00,4687.30,50000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2025-CGL-0285,2025,2026-06-09,2026-06-20,Commercial General Liability,Closed,3562.79,0.00,850.29,0.00,4413.08,50000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2025-CGL-0286,2025,2025-11-26,2025-12-12,Commercial General Liability,Open,2514.07,2649.14,900.80,0.00,6064.01,50000.00,Traffic control lane closure third-party vehicle damage
+PR-2025-CGL-0287,2025,2026-06-06,2026-07-20,Commercial General Liability,Open,616.43,665.75,211.07,0.00,1493.25,50000.00,Pedestrian slip near temporary sidewalk detour barrier
+PR-2025-CGL-0288,2025,2026-07-30,2026-08-27,Commercial General Liability,Open,579.49,3127.62,704.92,0.00,4412.03,50000.00,Subcontractor concrete washout runoff complaint
+PR-2025-CGL-0289,2025,2026-01-03,2026-01-15,Commercial General Liability,Open,786.84,3510.14,884.41,0.00,5181.39,50000.00,Excavator strike on unmarked residential fibre-optic conduit
+PR-2025-CGL-0290,2025,2026-06-15,2026-06-24,Commercial General Liability,Open,2708.63,9450.91,2661.62,0.00,14821.16,50000.00,Water main valve failure flooding adjacent basement
+PR-2025-CGL-0291,2025,2026-01-07,2026-02-18,Commercial General Liability,Closed,3936.38,0.00,493.25,0.00,4429.63,50000.00,Traffic control lane closure third-party vehicle damage
+PR-2025-CGL-0292,2025,2026-03-23,2026-04-20,Commercial General Liability,Closed,7462.12,0.00,1411.62,0.00,8873.74,50000.00,Retaining wall settlement claim post-completion
+PR-2025-CGL-0293,2025,2025-10-16,2025-11-16,Commercial General Liability,Closed,2674.94,0.00,327.42,0.00,3002.36,50000.00,Subcontractor concrete washout runoff complaint
+PR-2025-AUT-0294,2025,2026-03-03,2026-03-13,Commercial Automobile,Open,486.86,1605.87,153.52,0.00,2246.25,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0295,2025,2026-03-17,2026-03-29,Commercial Automobile,Closed,2206.41,0.00,278.23,0.00,2484.64,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0296,2025,2026-03-05,2026-03-13,Commercial Automobile,Open,1648.89,3496.61,468.13,0.00,5613.63,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2025-AUT-0297,2025,2026-06-15,2026-06-18,Commercial Automobile,Open,403.10,1381.34,115.10,0.00,1899.54,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2025-AUT-0298,2025,2026-05-16,2026-05-30,Commercial Automobile,Closed,3804.60,0.00,508.84,815.67,3497.77,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2025-AUT-0299,2025,2026-08-11,2026-08-15,Commercial Automobile,Open,994.62,1705.73,302.41,0.00,3002.76,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0300,2025,2025-11-09,2025-11-23,Commercial Automobile,Closed,5826.86,0.00,420.82,0.00,6247.68,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2025-AUT-0301,2025,2026-01-13,2026-01-22,Commercial Automobile,Closed,1927.46,0.00,237.49,0.00,2164.95,10000.00,Service truck intersection collision in Burnaby
+PR-2025-AUT-0302,2025,2026-01-20,2026-01-30,Commercial Automobile,Open,414.71,2097.63,257.71,0.00,2770.05,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2025-AUT-0303,2025,2026-04-16,2026-05-05,Commercial Automobile,Open,6327.35,16649.76,1979.94,0.00,24957.05,10000.00,Service truck intersection collision in Burnaby
+PR-2025-AUT-0304,2025,2025-12-28,2026-01-03,Commercial Automobile,Open,968.63,1117.14,232.78,0.00,2318.55,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2025-AUT-0305,2025,2026-03-27,2026-04-14,Commercial Automobile,Closed,3392.51,0.00,234.61,0.00,3627.12,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2025-AUT-0306,2025,2026-06-09,2026-06-22,Commercial Automobile,Closed,5148.81,0.00,677.28,0.00,5826.09,10000.00,Highway 99 multi-vehicle wet-weather collision
+PR-2025-AUT-0307,2025,2026-08-24,2026-08-27,Commercial Automobile,Closed,2332.31,0.00,147.13,0.00,2479.44,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0308,2025,2026-02-23,2026-03-09,Commercial Automobile,Open,1120.69,5463.59,867.59,0.00,7451.87,10000.00,Lowboy trailer backing into municipal utility pole
+PR-2025-AUT-0309,2025,2026-04-05,2026-04-12,Commercial Automobile,Closed,3123.11,0.00,373.30,0.00,3496.41,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2025-AUT-0310,2025,2025-11-06,2025-11-07,Commercial Automobile,Closed,1863.19,0.00,240.54,0.00,2103.73,10000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2025-AUT-0311,2025,2026-06-28,2026-07-04,Commercial Automobile,Open,790.95,956.35,107.79,0.00,1855.09,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0312,2025,2025-11-14,2025-11-29,Commercial Automobile,Open,1013.03,1427.46,321.92,0.00,2762.41,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2025-AUT-0313,2025,2025-12-04,2025-12-22,Commercial Automobile,Open,204.35,745.65,58.90,0.00,1008.90,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2025-AUT-0314,2025,2026-08-30,2026-09-12,Commercial Automobile,Closed,2242.12,0.00,287.10,0.00,2529.22,10000.00,Gravel truck windshield and hood impact from road debris
+PR-2025-AUT-0315,2025,2025-12-26,2026-01-07,Commercial Automobile,Open,3374.56,2976.07,634.55,0.00,6985.18,10000.00,Service truck intersection collision in Burnaby
+PR-2025-AUT-0316,2025,2026-08-20,2026-08-23,Commercial Automobile,Open,1690.63,1440.92,347.70,0.00,3479.25,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2025-AUT-0317,2025,2026-09-02,2026-09-23,Commercial Automobile,Closed,6485.24,0.00,381.38,0.00,6866.62,10000.00,Flatbed load shift damaging third-party guardrail
+PR-2025-AUT-0318,2025,2026-05-10,2026-05-29,Commercial Automobile,Closed,1051.68,0.00,135.75,0.00,1187.43,10000.00,Crew pickup sideswipe during lane merge in Surrey
+PR-2025-AUT-0319,2025,2026-06-05,2026-06-14,Commercial Automobile,Open,345.78,932.90,116.35,0.00,1395.03,10000.00,Dump truck rear-end collision on Hwy 1 near Langley
+PR-2025-CEQ-0320,2025,2025-11-03,2025-11-13,Contractors Equipment,Open,48000.00,79000.00,6500.00,0.00,133500.00,25000.00,Mobile crane boom structural damage during bridge girder lift in Nanaimo
+PR-2025-CEQ-0321,2025,2025-10-08,2025-10-12,Contractors Equipment,Open,2214.99,2755.73,446.37,0.00,5417.09,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2025-CEQ-0322,2025,2026-04-18,2026-05-07,Contractors Equipment,Closed,4942.12,0.00,670.50,0.00,5612.62,25000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2025-CEQ-0323,2025,2025-10-20,2025-11-05,Contractors Equipment,Open,459.06,785.08,159.99,0.00,1404.13,25000.00,CAT 330 excavator track and undercarriage rock impact
+PR-2025-CEQ-0324,2025,2026-02-27,2026-03-19,Contractors Equipment,Open,1868.37,5254.74,488.93,0.00,7612.04,25000.00,Job-site overnight theft of plate compactors and laser levels
+PR-2025-CEQ-0325,2025,2025-10-01,2025-10-04,Contractors Equipment,Closed,8185.16,0.00,1020.00,0.00,9205.16,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard
+PR-2025-CEQ-0326,2025,2026-01-03,2026-01-22,Contractors Equipment,Closed,5585.74,0.00,777.95,0.00,6363.69,25000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2025-CEQ-0327,2025,2026-07-07,2026-07-25,Contractors Equipment,Open,2716.50,8483.57,1287.16,0.00,12487.23,25000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2025-PRP-0328,2025,2025-10-17,2025-11-06,Commercial Property,Open,1711.91,1888.47,351.25,0.00,3951.63,25000.00,Frozen pipe burst in maintenance bay washroom
+PR-2025-PRP-0329,2025,2026-05-19,2026-06-06,Commercial Property,Closed,6046.43,0.00,551.69,0.00,6598.12,25000.00,Electrical panel arc fault in equipment welding bay
+PR-2025-CYB-0330,2025,2026-09-22,2026-10-04,Cyber Liability,Open,14512.27,28330.34,10435.45,0.00,53278.06,25000.00,Business email compromise fraudulent vendor wire attempt
+PR-2019-AUT-0013,2019,2020-09-09,2020-09-17,Commercial Automobile,Closed,2710.99,0.00,363.14,0.00,3074.13,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2020-AUT-0049,2020,2020-12-16,2021-01-06,Commercial Automobile,Closed,3708.02,0.00,376.45,0.00,4084.47,5000.00,Hydro-vac truck curb and parked vehicle contact
+PR-2021-CEQ-0116,2021,2021-10-24,2021-11-13,Contractors Equipment,Closed,4167.22,0.00,447.30,0.00,4614.52,10000.00,Articulated haul truck hydraulic line rupture and engine fire
+PR-2023-AUT-0199,2023,2024-08-05,2024-08-11,Commercial Automobile,Closed,5098.31,0.00,290.68,0.00,5388.99,10000.00,Flatbed load shift damaging third-party guardrail (duplicate carrier feed entry)
+PR-2024-CEQ-0277,2024,2025-09-27,2025-10-13,Contractors Equipment,Closed,9159.47,0.00,1124.80,0.00,10284.27,25000.00,Vandalism and copper wiring theft at Abbotsford laydown yard (duplicate carrier feed entry)
+Grand Total,,,,335 Claims,,2957811.53,767156.78,518874.16,98167.88,4145674.59,,SYNTHETIC LOSS RUN SUMMARY TOTAL

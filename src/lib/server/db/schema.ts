@@ -142,6 +142,8 @@ export const users = sqliteTable('users', {
 	name: text('name').notNull(),
 	role: text('role', { enum: USER_ROLES }).notNull().default('AssociationMember'),
 	passwordHash: text('password_hash').notNull(),
+	professionalCredentials: text('professional_credentials'), // e.g. 'FCAS', 'ACAS', 'FCIA', 'CPA'
+	credentialVerified: integer('credential_verified', { mode: 'boolean' }).notNull().default(false),
 	createdAt: text('created_at')
 		.notNull()
 		.$defaultFn(() => new Date().toISOString())
@@ -465,6 +467,8 @@ export const engagements = sqliteTable('engagements', {
 		.notNull()
 		.references(() => clients.id, { onDelete: 'cascade' }),
 	title: text('title').notNull(),
+	engagementType: text('engagement_type').notNull().default('existing_program'), // 'existing_program' | 'new_program'
+	newProgramSpecJson: text('new_program_spec_json'),
 	status: text('status', { enum: ENGAGEMENT_STATUSES }).notNull().default('Intake'),
 	leadConsultantUserId: text('lead_consultant_user_id').references(() => users.id, { onDelete: 'set null' }),
 	summaryNotes: text('summary_notes'),
@@ -516,6 +520,10 @@ export const insurancePolicies = sqliteTable('insurance_policies', {
 	coverageTrigger: text('coverage_trigger').notNull().default('Unknown'), // 'Occurrence' | 'ClaimsMade' | 'Unknown'
 	namedInsuredsJson: text('named_insureds_json'),
 	exposuresJson: text('exposures_json'),
+	canonicalKey: text('canonical_key'),
+	provenanceJson: text('provenance_json'),
+	premiumAllocationType: text('premium_allocation_type').notNull().default('standalone'), // 'standalone' | 'package_total' | 'coverage_allocated' | 'unallocated'
+	packagePolicyNumber: text('package_policy_number'),
 	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
 		.notNull()
 		.default('AI_INTERPRETATION'),
@@ -582,8 +590,14 @@ export const missingInfoRequests = sqliteTable('missing_info_requests', {
 	question: text('question').notNull(),
 	rationale: text('rationale').notNull(),
 	priority: text('priority').notNull().default('Required'), // 'Required' | 'Recommended' | 'Optional'
-	status: text('status').notNull().default('Open'), // 'Open' | 'Answered' | 'Dismissed'
+	status: text('status').notNull().default('Open'), // 'Open' | 'Answered' | 'Unavailable' | 'Dismissed'
 	clientResponse: text('client_response'),
+	affectedArea: text('affected_area'),
+	canContinueWithout: integer('can_continue_without', { mode: 'boolean' }).notNull().default(true),
+	supportingDocumentId: text('supporting_document_id').references(() => engagementDocuments.id, {
+		onDelete: 'set null'
+	}),
+	unavailableReason: text('unavailable_reason'),
 	createdAt: text('created_at')
 		.notNull()
 		.$defaultFn(() => new Date().toISOString()),
@@ -705,6 +719,8 @@ export const claims = sqliteTable('claims', {
 	lossDate: text('loss_date'),
 	reportDate: text('report_date'),
 	lineOfBusiness: text('line_of_business').notNull().default('Unknown'),
+	originalLineOfBusiness: text('original_line_of_business'),
+	duplicateStatus: text('duplicate_status').notNull().default('unique'),
 	claimStatus: text('claim_status').notNull().default('Unknown'), // 'Open' | 'Closed' | 'Reopened' | 'Unknown'
 	paidLoss: real('paid_loss').notNull().default(0),
 	outstandingReserve: real('outstanding_reserve').notNull().default(0),
@@ -714,6 +730,7 @@ export const claims = sqliteTable('claims', {
 	deductibleAmount: real('deductible_amount'),
 	exposureBasis: text('exposure_basis'),
 	description: text('description'),
+	sourceExcerpt: text('source_excerpt'),
 	verificationStatus: text('verification_status', { enum: VERIFICATION_STATUSES })
 		.notNull()
 		.default('VERIFIED_PROVISION')
@@ -785,6 +802,8 @@ export const suitabilityDecisions = sqliteTable('suitability_decisions', {
 	structureComparisonNotes: text('structure_comparison_notes'),
 	keyAssumptionsJson: text('key_assumptions_json'),
 	unresolvedIssuesJson: text('unresolved_issues_json'),
+	recommendationStructureJson: text('recommendation_structure_json'),
+	studyVersion: text('study_version').notNull().default('v1'),
 	decisionStatus: text('decision_status', { enum: DECISION_GATE_STATUSES })
 		.notNull()
 		.default('PENDING'),
@@ -792,6 +811,635 @@ export const suitabilityDecisions = sqliteTable('suitability_decisions', {
 	decidedByUserId: text('decided_by_user_id').references(() => users.id, { onDelete: 'set null' }),
 	decidedAt: text('decided_at'),
 	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
+// 12. Remediation: Document Findings Separation, Reconciliation & History
+// ==========================================
+export const extractedProgramFindings = sqliteTable('extracted_program_findings', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id')
+		.notNull()
+		.references(() => engagementDocuments.id, { onDelete: 'cascade' }),
+	documentCategory: text('document_category').notNull(),
+	provider: text('provider').notNull(),
+	model: text('model').notNull(),
+	pageCount: integer('page_count'),
+	findingsJson: text('findings_json').notNull(),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const policyEndorsements = sqliteTable('policy_endorsements', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	policyId: text('policy_id').references(() => insurancePolicies.id, { onDelete: 'set null' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, {
+		onDelete: 'set null'
+	}),
+	sourcePageRef: text('source_page_ref'),
+	endorsementNumber: text('endorsement_number').notNull(),
+	policyNumber: text('policy_number'),
+	lineOfBusiness: text('line_of_business').notNull(),
+	effectiveDate: text('effective_date'),
+	title: text('title').notNull(),
+	effectSummary: text('effect_summary').notNull(),
+	modifiesField: text('modifies_field'),
+	priorValue: real('prior_value'),
+	newValue: real('new_value'),
+	sourceExcerpt: text('source_excerpt'),
+	appliedToCanonical: integer('applied_to_canonical', { mode: 'boolean' }).notNull().default(false),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const reconciliationConflicts = sqliteTable('reconciliation_conflicts', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	conflictType: text('conflict_type').notNull(),
+	lineOfBusiness: text('line_of_business'),
+	policyNumber: text('policy_number'),
+	fieldName: text('field_name').notNull(),
+	authoritativeValue: text('authoritative_value'),
+	authoritativeSourceDocId: text('authoritative_source_doc_id').references(
+		() => engagementDocuments.id,
+		{ onDelete: 'set null' }
+	),
+	conflictingValue: text('conflicting_value'),
+	conflictingSourceDocId: text('conflicting_source_doc_id').references(
+		() => engagementDocuments.id,
+		{ onDelete: 'set null' }
+	),
+	severity: text('severity').notNull().default('High'),
+	status: text('status').notNull().default('Open'),
+	description: text('description').notNull(),
+	resolutionNotes: text('resolution_notes'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const historicalPremiums = sqliteTable('historical_premiums', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, {
+		onDelete: 'set null'
+	}),
+	sourcePageRef: text('source_page_ref'),
+	policyYear: integer('policy_year').notNull(),
+	lineOfBusiness: text('line_of_business').notNull(),
+	originalLineOfBusiness: text('original_line_of_business'),
+	premiumBasis: text('premium_basis').notNull().default('written'),
+	amount: real('amount'),
+	deductibleAmount: real('deductible_amount'),
+	currency: text('currency').notNull().default('CAD'),
+	reportingPeriod: text('reporting_period'),
+	isMissing: integer('is_missing', { mode: 'boolean' }).notNull().default(false),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const historicalExposures = sqliteTable('historical_exposures', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	sourceDocumentId: text('source_document_id').references(() => engagementDocuments.id, {
+		onDelete: 'set null'
+	}),
+	sourcePageRef: text('source_page_ref'),
+	policyYear: integer('policy_year').notNull(),
+	exposureType: text('exposure_type').notNull(),
+	value: real('value'),
+	unit: text('unit'),
+	reportingPeriod: text('reporting_period'),
+	isMissing: integer('is_missing', { mode: 'boolean' }).notNull().default(false),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const PROFESSIONAL_REVIEW_STATUSES = [
+	'NotStarted',
+	'InProgress',
+	'RevisionsRequested',
+	'ApprovedWithQualifications',
+	'Approved',
+	'Invalidated',
+	'Rejected'
+] as const;
+export type ProfessionalReviewStatus = (typeof PROFESSIONAL_REVIEW_STATUSES)[number];
+
+export const PROFESSIONAL_ROLES = [
+	'CasualtyActuary',
+	'CommercialInsuranceBroker',
+	'CaptiveManager',
+	'LegalCounsel',
+	'TaxCPA',
+	'RegulatorySpecialist'
+] as const;
+export type ProfessionalRole = (typeof PROFESSIONAL_ROLES)[number];
+
+export const professionalReviews = sqliteTable('professional_reviews', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	reviewStatus: text('review_status', { enum: PROFESSIONAL_REVIEW_STATUSES })
+		.notNull()
+		.default('NotStarted'),
+	reviewerUserId: text('reviewer_user_id').references(() => users.id, { onDelete: 'set null' }),
+	reviewerName: text('reviewer_name').notNull(),
+	professionalRole: text('professional_role', { enum: PROFESSIONAL_ROLES }).notNull(),
+	reviewDate: text('review_date'),
+	scopeOfReview: text('scope_of_review').notNull(),
+	reviewedStudyVersion: text('reviewed_study_version').notNull(),
+	reviewerComments: text('reviewer_comments'),
+	supportingOpinionRef: text('supporting_opinion_ref'),
+	invalidatedAt: text('invalidated_at'),
+	invalidationReason: text('invalidation_reason'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
+// 13. Workspace Activity, Risk Retention Modelling & Feasibility Architecture
+// ==========================================
+export const engagementActivityEvents = sqliteTable('engagement_activity_events', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	stage: text('stage').notNull(),
+	eventType: text('event_type').notNull(),
+	headline: text('headline').notNull(),
+	detail: text('detail'),
+	severity: text('severity').notNull().default('info'), // 'info' | 'success' | 'warning' | 'action_required'
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const retentionScenarios = sqliteTable('retention_scenarios', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	scenarioName: text('scenario_name').notNull(),
+	lineOfBusiness: text('line_of_business').notNull(),
+	retentionBasis: text('retention_basis').notNull().default('per_claim'), // 'per_claim' | 'per_occurrence'
+	existingDeductible: real('existing_deductible').notNull().default(0),
+	proposedDeductible: real('proposed_deductible').notNull().default(0),
+	attachmentPoint: real('attachment_point').notNull().default(0),
+	layerLimit: real('layer_limit'),
+	aggregateRetentionLimit: real('aggregate_retention_limit'),
+	coverageRestrictionsJson: text('coverage_restrictions_json'),
+	resultJson: text('result_json').notNull(),
+	dataSuitabilityStatus: text('data_suitability_status').notNull().default('SUITABLE_FOR_RETROSPECTIVE_ONLY'),
+	requestedBy: text('requested_by').notNull().default('consultant'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const feasibilityStudies = sqliteTable('feasibility_studies', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyVersion: text('study_version').notNull().default('v1'),
+	currentStage: text('current_stage').notNull().default('preliminary_suitability'),
+	status: text('status').notNull().default('Active'), // 'Active' | 'Paused' | 'AwaitingInput' | 'Completed'
+	leadSummary: text('lead_summary'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const studyAssumptions = sqliteTable('study_assumptions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyVersion: text('study_version').notNull().default('v1'),
+	category: text('category').notNull(),
+	title: text('title').notNull(),
+	valueText: text('value_text').notNull(),
+	rationale: text('rationale').notNull(),
+	isMaterial: integer('is_material', { mode: 'boolean' }).notNull().default(true),
+	sourceType: text('source_type').notNull().default('AI_HYPOTHESIS'),
+	status: text('status').notNull().default('Proposed'), // 'Proposed' | 'ConsultantVerified' | 'ReviewerChallenged' | 'Superseded'
+	createdByUserId: text('created_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const studyTaskNodes = sqliteTable('study_task_nodes', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyId: text('study_id')
+		.notNull()
+		.references(() => feasibilityStudies.id, { onDelete: 'cascade' }),
+	specialistRole: text('specialist_role').notNull(),
+	title: text('title').notNull(),
+	status: text('status').notNull().default('Pending'), // 'Pending' | 'Ready' | 'InProgress' | 'Completed' | 'NeedsRevision' | 'Blocked'
+	dependsOnJson: text('depends_on_json'),
+	inputSnapshotJson: text('input_snapshot_json'),
+	outputFindingJson: text('output_finding_json'),
+	revisionCount: integer('revision_count').notNull().default(0),
+	revisionFeedback: text('revision_feedback'),
+	updatedAt: text('updated_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
+// 14. Autonomous Actuarial Analysis & Durable Feasibility Runs
+// ==========================================
+export const STUDY_RUN_STATUSES = [
+	'Queued',
+	'Running',
+	'WaitingForClient',
+	'Paused',
+	'Completed',
+	'Failed',
+	'Cancelled'
+] as const;
+export type StudyRunStatus = (typeof STUDY_RUN_STATUSES)[number];
+
+export const studyRuns = sqliteTable('study_runs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyId: text('study_id').references(() => feasibilityStudies.id, { onDelete: 'set null' }),
+	engagementType: text('engagement_type').notNull().default('existing_program'),
+	status: text('status', { enum: STUDY_RUN_STATUSES }).notNull().default('Queued'),
+	checkpointSeq: integer('checkpoint_seq').notNull().default(0),
+	iterationCount: integer('iteration_count').notNull().default(0),
+	maxIterations: integer('max_iterations').notNull().default(12),
+	revisionCount: integer('revision_count').notNull().default(0),
+	maxRevisions: integer('max_revisions').notNull().default(3),
+	spentUsd: real('spent_usd').notNull().default(0),
+	budgetUsd: real('budget_usd').notNull().default(5.0),
+	maxDurationSec: integer('max_duration_sec').notNull().default(900),
+	currentStepLabel: text('current_step_label'),
+	waitingReason: text('waiting_reason'),
+	triggeredByUserId: text('triggered_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	startedAt: text('started_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	lastHeartbeatAt: text('last_heartbeat_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	completedAt: text('completed_at'),
+	errorMessage: text('error_message')
+});
+
+export const studyCheckpoints = sqliteTable('study_checkpoints', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	studyRunId: text('study_run_id')
+		.notNull()
+		.references(() => studyRuns.id, { onDelete: 'cascade' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	seq: integer('seq').notNull(),
+	stepKey: text('step_key').notNull(),
+	idempotencyKey: text('idempotency_key').notNull(),
+	status: text('status').notNull().default('Completed'),
+	inputHash: text('input_hash'),
+	outputJson: text('output_json'),
+	durationMs: integer('duration_ms').notNull().default(0),
+	costUsd: real('cost_usd').notNull().default(0),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const researchArtifacts = sqliteTable('research_artifacts', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyRunId: text('study_run_id').references(() => studyRuns.id, { onDelete: 'set null' }),
+	querySanitized: text('query_sanitized').notNull(),
+	sourceTitle: text('source_title').notNull(),
+	sourceUrl: text('source_url').notNull(),
+	publicationDate: text('publication_date'),
+	retrievalDate: text('retrieval_date').notNull(),
+	supportingExcerpt: text('supporting_excerpt').notNull(),
+	populationBasis: text('population_basis'),
+	geographicApplicability: text('geographic_applicability'),
+	methodologicalLimitations: text('methodological_limitations'),
+	credibilityRating: text('credibility_rating').notNull().default('Medium'),
+	linkedAssumptionId: text('linked_assumption_id').references(() => studyAssumptions.id, {
+		onDelete: 'set null'
+	}),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const actuarialCalculationRuns = sqliteTable('actuarial_calculation_runs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyRunId: text('study_run_id').references(() => studyRuns.id, { onDelete: 'set null' }),
+	toolName: text('tool_name').notNull(),
+	engineVersion: text('engine_version').notNull(),
+	datasetVersion: text('dataset_version').notNull(),
+	assumptionVersionsJson: text('assumption_versions_json'),
+	methodology: text('methodology').notNull(),
+	parametersJson: text('parameters_json').notNull(),
+	randomSeed: integer('random_seed'),
+	outputJson: text('output_json').notNull(),
+	warningsJson: text('warnings_json'),
+	limitationsJson: text('limitations_json'),
+	status: text('status').notNull().default('Completed'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const methodologyReviews = sqliteTable('methodology_reviews', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyRunId: text('study_run_id').references(() => studyRuns.id, { onDelete: 'set null' }),
+	reviewerProvider: text('reviewer_provider').notNull(),
+	reviewerModel: text('reviewer_model').notNull(),
+	verdict: text('verdict').notNull(),
+	auditDimensionsJson: text('audit_dimensions_json').notNull(),
+	specificFindingsJson: text('specific_findings_json').notNull(),
+	objectionsJson: text('objections_json').notNull(),
+	recommendedActionsJson: text('recommended_actions_json').notNull(),
+	revisionRequested: integer('revision_requested', { mode: 'boolean' }).notNull().default(false),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+// ==========================================
+// 15. Agent Control Centre, Versioned Configs, Testing Lab & Research Library
+// ==========================================
+export const AGENT_EVENT_TYPES = [
+	'study_started',
+	'agent_invoked',
+	'task_delegated',
+	'task_accepted',
+	'agent_communication',
+	'research_query_submitted',
+	'website_retrieved',
+	'evidence_registered',
+	'calculation_requested',
+	'calculation_completed',
+	'assumption_proposed',
+	'assumption_challenged',
+	'finding_submitted',
+	'review_objection_raised',
+	'revision_requested',
+	'task_retried',
+	'task_completed',
+	'budget_exceeded',
+	'study_paused_or_resumed'
+] as const;
+export type AgentEventType = (typeof AGENT_EVENT_TYPES)[number];
+
+export const AGENT_VISUAL_STATUSES = [
+	'idle',
+	'working',
+	'researching',
+	'calculating',
+	'awaiting_information',
+	'awaiting_review',
+	'revising',
+	'completed',
+	'blocked',
+	'failed'
+] as const;
+export type AgentVisualStatus = (typeof AGENT_VISUAL_STATUSES)[number];
+
+export const agentExecutionEvents = sqliteTable('agent_execution_events', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	seq: integer('seq').notNull().default(0),
+	organizationId: text('organization_id').references(() => organizations.id, { onDelete: 'set null' }),
+	engagementId: text('engagement_id')
+		.notNull()
+		.references(() => engagements.id, { onDelete: 'cascade' }),
+	studyRunId: text('study_run_id').references(() => studyRuns.id, { onDelete: 'cascade' }),
+	taskId: text('task_id'),
+	correlationId: text('correlation_id').notNull(),
+	idempotencyKey: text('idempotency_key').notNull(),
+	eventType: text('event_type', { enum: AGENT_EVENT_TYPES }).notNull(),
+	fromAgent: text('from_agent').notNull(),
+	toAgent: text('to_agent'),
+	configVersion: text('config_version').notNull().default('v1'),
+	agentStatus: text('agent_status', { enum: AGENT_VISUAL_STATUSES }).notNull().default('working'),
+	summary: text('summary').notNull(),
+	payloadJson: text('payload_json'),
+	artifactRefsJson: text('artifact_refs_json'),
+	durationMs: integer('duration_ms').notNull().default(0),
+	tokensUsed: integer('tokens_used').notNull().default(0),
+	costUsd: real('cost_usd').notNull().default(0),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const agentConfigVersions = sqliteTable('agent_config_versions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	agentId: text('agent_id').notNull(),
+	versionNumber: integer('version_number').notNull(),
+	versionLabel: text('version_label').notNull(),
+	status: text('status').notNull().default('Draft'), // 'Draft' | 'Published' | 'Archived'
+	description: text('description').notNull(),
+	systemInstructions: text('system_instructions').notNull(),
+	primaryProvider: text('primary_provider').notNull().default('openai'),
+	primaryModel: text('primary_model').notNull(),
+	fallbackModelsJson: text('fallback_models_json').notNull().default('[]'),
+	reasoningEffort: text('reasoning_effort').default('high'),
+	executionMode: text('execution_mode').notNull().default('cloud'), // 'local' | 'cloud' | 'hybrid'
+	authorizedResearchToolsJson: text('authorized_research_tools_json').notNull().default('[]'),
+	authorizedCalculationToolsJson: text('authorized_calculation_tools_json').notNull().default('[]'),
+	knowledgeLibraryAccess: integer('knowledge_library_access', { mode: 'boolean' })
+		.notNull()
+		.default(true),
+	maxIterations: integer('max_iterations').notNull().default(8),
+	maxDurationSec: integer('max_duration_sec').notNull().default(300),
+	maxTokens: integer('max_tokens').notNull().default(16000),
+	budgetUsd: real('budget_usd').notNull().default(2.5),
+	reviewRequirements: text('review_requirements'),
+	escalationRules: text('escalation_rules'),
+	outputContractNotes: text('output_contract_notes'),
+	createdByUserId: text('created_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	publishedByUserId: text('published_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	publishedAt: text('published_at'),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const studyPinnedAgentVersions = sqliteTable('study_pinned_agent_versions', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	studyRunId: text('study_run_id')
+		.notNull()
+		.references(() => studyRuns.id, { onDelete: 'cascade' }),
+	agentId: text('agent_id').notNull(),
+	configVersionId: text('config_version_id')
+		.notNull()
+		.references(() => agentConfigVersions.id, { onDelete: 'restrict' }),
+	versionLabel: text('version_label').notNull(),
+	pinnedAt: text('pinned_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const agentLabRuns = sqliteTable('agent_lab_runs', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	agentId: text('agent_id').notNull(),
+	configVersionId: text('config_version_id').references(() => agentConfigVersions.id, {
+		onDelete: 'set null'
+	}),
+	datasetLabel: text('dataset_label').notNull(),
+	provider: text('provider').notNull(),
+	model: text('model').notNull(),
+	reasoningEffort: text('reasoning_effort'),
+	draftInstructions: text('draft_instructions').notNull(),
+	inputSnapshotJson: text('input_snapshot_json').notNull(),
+	outputJson: text('output_json'),
+	toolCallsJson: text('tool_calls_json'),
+	evaluationJson: text('evaluation_json'),
+	status: text('status').notNull().default('Completed'),
+	errorMessage: text('error_message'),
+	inputTokens: integer('input_tokens').notNull().default(0),
+	outputTokens: integer('output_tokens').notNull().default(0),
+	costUsd: real('cost_usd').notNull().default(0),
+	durationMs: integer('duration_ms').notNull().default(0),
+	triggeredByUserId: text('triggered_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const researchQueryCache = sqliteTable('research_query_cache', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	cacheKey: text('cache_key').notNull().unique(),
+	toolName: text('tool_name').notNull(),
+	agentId: text('agent_id').notNull(),
+	engagementId: text('engagement_id').references(() => engagements.id, { onDelete: 'set null' }),
+	studyRunId: text('study_run_id').references(() => studyRuns.id, { onDelete: 'set null' }),
+	sanitizedQueryOrUrl: text('sanitized_query_or_url').notNull(),
+	provider: text('provider').notNull(),
+	status: text('status').notNull().default('Success'), // 'Success' | 'Rejected' | 'Failed'
+	duplicateHit: integer('duplicate_hit', { mode: 'boolean' }).notNull().default(false),
+	rejectionReason: text('rejection_reason'),
+	resultJson: text('result_json').notNull(),
+	costUsd: real('cost_usd').notNull().default(0),
+	durationMs: integer('duration_ms').notNull().default(0),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString())
+});
+
+export const insuranceKnowledgeLibrary = sqliteTable('insurance_knowledge_library', {
+	id: text('id')
+		.primaryKey()
+		.$defaultFn(() => crypto.randomUUID()),
+	sourceTitle: text('source_title').notNull(),
+	sourceUrl: text('source_url').notNull(),
+	publisher: text('publisher'),
+	publicationDate: text('publication_date'),
+	retrievalDate: text('retrieval_date').notNull(),
+	excerptsJson: text('excerpts_json').notNull().default('[]'),
+	insuranceCategory: text('insurance_category').notNull(),
+	riskCategory: text('risk_category').notNull(),
+	jurisdiction: text('jurisdiction').notNull().default('North America'),
+	populationBasis: text('population_basis'),
+	methodologicalLimitations: text('methodological_limitations'),
+	credibilityRating: text('credibility_rating').notNull().default('Medium'),
+	dataUsePermissions: text('data_use_permissions').notNull().default('Public / Permitted Reference'),
+	relatedAssumptionsJson: text('related_assumptions_json').notNull().default('[]'),
+	originatingTaskId: text('originating_task_id'),
+	verificationStatus: text('verification_status').notNull().default('Pending'), // 'Pending' | 'Approved' | 'NeedsCorrection' | 'Archived'
+	versionNumber: integer('version_number').notNull().default(1),
+	freshnessReviewDue: text('freshness_review_due'),
+	reviewedByUserId: text('reviewed_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+	createdAt: text('created_at')
+		.notNull()
+		.$defaultFn(() => new Date().toISOString()),
+	updatedAt: text('updated_at')
 		.notNull()
 		.$defaultFn(() => new Date().toISOString())
 });
@@ -912,7 +1560,24 @@ export const engagementsRelations = relations(engagements, ({ one, many }) => ({
 	claimsSnapshots: many(claimsAnalysisSnapshots),
 	riskLayerAssessments: many(riskLayerAssessments),
 	suitabilityDecisions: many(suitabilityDecisions),
-	agentRuns: many(agentRuns)
+	agentRuns: many(agentRuns),
+	extractedFindings: many(extractedProgramFindings),
+	endorsements: many(policyEndorsements),
+	reconciliationConflicts: many(reconciliationConflicts),
+	historicalPremiums: many(historicalPremiums),
+	historicalExposures: many(historicalExposures),
+	professionalReviews: many(professionalReviews),
+	activityEvents: many(engagementActivityEvents),
+	retentionScenarios: many(retentionScenarios),
+	feasibilityStudies: many(feasibilityStudies),
+	studyAssumptions: many(studyAssumptions),
+	studyTaskNodes: many(studyTaskNodes),
+	studyRuns: many(studyRuns),
+	studyCheckpoints: many(studyCheckpoints),
+	researchArtifacts: many(researchArtifacts),
+	actuarialCalculationRuns: many(actuarialCalculationRuns),
+	methodologyReviews: many(methodologyReviews),
+	executionEvents: many(agentExecutionEvents)
 }));
 
 export const insurancePoliciesRelations = relations(insurancePolicies, ({ one, many }) => ({
@@ -928,6 +1593,10 @@ export const policyCoveragesRelations = relations(policyCoverages, ({ one }) => 
 	policy: one(insurancePolicies, {
 		fields: [policyCoverages.policyId],
 		references: [insurancePolicies.id]
+	}),
+	engagement: one(engagements, {
+		fields: [policyCoverages.engagementId],
+		references: [engagements.id]
 	})
 }));
 
@@ -935,6 +1604,190 @@ export const policyProvisionsRelations = relations(policyProvisions, ({ one }) =
 	policy: one(insurancePolicies, {
 		fields: [policyProvisions.policyId],
 		references: [insurancePolicies.id]
+	}),
+	engagement: one(engagements, {
+		fields: [policyProvisions.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const engagementDocumentsRelations = relations(engagementDocuments, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [engagementDocuments.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const missingInfoRequestsRelations = relations(missingInfoRequests, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [missingInfoRequests.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const lossRunsRelations = relations(lossRuns, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [lossRuns.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const claimsRelations = relations(claims, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [claims.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const claimsAnalysisSnapshotsRelations = relations(claimsAnalysisSnapshots, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [claimsAnalysisSnapshots.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const riskLayerAssessmentsRelations = relations(riskLayerAssessments, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [riskLayerAssessments.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const suitabilityDecisionsRelations = relations(suitabilityDecisions, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [suitabilityDecisions.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const agentRunsRelations = relations(agentRuns, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [agentRuns.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const extractedProgramFindingsRelations = relations(extractedProgramFindings, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [extractedProgramFindings.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const policyEndorsementsRelations = relations(policyEndorsements, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [policyEndorsements.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const reconciliationConflictsRelations = relations(reconciliationConflicts, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [reconciliationConflicts.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const historicalPremiumsRelations = relations(historicalPremiums, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [historicalPremiums.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const historicalExposuresRelations = relations(historicalExposures, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [historicalExposures.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const professionalReviewsRelations = relations(professionalReviews, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [professionalReviews.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const engagementActivityEventsRelations = relations(engagementActivityEvents, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [engagementActivityEvents.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const retentionScenariosRelations = relations(retentionScenarios, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [retentionScenarios.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const feasibilityStudiesRelations = relations(feasibilityStudies, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [feasibilityStudies.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const studyAssumptionsRelations = relations(studyAssumptions, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [studyAssumptions.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const studyTaskNodesRelations = relations(studyTaskNodes, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [studyTaskNodes.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const studyRunsRelations = relations(studyRuns, ({ one, many }) => ({
+	engagement: one(engagements, {
+		fields: [studyRuns.engagementId],
+		references: [engagements.id]
+	}),
+	checkpoints: many(studyCheckpoints)
+}));
+
+export const studyCheckpointsRelations = relations(studyCheckpoints, ({ one }) => ({
+	studyRun: one(studyRuns, {
+		fields: [studyCheckpoints.studyRunId],
+		references: [studyRuns.id]
+	}),
+	engagement: one(engagements, {
+		fields: [studyCheckpoints.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const researchArtifactsRelations = relations(researchArtifacts, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [researchArtifacts.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const actuarialCalculationRunsRelations = relations(actuarialCalculationRuns, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [actuarialCalculationRuns.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const methodologyReviewsRelations = relations(methodologyReviews, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [methodologyReviews.engagementId],
+		references: [engagements.id]
+	})
+}));
+
+export const agentExecutionEventsRelations = relations(agentExecutionEvents, ({ one }) => ({
+	engagement: one(engagements, {
+		fields: [agentExecutionEvents.engagementId],
+		references: [engagements.id]
 	})
 }));
 

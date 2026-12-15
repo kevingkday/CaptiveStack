@@ -1,0 +1,68 @@
+[
+  {
+    "file": "01_CGL_Policy_Declarations_and_Schedule.pdf",
+    "category": "policy",
+    "mime": "application/pdf",
+    "pages": 2
+  },
+  {
+    "file": "02_Commercial_Auto_Policy_Declarations.pdf",
+    "category": "policy",
+    "mime": "application/pdf",
+    "pages": 2
+  },
+  {
+    "file": "03_Contractors_Equipment_and_Property_Package.pdf",
+    "category": "policy",
+    "mime": "application/pdf",
+    "pages": 2
+  },
+  {
+    "file": "04_Excess_Cyber_DO_Executive_Program.pdf",
+    "category": "policy",
+    "mime": "application/pdf",
+    "pages": 3
+  },
+  {
+    "file": "05_Policy_Endorsements_Bundle.pdf",
+    "category": "endorsement",
+    "mime": "application/pdf",
+    "pages": 2
+  },
+  {
+    "file": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+    "category": "loss_run",
+    "mime": "text/csv",
+    "pages": 1
+  },
+  {
+    "file": "07_Carrier_Loss_Run_Summary_2019_2025.pdf",
+    "category": "loss_run",
+    "mime": "application/pdf",
+    "pages": 2
+  },
+  {
+    "file": "08_Historical_Premium_Schedule_2019_2025.pdf",
+    "category": "premium_history",
+    "mime": "application/pdf",
+    "pages": 1
+  },
+  {
+    "file": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+    "category": "exposure_schedule",
+    "mime": "application/pdf",
+    "pages": 1
+  },
+  {
+    "file": "10_Company_Financial_Summary_FY2021_FY2025.pdf",
+    "category": "financial_statement",
+    "mime": "application/pdf",
+    "pages": 1
+  },
+  {
+    "file": "11_Broker_Renewal_Submission_2025_2026.pdf",
+    "category": "quotation",
+    "mime": "application/pdf",
+    "pages": 2
+  }
+]

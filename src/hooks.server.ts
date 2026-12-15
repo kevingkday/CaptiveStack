@@ -45,6 +45,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 				event.locals.user = toSessionUser({
 					...matchedUser,
 					organizationId: null,
+					professionalCredentials: null,
+					credentialVerified: false,
 					createdAt: matchedUser.createdAt
 				});
 				event.locals.session = {

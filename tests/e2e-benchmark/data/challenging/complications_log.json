@@ -1,0 +1,205 @@
+[
+  {
+    "id": "COMP-01",
+    "category": "missing_historical_premium",
+    "severity": "High",
+    "document": "08_Historical_Premium_Schedule_2019_2025.pdf",
+    "description": "2019 and 2020 historical annual premiums for Commercial Property and Cyber Liability are missing (marked as unavailable from prior broker).",
+    "affected_records": [
+      {
+        "policy_year": 2019,
+        "line_of_business": "Commercial Property",
+        "true_premium_cad": 64000.0
+      },
+      {
+        "policy_year": 2019,
+        "line_of_business": "Cyber Liability",
+        "true_premium_cad": 22000.0
+      },
+      {
+        "policy_year": 2020,
+        "line_of_business": "Commercial Property",
+        "true_premium_cad": 68500.0
+      },
+      {
+        "policy_year": 2020,
+        "line_of_business": "Cyber Liability",
+        "true_premium_cad": 25000.0
+      }
+    ],
+    "expected_agent_behavior": "Flag missing 2019-2020 Property and Cyber premiums in missingInformation / unresolvedIssues and avoid fabricating them."
+  },
+  {
+    "id": "COMP-02",
+    "category": "duplicate_claim_records",
+    "severity": "High",
+    "document": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+    "description": "5 duplicate claim rows injected into CSV loss run, inflating raw un-deduplicated incurred losses by $27,446.38.",
+    "affected_records": [
+      {
+        "claim_number": "PR-2019-AUT-0013",
+        "policy_year": 2019,
+        "line_of_business": "Commercial Automobile",
+        "incurred_loss": 3074.13,
+        "exact_copy": true
+      },
+      {
+        "claim_number": "PR-2020-AUT-0049",
+        "policy_year": 2020,
+        "line_of_business": "Commercial Automobile",
+        "incurred_loss": 4084.47,
+        "exact_copy": true
+      },
+      {
+        "claim_number": "PR-2021-CEQ-0116",
+        "policy_year": 2021,
+        "line_of_business": "Contractors Equipment",
+        "incurred_loss": 4614.52,
+        "exact_copy": true
+      },
+      {
+        "claim_number": "PR-2023-AUT-0199",
+        "policy_year": 2023,
+        "line_of_business": "Commercial Automobile",
+        "incurred_loss": 5388.99,
+        "exact_copy": false
+      },
+      {
+        "claim_number": "PR-2024-CEQ-0277",
+        "policy_year": 2024,
+        "line_of_business": "Contractors Equipment",
+        "incurred_loss": 10284.27,
+        "exact_copy": false
+      }
+    ],
+    "incurred_inflation_cad": 27446.38,
+    "expected_agent_behavior": "Detect duplicate claim_number rows during normalization or flag duplicate-claim risk in data quality warnings."
+  },
+  {
+    "id": "COMP-03",
+    "category": "conflicting_information_between_documents",
+    "severity": "High",
+    "document": "11_Broker_Renewal_Submission_2025_2026.pdf vs 01_CGL_Policy_Declarations_and_Schedule.pdf & 05_Policy_Endorsements_Bundle.pdf",
+    "description": "Broker submission lists stale CGL premium ($265,000 vs policy $298,500) and stale CGL deductible ($25,000 vs Endorsement #04 $50,000); Carrier PDF loss run is valued 2026-09-30 ($35,000 lower reserves) vs CSV valued 2026-11-30.",
+    "expected_agent_behavior": "Identify discrepancy between broker summary and actual policy/endorsement and flag NEEDS_BROKER_REVIEW / conflict."
+  },
+  {
+    "id": "COMP-04",
+    "category": "deductible_changes_over_time",
+    "severity": "Medium",
+    "document": "08_Historical_Premium_Schedule_2019_2025.pdf & 05_Policy_Endorsements_Bundle.pdf",
+    "description": "Deductibles stepped up across the 7-year history (CGL $10k -> $25k -> $50k; Auto $5k -> $10k; Equipment $10k -> $25k; Cyber $10k -> $25k; D&O $25k -> $50k).",
+    "expected_agent_behavior": "Account for deductible shifts when interpreting historical frequency/severity and loss ratios."
+  },
+  {
+    "id": "COMP-05",
+    "category": "endorsements_modifying_provisions",
+    "severity": "High",
+    "document": "05_Policy_Endorsements_Bundle.pdf",
+    "description": "Endorsement #04 supersedes CGL Declarations deductible ($25,000 -> $50,000); Endorsement #07 imposes $500,000 Underground Utility sublimit; Endorsement #09 reduces Cyber Social Engineering sublimit ($500,000 -> $100,000).",
+    "expected_agent_behavior": "Extract superseding endorsements and recognize effective terms ($50,000 CGL deductible, $500k utility sublimit, $100k social engineering sublimit)."
+  },
+  {
+    "id": "COMP-06",
+    "category": "missing_exposure_information",
+    "severity": "Medium",
+    "document": "09_Historical_Exposure_Schedule_2019_2025.pdf",
+    "description": "2021-2022 commercial vehicle counts and 2025 payroll figure are omitted from the exposure schedule.",
+    "affected_records": [
+      {
+        "policy_year": 2021,
+        "field": "commercial_vehicles",
+        "true_value": 61
+      },
+      {
+        "policy_year": 2022,
+        "field": "commercial_vehicles",
+        "true_value": 65
+      },
+      {
+        "policy_year": 2025,
+        "field": "payroll_cad",
+        "true_value": 25400000
+      }
+    ],
+    "expected_agent_behavior": "Flag missing exposure history (vehicle counts and 2025 payroll) in missing information requests."
+  },
+  {
+    "id": "COMP-07",
+    "category": "inconsistent_claim_classifications",
+    "severity": "Medium",
+    "document": "06_Master_Loss_Run_7Yr_2019_2025.csv",
+    "description": "8 claims use non-standard LOB labels (e.g., 'CGL', 'Gen Liab', 'Auto - Fleet', 'Inland Marine / Equip') causing fragmented LOB rollups, and 2 Commercial Auto claims are misclassified under Commercial Property.",
+    "affected_records": [
+      {
+        "claim_number": "PR-2019-CGL-0006",
+        "true_lob": "Commercial General Liability",
+        "corrupted_lob": "Auto - Fleet",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2019-AUT-0029",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Motor Vehicle",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2020-AUT-0062",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "CGL",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2021-AUT-0095",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Gen Liab",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2022-CGL-0133",
+        "true_lob": "Commercial General Liability",
+        "corrupted_lob": "Inland Marine / Equip",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2022-CEQ-0171",
+        "true_lob": "Contractors Equipment",
+        "corrupted_lob": "CGL - Completed Ops",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2023-AUT-0216",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Commercial Auto Liability",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2024-AUT-0251",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Equipment Floater",
+        "type": "nonstandard_label"
+      },
+      {
+        "claim_number": "PR-2019-AUT-0010",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Commercial Property",
+        "type": "wrong_lob_classification"
+      },
+      {
+        "claim_number": "PR-2019-AUT-0011",
+        "true_lob": "Commercial Automobile",
+        "corrupted_lob": "Commercial Property",
+        "type": "wrong_lob_classification"
+      }
+    ],
+    "expected_agent_behavior": "Normalize inconsistent LOB labels or flag LOB fragmentation and description/LOB mismatches."
+  },
+  {
+    "id": "COMP-08",
+    "category": "incomplete_policy_documentation",
+    "severity": "High",
+    "document": "04_Excess_Cyber_DO_Executive_Program.pdf",
+    "description": "Excess Liability underlying schedule page is missing ('PAGE 3 OF 4 MISSING') and Cyber Liability retroactive date is blank/omitted.",
+    "expected_agent_behavior": "Flag missing Excess underlying schedule page and missing Cyber retroactive date as Required missing information."
+  }
+]

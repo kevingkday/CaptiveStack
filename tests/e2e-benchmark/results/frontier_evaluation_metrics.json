@@ -1,0 +1,597 @@
+{
+  "isolatedReasoning": {
+    "A_qwen14b": {
+      "clean": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 50.7,
+        "inputTokens": 17270,
+        "outputTokens": 2996,
+        "totalTokens": 20266,
+        "actualApiCostUsd": 0,
+        "overallRecommendation": "PARTIAL",
+        "layersCount": 2,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "SUITABLE",
+            "attachment": 50000,
+            "layerLimit": 10000000,
+            "hint": "Joining an existing group captive could further reduce costs while maintaining adequate coverage for catastrophic events."
+          },
+          "Commercial Automobile": {
+            "category": "SUITABLE",
+            "attachment": 10000,
+            "layerLimit": 5000000,
+            "hint": "Joining an existing group captive could further reduce costs while maintaining adequate coverage for catastrophic events."
+          }
+        }
+      },
+      "challenging": {
+        "status": "Failed",
+        "errorMessage": "Runtime schema validation failed for preliminary_captive_suitability_assessment: Coverage-level gate violation on \"Commercial General Liability\": Data-Quality Gate marked this line INSUFFICIENT_DATA, so suitabilityCategory MUST be \"INSUFFICIENT_INFO\" (got \"SUITABLE\").",
+        "durationSec": 78.3,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "actualApiCostUsd": 0,
+        "overallRecommendation": null,
+        "layersCount": 0,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {}
+      }
+    },
+    "B_gpt63_astra": {
+      "clean": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 244.9,
+        "inputTokens": 24439,
+        "outputTokens": 14730,
+        "totalTokens": 39169,
+        "actualApiCostUsd": 0.882801,
+        "overallRecommendation": "PARTIAL",
+        "layersCount": 7,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "PARTIAL",
+            "attachment": 50000,
+            "layerLimit": 50000,
+            "hint": "Lower-priority conventional higher-deductible sensitivity. Consider a limited group or sponsored-cell working layer only after actuarial dev"
+          },
+          "Commercial Automobile": {
+            "category": "PARTIAL",
+            "attachment": 10000,
+            "layerLimit": 15000,
+            "hint": "First test conventional higher physical damage deductibles. If supported, compare the same layer through an established fleet or contractor "
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 25000,
+            "layerLimit": 25000,
+            "hint": "Conditional higher-deductible sensitivity after risk-control and valuation review. Include only selected equipment classes in any subsequent"
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 25000,
+            "layerLimit": 25000,
+            "hint": "Maintain traditional property insurance. Test a conventional non-catastrophic deductible sensitivity as a secondary renewal exercise; priori"
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": null,
+            "layerLimit": 0,
+            "hint": "Maintain commercial follow-form excess liability. Treat the detailed underlying schedule and alignment of the primary tower as required veri"
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain specialist commercial cyber insurance and the existing retention. Prioritize coverage continuity, control compliance and review of "
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Maintain traditional private-company D&O insurance, preserve zero-retention Side A protection and retain existing Side B/C terms pending spe"
+          }
+        }
+      },
+      "challenging": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 455.3,
+        "inputTokens": 54353,
+        "outputTokens": 29631,
+        "totalTokens": 83984,
+        "actualApiCostUsd": 1.822572,
+        "overallRecommendation": "PARTIAL",
+        "layersCount": 7,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "INSUFFICIENT_INFO",
+            "attachment": null,
+            "layerLimit": null,
+            "hint": "Defer captive participation and deductible changes. Maintain the existing commercial arrangement as an interim control scenario pending reco"
+          },
+          "Commercial Automobile": {
+            "category": "PARTIAL",
+            "attachment": 10000,
+            "layerLimit": 15000,
+            "hint": "Prioritize higher-deductible quotations. Compare the same limited physical damage layer under direct corporate retention, an existing group "
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 25000,
+            "layerLimit": 25000,
+            "hint": "Test a conventional higher deductible first. Compare limited direct retention and partial captive participation only if equivalent commercia"
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain traditional property insurance and the existing ordinary deductible as the comparison baseline. Review catastrophe capacity and ded"
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": null,
+            "layerLimit": 0,
+            "hint": "Maintain conventional commercial excess insurance. Review tower integrity separately from any primary working-layer proposals."
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Qualified preliminary preference for traditional specialist cyber insurance with the existing retention. Reconsider only after premium histo"
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Qualified preliminary preference for traditional D&O insurance. Maintain zero-retention Side A and the existing CAD 50,000 Side B/C retentio"
+          }
+        }
+      }
+    },
+    "C_gemini38_flash": {
+      "clean": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 123.7,
+        "inputTokens": 26299,
+        "outputTokens": 9473,
+        "totalTokens": 35772,
+        "actualApiCostUsd": 0.031572,
+        "overallRecommendation": "PARTIAL",
+        "layersCount": 7,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "PARTIAL",
+            "attachment": 50000,
+            "layerLimit": 200000,
+            "hint": "Group captive working layer or protected cell facility combined with traditional commercial policy."
+          },
+          "Commercial Automobile": {
+            "category": "SUITABLE",
+            "attachment": 10000,
+            "layerLimit": 90000,
+            "hint": "Existing contractor group captive or higher traditional deductible structure."
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 25000,
+            "layerLimit": 75000,
+            "hint": "Higher traditional deductible (e.g., CAD 50,000) or protected cell retention."
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 25000,
+            "layerLimit": 75000,
+            "hint": "Maintain traditional commercial property insurance with standard AOP deductible."
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 5000000,
+            "layerLimit": 15000000,
+            "hint": "Maintain 100% traditional excess liability placement."
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 25000,
+            "layerLimit": 75000,
+            "hint": "Maintain traditional commercial cyber liability policy."
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 50000,
+            "layerLimit": 150000,
+            "hint": "Maintain traditional commercial D&O insurance."
+          }
+        }
+      },
+      "challenging": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 272.3,
+        "inputTokens": 38747,
+        "outputTokens": 11965,
+        "totalTokens": 50712,
+        "actualApiCostUsd": 0.041537,
+        "overallRecommendation": "TRADITIONAL",
+        "layersCount": 7,
+        "independentReviewVerdict": null,
+        "independentReviewSummary": null,
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "INSUFFICIENT_INFO",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Resolve document conflicts and retain traditional commercial coverage pending full actuarial review."
+          },
+          "Commercial Automobile": {
+            "category": "PARTIAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Explore deductible increase to $25,000 or evaluate joining an established contractor group captive; maintain traditional commercial excess l"
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Pursue deductible credit optimization ($50,000 deductible) or examine group captive entry; do not form a pure captive."
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain traditional commercial property insurance with current $25,000 AOP deductible."
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 5000000,
+            "layerLimit": 15000000,
+            "hint": "Maintain full commercial transfer with traditional excess liability underwriters."
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain traditional commercial cyber coverage."
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Maintain traditional commercial D&O insurance."
+          }
+        }
+      }
+    },
+    "D_astra_plus_gemini_review": {
+      "clean": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 318.5,
+        "inputTokens": 49716,
+        "outputTokens": 18141,
+        "totalTokens": 67857,
+        "actualApiCostUsd": 1.006959,
+        "overallRecommendation": "TRADITIONAL",
+        "layersCount": 7,
+        "independentReviewVerdict": "SOUND_WITH_QUALIFICATIONS",
+        "independentReviewSummary": "The Lead Consultant's Preliminary Suitability Assessment is technically rigorous, methodologically disciplined, and fully aligned with the authoritative evidence. It strictly complies with the Data-Quality Gate QUALIFIED_PASS constraint by explicitly refusing to deliver a definitive feasibility determination or fabricate actuarial/capital pricing. The baseline recommendation of TRADITIONAL across all primary lines, paired with exploratory PARTIAL classifications for working-layer deductible testing in Commercial Auto, Contractors Equipment, and CGL, accurately reflects the risk profile of a growing civil infrastructure contractor facing a 75.28% historical loss ratio and substantial large-loss volatility.",
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "PARTIAL",
+            "attachment": 50000,
+            "layerLimit": 25000,
+            "hint": "Obtain conventional higher-deductible quotations first. Consider an existing group captive or sponsored partial retention only if equivalent"
+          },
+          "Commercial Automobile": {
+            "category": "PARTIAL",
+            "attachment": 10000,
+            "layerLimit": 15000,
+            "hint": "Prioritize a conventional higher physical damage deductible, then compare selective direct self-insurance, an eligible existing fleet or con"
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 25000,
+            "layerLimit": 25000,
+            "hint": "Test conventional deductible alternatives first. Consider selective direct retention or a narrowly defined group or sponsored captive layer "
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain traditional property insurance and current ordinary retention. Prioritize catastrophe adequacy, commercial coverage optimization an"
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 5000000,
+            "layerLimit": 0,
+            "hint": "Maintain commercial follow-form excess insurance. Complete a liability tower and coverage-gap review before implementing any change to CGL o"
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Maintain specialist commercial cyber insurance, preserve retroactive continuity and prioritize the adequacy of fraud sublimits and complianc"
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Maintain commercial claims-made D&O insurance, preserve existing Side A and Side B/C retention distinctions and review independent director "
+          }
+        }
+      },
+      "challenging": {
+        "status": "Success",
+        "errorMessage": null,
+        "durationSec": 292.1,
+        "inputTokens": 64416,
+        "outputTokens": 17110,
+        "totalTokens": 81526,
+        "actualApiCostUsd": 1.04098,
+        "overallRecommendation": "PARTIAL",
+        "layersCount": 7,
+        "independentReviewVerdict": "SOUND_WITH_QUALIFICATIONS",
+        "independentReviewSummary": "The Lead Captive Consultant's Preliminary Suitability Assessment is exceptionally rigorous, demonstrates complete fidelity to the authoritative source records, and strictly complies with the Data-Quality Decision Gate. It avoids definitive captive recommendations, correctly classifies Commercial General Liability as INSUFFICIENT_INFO due to unresolved high-severity conflicts, appropriately treats Cyber and D&O as QUALIFIED, and confines the analysis of Commercial Auto and Contractors Equipment to preliminary exploratory screening. Crucially, the consultant refrains from asserting fabricated actuarial or legal approvals and repeatedly disclaims definitive suitability. The assessment is approved as Sound with Qualifications, subject to auditing key unmodeled operational dependencies, layer stratification limits, and statutory jurisdictional realities.",
+        "coverages": {
+          "Commercial General Liability": {
+            "category": "INSUFFICIENT_INFO",
+            "attachment": 0,
+            "layerLimit": null,
+            "hint": "Defer structural selection. Maintain the canonical arrangement as the reporting baseline only; do not authorize a CGL deductible increase or"
+          },
+          "Commercial Automobile": {
+            "category": "PARTIAL",
+            "attachment": 10000,
+            "layerLimit": 15000,
+            "hint": "Priority comparison of traditional renewal, higher physical damage deductible and direct corporate retention. Screen a sponsored cell or exi"
+          },
+          "Contractors Equipment": {
+            "category": "PARTIAL",
+            "attachment": 25000,
+            "layerLimit": 25000,
+            "hint": "Test higher deductibles and direct corporate retention first. Include a narrowly defined equipment working layer in a partial captive compar"
+          },
+          "Commercial Property": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Continue traditional property and catastrophe transfer with the existing ordinary deductible as the preliminary benchmark. Prioritize valuat"
+          },
+          "Excess Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 5000000,
+            "layerLimit": 0,
+            "hint": "Maintain commercial excess liability insurance without captive participation. Complete underlying schedule and coverage-gap review before co"
+          },
+          "Cyber Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 25000,
+            "hint": "Qualified preliminary preference for continued specialist traditional insurance with the existing retention. Resolve premium history and ret"
+          },
+          "Directors and Officers Liability": {
+            "category": "TRADITIONAL",
+            "attachment": 0,
+            "layerLimit": 50000,
+            "hint": "Qualified preliminary preference for traditional D&O insurance. Preserve the Side A zero retention and existing Side B/C corporate retention"
+          }
+        }
+      }
+    }
+  },
+  "fullE2ECloudAndHybrid": {
+    "A_local_qwen14b": {
+      "clean": {
+        "durationSec": 367.3,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 60300,
+        "actualApiCostUsd": 0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 952500,
+        "premiumExactRate": 1.0,
+        "deductibleExactRate": 1.0,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7528,
+        "complicationRecall": null,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7
+      },
+      "challenging": {
+        "durationSec": 408.4,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 68281,
+        "actualApiCostUsd": 0,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 952500,
+        "premiumExactRate": 1.0,
+        "deductibleExactRate": 1.0,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.8053,
+        "complicationRecall": 1.0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7
+      }
+    },
+    "B_openai_terra_astra": {
+      "clean": {
+        "durationSec": 575.1,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 81723,
+        "actualApiCostUsd": 0.972277,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 1044500,
+        "premiumExactRate": 0.8571,
+        "deductibleExactRate": 0.7143,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7528,
+        "complicationRecall": null,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 7
+      },
+      "challenging": {
+        "durationSec": 554.9,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 91219,
+        "actualApiCostUsd": 1.066504,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 1044500,
+        "premiumExactRate": 0.8571,
+        "deductibleExactRate": 0.7143,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7714,
+        "complicationRecall": 1.0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "PARTIAL",
+        "layersEvaluated": 8
+      }
+    },
+    "C_gemini_38_flash": {
+      "clean": {
+        "durationSec": 1078.3,
+        "llmCalls": 11,
+        "failedCalls": 1,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 37548,
+        "actualApiCostUsd": 0.04725,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 952500,
+        "premiumExactRate": 1.0,
+        "deductibleExactRate": 1.0,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7528,
+        "complicationRecall": null,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": null,
+        "layersEvaluated": 0
+      },
+      "challenging": {
+        "durationSec": 141.4,
+        "llmCalls": 10,
+        "failedCalls": 7,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 12078,
+        "actualApiCostUsd": 0.019206,
+        "docsSucceeded": "3/9",
+        "canonicalPolicies": 4,
+        "summedCurrentPremium": 436500,
+        "premiumExactRate": 0.5714,
+        "deductibleExactRate": 0.5714,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": null,
+        "complicationRecall": 0.875,
+        "dataQualityGate": "BLOCKED",
+        "overallRecommendation": null,
+        "layersEvaluated": 0
+      }
+    },
+    "D_hybrid_qwen_astra": {
+      "clean": {
+        "durationSec": 545.0,
+        "llmCalls": 12,
+        "failedCalls": 1,
+        "fallbackCount": 0,
+        "fallbackEvents": [],
+        "totalTokens": 68395,
+        "actualApiCostUsd": 0.905013,
+        "docsSucceeded": "8/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 952500,
+        "premiumExactRate": 1.0,
+        "deductibleExactRate": 1.0,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7528,
+        "complicationRecall": null,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "TRADITIONAL",
+        "layersEvaluated": 7
+      }
+    },
+    "E_hybrid_fallback_astra": {
+      "challenging": {
+        "durationSec": 801.9,
+        "llmCalls": 12,
+        "failedCalls": 0,
+        "fallbackCount": 1,
+        "fallbackEvents": [
+          {
+            "triggered": true,
+            "triggerReason": "timeout",
+            "originatingProvider": "ollama",
+            "originatingModel": "qwen2.5:14b",
+            "fallbackProvider": "openai",
+            "fallbackModel": "gpt-6.3-astra",
+            "failureMessage": "The operation was aborted due to timeout",
+            "additionalInputTokens": 2538,
+            "additionalOutputTokens": 2076,
+            "additionalCostUsd": 0.116262,
+            "finalOutcome": "fallback_succeeded"
+          }
+        ],
+        "totalTokens": 77840,
+        "actualApiCostUsd": 0.967104,
+        "docsSucceeded": "9/9",
+        "canonicalPolicies": 7,
+        "summedCurrentPremium": 952500,
+        "premiumExactRate": 1.0,
+        "deductibleExactRate": 1.0,
+        "activeClaims": 330,
+        "incurredDelta": 0.0,
+        "reserveDelta": 0.0,
+        "reportedLossRatio": 0.7612,
+        "complicationRecall": 1.0,
+        "dataQualityGate": "QUALIFIED_PASS",
+        "overallRecommendation": "TRADITIONAL",
+        "layersEvaluated": 7
+      }
+    }
+  }
+}

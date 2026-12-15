@@ -87,6 +87,9 @@ describe('Phase 1: Stage 2 insurance program schema & enums', () => {
 		assert.deepEqual(INSURANCE_PROGRAM_JSON_SCHEMA.schema.required, [
 			'executiveSummary',
 			'policies',
+			'endorsements',
+			'historicalPremiums',
+			'historicalExposures',
 			'programWideFindings',
 			'missingInformation'
 		]);

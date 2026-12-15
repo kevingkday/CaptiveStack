@@ -1,0 +1,688 @@
+{
+  "executedAt": "2026-12-15T03:56:59.110Z",
+  "durationMs": 329793,
+  "totalCostUsd": 0.95103,
+  "toolCallsCount": 4,
+  "sanitizedQuery": "amateur golfer hole in one probability 165 yard par 3 prize indemnity actuarial benchmark",
+  "redactedItems": [],
+  "research": {
+    "researchSummary": "The Cascade Charity Golf Classic presents a low-frequency, high-severity prize indemnity exposure with a relatively well-defined maximum individual claim amount of $50,000. The principal actuarial uncertainty is the probability that an eligible amateur golfer will make a hole-in-one from a minimum distance of 165 yards under tournament conditions. A commonly circulated recreational golf rule of thumb is approximately one hole-in-one per 12,000 amateur attempts. However, no live external search results or verified statistical publications were supplied, so that figure cannot be treated as a verified external benchmark. For preliminary modeling, a candidate probability range of 1 in 24,000 to 1 in 6,000 eligible shots, with a central assumption of 1 in 12,000, is proposed entirely as AI_HYPOTHESIS. At 2,000 eligible shots annually, the central assumption produces approximately 0.1667 expected qualifying holes-in-one, a 15.35% probability of at least one qualifying occurrence, and an annual expected indemnity cost of approximately $8,333 if each occurrence is independently payable. If the $50,000 limit is instead a single annual aggregate, the central expected indemnity cost falls to approximately $7,676. These are illustrative mathematical projections, not verified experience, premium quotations, or a signed actuarial opinion. Source verification, exposure validation, and clarification of the policy's limit structure are required before underwriting reliance.",
+    "recommendedExposureMeasure": "One eligible, witnessed, first-attempt amateur tee shot on the designated insured par-3 hole, with a verified actual playing distance of at least 165 yards from the authorized teeing position to the pin. Count each covered attempt separately rather than counting golfers, registration entries, rounds, or tournaments. Exclude professional golfers, ineligible participants, mulligans, practice shots, unauthorized additional attempts, shots from nonqualifying tee positions, and attempts outside the insured competition period. Maintain an event-level exposure register containing tournament identifier, participant identifier, amateur eligibility, handicap or skill classification where available, actual tee-to-pin distance, tee position, date, course and hole identifier, witness confirmation, shot eligibility, and outcome. The preliminary annual exposure is 2,000 eligible shots across 20 tournaments, equivalent to an arithmetic average of 100 eligible shots per tournament. That average should not be substituted for actual tournament-level exposure counts when calculating event-level aggregate losses.",
+    "findings": [
+      {
+        "sourceTitle": "National Hole-in-One Registry — Hole-in-One Facts and Odds (industry research lead; verification required)",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Unverified literature lead, not a direct quotation: recreational golf industry materials commonly distinguish hole-in-one odds for average golfers, low-handicap golfers, and professional golfers. Approximately one occurrence per 12,000 average-golfer attempts is a frequently circulated rule of thumb. The original publication, exact numerical value, statistical denominator, and methodology have not been independently verified here.",
+        "populationBasis": "Potentially broad recreational and amateur golfer populations across varying skill levels, courses, hole lengths, and playing conditions. The actual underlying statistical population requires verification.",
+        "geographicApplicability": "Potentially relevant to North American recreational golf. Applicability to the insured regional charity tournaments is unconfirmed.",
+        "methodologicalLimitations": "No live source was available. Registry-based statistics may be affected by voluntary reporting, incomplete recording of unsuccessful attempts, selection bias, uncertain exposure denominators, and aggregation across materially different hole distances. The commonly circulated figure must not be interpreted as a verified estimate for a 165-yard tournament hole.",
+        "credibilityRating": "Low",
+        "relationshipToAssumption": "Provides a research lead for the provisional central frequency assumption of 1 in 12,000. Because the underlying publication and methodology have not been verified, the assumption is classified as AI_HYPOTHESIS rather than EXTERNAL_BENCHMARK."
+      },
+      {
+        "sourceTitle": "USGA and The R&A — Rules of Golf, Rule 6: Playing a Hole",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased reference requiring verification: Rule 6 addresses starting a hole, playing from the teeing area, the ball used in playing a hole, and completion of a hole. These provisions supply a framework for distinguishing a legitimate competitive tee shot from other attempts.",
+        "populationBasis": "Golfers participating under the Rules of Golf, including amateur competition participants.",
+        "geographicApplicability": "Broad international applicability where USGA and R&A Rules of Golf are adopted, subject to local competition rules.",
+        "methodologicalLimitations": "The Rules of Golf are normative sporting rules, not an empirical frequency study. They do not establish a hole-in-one probability, an insurance coverage definition, or a sufficient claims verification protocol.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Supports defining the insured exposure as a legitimate qualifying tee shot and developing policy provisions concerning authorized teeing areas, replacement balls, additional attempts, and valid completion of the hole."
+      },
+      {
+        "sourceTitle": "USGA and The R&A — Rules of Amateur Status, Rule 3: Prizes",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased reference requiring verification: the Rules of Amateur Status contain provisions governing prizes accepted by amateur golfers and an exception concerning qualifying hole-in-one prizes. The applicable current wording and competition requirements must be confirmed before policy issuance.",
+        "populationBasis": "Golfers subject to the applicable Rules of Amateur Status.",
+        "geographicApplicability": "Generally relevant to competitions governed by USGA, R&A, and affiliated national golf authorities, subject to applicable jurisdiction and competition rules.",
+        "methodologicalLimitations": "Amateur-status rules do not establish probability or claim severity. Amateur status does not imply average playing ability, and highly skilled competitive amateurs may satisfy amateur eligibility requirements.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Supports validating eligibility for the $50,000 prize and demonstrates why excluding professionals alone is insufficient to establish a homogeneous amateur frequency class."
+      },
+      {
+        "sourceTitle": "USGA and The R&A — World Handicap System, Rules of Handicapping",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased reference requiring verification: the World Handicap System provides standardized measures of demonstrated golfing ability and incorporates course and playing-condition considerations into handicapping procedures.",
+        "populationBasis": "Golfers maintaining recognized handicap records under participating golf associations.",
+        "geographicApplicability": "Broad international applicability, including North American amateur golf populations.",
+        "methodologicalLimitations": "A Handicap Index is not a direct measure of hole-in-one probability. It reflects broader scoring performance and does not independently establish approach-shot accuracy, dispersion, or ace frequency from 165 yards. Charity tournament participants may not maintain official handicaps.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Provides a candidate exposure segmentation variable for distinguishing novice, recreational, low-handicap, and elite amateur participants. No numerical handicap adjustment is supported by the currently available evidence."
+      },
+      {
+        "sourceTitle": "Casualty Actuarial Society — Basic Ratemaking, Werner and Modlin",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased methodological reference requiring verification: actuarial ratemaking commonly separates loss costs into claim frequency and claim severity and emphasizes selecting exposure measures that reflect the underlying opportunity for loss.",
+        "populationBasis": "General property and casualty insurance ratemaking applications rather than golf prize indemnity specifically.",
+        "geographicApplicability": "General actuarial methodology with broad applicability, particularly to North American property and casualty insurance.",
+        "methodologicalLimitations": "The reference supplies a methodological framework rather than empirical golf-specific probability estimates, dependence parameters, or prize indemnity expense provisions.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Supports modeling expected indemnity as eligible exposure multiplied by qualifying occurrence probability and conditional claim severity, with separate treatment of policy limits and aggregate coverage provisions."
+      },
+      {
+        "sourceTitle": "Actuarial Standards Board — ASOP No. 23, Data Quality",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased methodological reference requiring verification: actuarial analysis should consider the appropriateness, reasonableness, consistency, and limitations of available data and communicate material data deficiencies.",
+        "populationBasis": "Actuarial work involving the selection, review, and use of data.",
+        "geographicApplicability": "United States actuarial practice; useful as a methodological reference elsewhere, subject to applicable professional standards.",
+        "methodologicalLimitations": "This standard does not provide empirical hole-in-one probabilities or prescribe a particular statistical distribution. Applicable professional standards depend on jurisdiction and assignment.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Supports requiring documented exposure denominators, verified claim outcomes, source provenance, and explicit disclosure that proposed probabilities are unverified hypotheses."
+      },
+      {
+        "sourceTitle": "Actuarial Standards Board — ASOP No. 25, Credibility Procedures",
+        "sourceUrl": "internal-literature-reference-requires-verification",
+        "publicationDate": null,
+        "supportingExcerpt": "Paraphrased methodological reference requiring verification: credibility procedures address the degree of reliance placed on subject experience and relevant experience when developing actuarial estimates.",
+        "populationBasis": "Actuarial applications requiring evaluation or combination of subject and supplementary experience.",
+        "geographicApplicability": "United States actuarial practice; conceptually relevant to other jurisdictions subject to local professional standards.",
+        "methodologicalLimitations": "The standard does not prescribe a golf-specific credibility threshold or establish that any particular external dataset is comparable. Sparse occurrence data create substantial parameter uncertainty.",
+        "credibilityRating": "High",
+        "relationshipToAssumption": "Supports collecting multiple seasons of complete exposure and outcome data and appropriately supplementing them with independently verified comparable experience rather than treating a claim-free season as evidence of negligible risk."
+      }
+    ],
+    "proposedBenchmarkAssumptions": [
+      {
+        "parameterName": "Qualifying hole-in-one probability per eligible amateur tee shot",
+        "lowEstimate": "0.0000416667 (0.004167%; approximately 1 in 24,000)",
+        "baseEstimate": "0.0000833333 (0.008333%; approximately 1 in 12,000)",
+        "highEstimate": "0.0001666667 (0.016667%; approximately 1 in 6,000)",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The central assumption uses an unverified but commonly circulated recreational golf rule of thumb as a preliminary modeling anchor. The low and high scenarios halve and double the central probability to illustrate uncertainty concerning distance, golfer skill, course characteristics, tournament conditions, and benchmark reliability. This range is a sensitivity interval, not an empirically estimated confidence interval. No verified external probability statistic was available.",
+        "differencesFromInsuredPopulation": "General recreational golf estimates may combine shorter and longer par-3 holes, ordinary rounds and tournament play, highly heterogeneous golfing abilities, and varying course configurations. The insured population is restricted to amateurs taking eligible shots from at least 165 yards. The net effect of these differences has not been quantified."
+      },
+      {
+        "parameterName": "Expected qualifying occurrences per 1,000 eligible shots",
+        "lowEstimate": "0.041667 occurrences",
+        "baseEstimate": "0.083333 occurrences",
+        "highEstimate": "0.166667 occurrences",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as 1,000 multiplied by the proposed per-shot probability. This is a normalized frequency representation of the same underlying hypothesis, not independent supporting evidence.",
+        "differencesFromInsuredPopulation": "The calculation assumes the proposed probabilities represent the insured participant and hole mix. Actual frequency may vary by handicap, tournament, distance, and course."
+      },
+      {
+        "parameterName": "Expected annual qualifying hole-in-one count",
+        "lowEstimate": "0.083333 occurrences per season",
+        "baseEstimate": "0.166667 occurrences per season",
+        "highEstimate": "0.333333 occurrences per season",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as E[N] = n × p using the supplied annual exposure estimate of 2,000 eligible shots. The central scenario corresponds to one expected occurrence per 12,000 eligible shots, or six seasons at constant exposure. This is a long-run expectation, not a prediction that a claim will occur every six years. Independence is not required for this expected-count calculation when the applicable marginal probabilities are correctly specified.",
+        "differencesFromInsuredPopulation": "The supplied 2,000-shot exposure estimate has not been reconciled against actual attendance, participant eligibility, completed rounds, qualifying tee positions, or witnessed attempts."
+      },
+      {
+        "parameterName": "Annual probability of at least one qualifying hole-in-one",
+        "lowEstimate": "7.9957%",
+        "baseEstimate": "15.3524%",
+        "highEstimate": "28.3489%",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated using the homogeneous independent Bernoulli model, P(N ≥ 1) = 1 − (1 − p)^2000. The annual probability is lower than the corresponding expected occurrence count because multiple qualifying occurrences are possible. These are deterministic transformations of the hypothetical frequency assumptions, not independently observed statistics.",
+        "differencesFromInsuredPopulation": "Actual attempts may share course conditions, pin placements, weather, golfer characteristics, and tournament-specific effects. Repeat participants and heterogeneous shot probabilities may invalidate the homogeneous independent-shot model."
+      },
+      {
+        "parameterName": "Probability of at least one qualifying hole-in-one per illustrative 100-shot tournament",
+        "lowEstimate": "0.4158%",
+        "baseEstimate": "0.8299%",
+        "highEstimate": "1.6530%",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as 1 − (1 − p)^100 using the arithmetic average of 2,000 annual attempts across 20 tournaments. This assumption is particularly relevant if the policy provides a separate maximum payout for each tournament.",
+        "differencesFromInsuredPopulation": "The actual event sizes have not been supplied. Differences in attendance, hole difficulty, handicap mix, and tee distances could materially alter individual event probabilities."
+      },
+      {
+        "parameterName": "Conditional indemnity severity per payable qualifying occurrence",
+        "lowEstimate": "$50,000",
+        "baseEstimate": "$50,000",
+        "highEstimate": "$50,000",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The $50,000 amount is supplied in the risk description and proposed policy limit, not inferred from external claims statistics. The modeling hypothesis is that each covered qualifying occurrence produces a full $50,000 indemnity payment with no deductible, coinsurance, valuation adjustment, or partial settlement. The amount is held constant across frequency scenarios because the stated benefit is fixed. The provenance classification applies to the assumed payment mechanism, not to the client-supplied prize amount.",
+        "differencesFromInsuredPopulation": "A vehicle prize may involve actual acquisition cost, retail valuation, cash alternatives, taxes, delivery charges, or sponsor obligations that differ from the nominal prize amount. The wording governing multiple winners and the scope of the limit remains unconfirmed."
+      },
+      {
+        "parameterName": "Expected indemnity loss cost per eligible shot — independently payable occurrences",
+        "lowEstimate": "$2.08 per shot",
+        "baseEstimate": "$4.17 per shot",
+        "highEstimate": "$8.33 per shot",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as the proposed per-shot probability multiplied by $50,000. Unrounded amounts are approximately $2.083333, $4.166667, and $8.333333. These are expected indemnity costs before expenses, claim handling, commissions, taxes, risk margins, capital costs, reinsurance, and profit provisions.",
+        "differencesFromInsuredPopulation": "The calculation assumes every qualifying occurrence is independently payable at the full prize amount. A single-prize contract, aggregate limit, deductible, or prize-sharing provision would change the appropriate loss cost."
+      },
+      {
+        "parameterName": "Expected annual indemnity — $50,000 independently payable per qualifying occurrence",
+        "lowEstimate": "$4,166.67",
+        "baseEstimate": "$8,333.33",
+        "highEstimate": "$16,666.67",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as 2,000 × p × $50,000. This scenario assumes no annual or tournament aggregate restriction on independently payable qualifying occurrences. It is an illustrative pure indemnity expectation, not a recommended insurance premium.",
+        "differencesFromInsuredPopulation": "The proposed $50,000 policy limit may represent an aggregate rather than a per-occurrence limit. If multiple winners do not trigger separate full payments, this scenario overstates expected covered indemnity."
+      },
+      {
+        "parameterName": "Expected annual indemnity — maximum one $50,000 payment per tournament",
+        "lowEstimate": "$4,158.08",
+        "baseEstimate": "$8,299.05",
+        "highEstimate": "$16,529.91",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as 20 × $50,000 × [1 − (1 − p)^100], assuming exactly 100 eligible independent attempts per tournament, 20 separately limited tournaments, and one maximum covered payment per tournament. The corresponding maximum annual indemnity under this hypothetical structure is $1,000,000.",
+        "differencesFromInsuredPopulation": "Actual event-level exposure counts, whether limits reset between tournaments, and the treatment of multiple winners within a tournament are unknown. The supplied $50,000 limit does not establish that 20 separate limits are available."
+      },
+      {
+        "parameterName": "Expected annual indemnity — single $50,000 annual aggregate limit",
+        "lowEstimate": "$3,997.86",
+        "baseEstimate": "$7,676.21",
+        "highEstimate": "$14,174.43",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as $50,000 × [1 − (1 − p)^2000]. This scenario assumes the first covered occurrence exhausts the annual policy limit and no reinstatement or additional prize is insured. It illustrates the financial significance of distinguishing a per-occurrence benefit from an annual aggregate limit.",
+        "differencesFromInsuredPopulation": "The policy wording has not established that the $50,000 limit applies once across all 20 tournaments. If separate prizes are insured at each tournament, this scenario understates expected indemnity."
+      },
+      {
+        "parameterName": "Annual probability of zero qualifying occurrences",
+        "lowEstimate": "92.0043%",
+        "baseEstimate": "84.6476%",
+        "highEstimate": "71.6511%",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "Calculated as (1 − p)^2000. The estimates correspond respectively to the low-, base-, and high-frequency scenarios, so the no-occurrence probability decreases as underlying risk increases. Under the central hypothesis, a claim-free year is the most likely outcome and provides limited evidence that the assumed frequency is excessive.",
+        "differencesFromInsuredPopulation": "The calculation assumes fixed annual exposure and homogeneous independent attempts. Reported claim-free experience may also reflect ineligible shots, verification failures, incomplete reporting, or coverage restrictions rather than an absence of actual holes-in-one."
+      }
+    ],
+    "evidenceGaps": [
+      "No live external search results were provided. Every literature reference uses the required placeholder URL and requires independent retrieval, publication-date confirmation, and verification against the original source.",
+      "No proposed numerical frequency range qualifies as EXTERNAL_BENCHMARK on the evidence currently available. All proposed statistical assumptions and derived loss projections are classified as AI_HYPOTHESIS. The $50,000 prize and 2,000-shot exposure are supplied risk inputs rather than external empirical benchmarks.",
+      "The frequently circulated estimate of approximately one hole-in-one per 12,000 amateur attempts has not been verified against a primary statistical publication with a documented numerator, denominator, sample period, population definition, and estimation methodology.",
+      "No verified empirical dataset specifically measures the probability of a qualifying amateur hole-in-one from 165 yards or longer under comparable charity tournament conditions.",
+      "No historical insured exposure register, prior prize indemnity claims, qualifying occurrence records, near-miss records, or claim denial information has been supplied.",
+      "Obtain complete shot-level or tournament-level exposure and occurrence data, including unsuccessful shots. A registry containing only successful holes-in-one cannot independently establish a credible per-shot probability.",
+      "The actual distribution of tee-to-pin distances above the 165-yard minimum is unknown. A minimum distance should not be treated as the mean or exact distance of all covered attempts.",
+      "The amateur participant skill distribution is unknown. Obtain handicap bands, proportions of elite competitive amateurs, participants without official handicaps, and repeat-participant information before developing skill-specific adjustments.",
+      "The professional exclusion requires precise wording covering relevant professional designations and former professionals where appropriate. Amateur status should be determined under the applicable governing rules rather than inferred solely from the absence of PGA or CPGA membership.",
+      "No empirical adjustment is supported for green size, green slope, elevation change, prevailing wind, weather, pin accessibility, terrain, tee elevation, course difficulty, or tournament format.",
+      "The 2,000 annual exposure estimate requires reconciliation against actual eligible and witnessed attempts. Tournament registrations may overstate or understate covered exposures, especially in scramble formats or where additional attempts are sold.",
+      "The assumed independence of shots has not been tested. Shared event conditions, common course characteristics, repeated golfers, and tournament-level heterogeneity may affect aggregate probabilities and loss distributions.",
+      "The $50,000 limit must be identified as per winner, per occurrence, per tournament, or annual aggregate. Confirm prize-sharing, multiple-winner provisions, reinstatements, and whether coverage terminates after the first successful shot.",
+      "Clarify whether vehicle prizes are indemnified at retail value, sponsor acquisition cost, actual replacement cost, or a contractual cash amount. Confirm the treatment of taxes, delivery charges, promotional costs, and any cash alternative.",
+      "Review applicable USGA, R&A, and national amateur-status prize provisions using currently effective official publications. Confirm that the competition format and prize structure satisfy applicable requirements.",
+      "Establish enforceable witness requirements, distance-measurement procedures, participant eligibility documentation, evidence retention obligations, and claim adjudication procedures. No empirical claim denial or fraud adjustment has been assumed.",
+      "The proposed low and high probability scenarios are deliberately judgmental sensitivity stresses, not statistical confidence bounds, credibility intervals, or demonstrated limits on the true risk. Actual frequency could fall outside the proposed range.",
+      "Approximately 0.1667 expected annual occurrences under the central scenario imply very sparse subject experience. Even multiple claim-free seasons would not, by themselves, establish that the exposure is materially safer than the preliminary assumption.",
+      "No verified specialty prize indemnity insurer loss experience, insurance portfolio data, comparable policy terms, or independently documented underwriting studies were available. Commercial premium quotations should not be reverse-engineered into physical occurrence probabilities without separating expenses, margins, limits, and underwriting selection.",
+      "No deterministic calculation tool was available for invocation in this environment. Explicit formulas have been supplied so that all illustrative numerical projections can be independently reproduced and validated before use.",
+      "No provisions have been estimated for acquisition expenses, administration, claim adjustment costs, reinsurance, taxes, commissions, capital requirements, risk margins, or underwriting profit. Expected indemnity must not be interpreted as a sufficient commercial premium.",
+      "This report is preliminary research and assumption development only. It is not a signed actuarial opinion, a certification of rate adequacy, or a recommendation to bind coverage without additional verification."
+    ]
+  },
+  "deterministicTools": {
+    "binomialBase": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "bernoulli_binomial_model",
+      "status": "Completed",
+      "dataset_version": "prize-indemnity-v1",
+      "assumption_versions": {},
+      "methodology": "Exact Discrete Binomial(n, p) Event & Payout Model",
+      "parameters": {
+        "exposure_trials_n": 2000,
+        "event_probability_p": 0.00008,
+        "payout_per_event": 50000,
+        "expense_and_margin_load_pct": 0.25
+      },
+      "random_seed": null,
+      "computed_at": "2026-12-15T03:53:14.376173+00:00",
+      "reproducibility_hash": "fe45d41a9e9d3ea2",
+      "warnings": [
+        "Binomial model assumes independent and identically distributed (i.i.d.) trials with constant probability p. Skill heterogeneity, course conditions, or correlated weather/event factors can introduce overdispersion."
+      ],
+      "limitations": [],
+      "output": {
+        "expected_events": 0.16,
+        "std_events": 0.399984,
+        "expected_loss": 8000,
+        "std_loss": 19999.2,
+        "cv_loss": 2.4999,
+        "pure_premium_per_trial": 4,
+        "indicated_gross_premium_with_load": 10666.67,
+        "prob_zero_events": 0.852138,
+        "prob_at_least_one_event": 0.147862,
+        "quantiles": {
+          "p50": 0,
+          "p75": 0,
+          "p90": 50000,
+          "p95": 50000,
+          "p99": 100000,
+          "p995": 100000
+        },
+        "pmf_table": [
+          {
+            "events_k": 0,
+            "loss_amount": 0,
+            "probability": 0.852138,
+            "cumulative_prob": 0.852138
+          },
+          {
+            "events_k": 1,
+            "loss_amount": 50000,
+            "probability": 0.136353,
+            "cumulative_prob": 0.988491
+          },
+          {
+            "events_k": 2,
+            "loss_amount": 100000,
+            "probability": 0.010904,
+            "cumulative_prob": 0.999395
+          },
+          {
+            "events_k": 3,
+            "loss_amount": 150000,
+            "probability": 0.000581,
+            "cumulative_prob": 0.999976
+          },
+          {
+            "events_k": 4,
+            "loss_amount": 200000,
+            "probability": 0.000023,
+            "cumulative_prob": 0.999999
+          },
+          {
+            "events_k": 5,
+            "loss_amount": 250000,
+            "probability": 0.000001,
+            "cumulative_prob": 1
+          },
+          {
+            "events_k": 6,
+            "loss_amount": 300000,
+            "probability": 0,
+            "cumulative_prob": 1
+          }
+        ],
+        "parameter_uncertainty_band": {
+          "low_p": 0.00005,
+          "low_expected_loss": 5000,
+          "base_p": 0.00008,
+          "base_expected_loss": 8000,
+          "high_p": 0.000125,
+          "high_expected_loss": 12500
+        }
+      }
+    },
+    "aggSim": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "aggregate_loss_simulation",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Seeded Monte Carlo Aggregate Loss Simulation (20000 trials)",
+      "parameters": {
+        "model_type": "binomial_fixed",
+        "exposure_trials_n": 2000,
+        "event_probability_p": 0.00008,
+        "payout_per_event": 50000,
+        "n_simulations": 20000,
+        "random_seed": 20261214
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:53:14.379807+00:00",
+      "reproducibility_hash": "806c835d6137f521",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "trials": 20000,
+        "mean": 8270,
+        "std": 20202.17,
+        "p50": 0,
+        "p75": 0,
+        "p90": 50000,
+        "p95": 50000,
+        "p99": 100000,
+        "tvar_95": 53876.22,
+        "tvar_99": 103125,
+        "max_simulated": 150000,
+        "prob_zero_loss": 0.8465
+      }
+    },
+    "adverse": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "adverse_loss_scenarios",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "Prospective Deterministic-Parameter Stress Testing (Frequency, Severity & Combined Shocks)",
+      "parameters": {
+        "base_model_type": "binomial_fixed"
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:53:14.398775+00:00",
+      "reproducibility_hash": "009f29d8287fdda6",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "baseline": {
+          "expected_gross_loss": 8270,
+          "expected_retained_loss": 8270,
+          "expected_transferred_loss_theoretical": 0,
+          "retained_share_pct": 100,
+          "retained_p75": 0,
+          "retained_p90": 50000,
+          "retained_p95": 50000,
+          "retained_p99": 100000,
+          "retained_tvar_95": 53876.22,
+          "prob_aggregate_cap_breach": null
+        },
+        "frequency_shock": {
+          "expected_gross_loss": 12402.5,
+          "expected_retained_loss": 12402.5,
+          "expected_transferred_loss_theoretical": 0,
+          "retained_share_pct": 100,
+          "retained_p75": 0,
+          "retained_p90": 50000,
+          "retained_p95": 50000,
+          "retained_p99": 100000,
+          "retained_tvar_95": 56247.17,
+          "prob_aggregate_cap_breach": null
+        },
+        "severity_shock": {
+          "expected_gross_loss": 16462.5,
+          "expected_retained_loss": 16462.5,
+          "expected_transferred_loss_theoretical": 0,
+          "retained_share_pct": 100,
+          "retained_p75": 50000,
+          "retained_p90": 50000,
+          "retained_p95": 50000,
+          "retained_p99": 100000,
+          "retained_tvar_95": 58284.65,
+          "prob_aggregate_cap_breach": null
+        },
+        "combined_adverse_shock": {
+          "expected_gross_loss": 20347.5,
+          "expected_retained_loss": 20347.5,
+          "expected_transferred_loss_theoretical": 0,
+          "retained_share_pct": 100,
+          "retained_p75": 50000,
+          "retained_p90": 50000,
+          "retained_p95": 100000,
+          "retained_p99": 100000,
+          "retained_tvar_95": 106869.01,
+          "prob_aggregate_cap_breach": null
+        }
+      }
+    },
+    "sensitivity": {
+      "engine_version": "python-actuarial-v1.0.0",
+      "tool_name": "sensitivity_analysis",
+      "status": "Completed",
+      "dataset_version": "v1",
+      "assumption_versions": {},
+      "methodology": "One-way sensitivity sweep on `event_probability_p`",
+      "parameters": {
+        "target_parameter": "event_probability_p",
+        "base_value": 0.00008,
+        "multipliers": [
+          0.625,
+          1,
+          1.5625,
+          2
+        ]
+      },
+      "random_seed": 20261214,
+      "computed_at": "2026-12-15T03:53:14.402279+00:00",
+      "reproducibility_hash": "4269cffd24fc1f94",
+      "warnings": [],
+      "limitations": [],
+      "output": {
+        "grid": [
+          {
+            "multiplier": 0.625,
+            "parameter_value": 0.00005,
+            "expected_gross_loss": 4995,
+            "expected_retained_loss": 4995,
+            "retained_p95": 50000,
+            "retained_p99": 50000
+          },
+          {
+            "multiplier": 1,
+            "parameter_value": 0.00008,
+            "expected_gross_loss": 8145,
+            "expected_retained_loss": 8145,
+            "retained_p95": 50000,
+            "retained_p99": 100000
+          },
+          {
+            "multiplier": 1.5625,
+            "parameter_value": 0.000125,
+            "expected_gross_loss": 12700,
+            "expected_retained_loss": 12700,
+            "retained_p95": 50000,
+            "retained_p99": 100000
+          },
+          {
+            "multiplier": 2,
+            "parameter_value": 0.00016,
+            "expected_gross_loss": 16355,
+            "expected_retained_loss": 16355,
+            "retained_p95": 50000,
+            "retained_p99": 100000
+          }
+        ]
+      }
+    }
+  },
+  "modelling": {
+    "methodologySelectionRationale": "Select an exact discrete Bernoulli/Binomial frequency model with deterministic fixed-benefit severity for the Cascade Charity Golf Classic prize indemnity program. Each eligible, independently witnessed amateur tee shot represents a discrete opportunity for a qualifying occurrence. The contractual prize creates a fixed financial consequence rather than a continuously distributed claim amount. This structure makes exact enumeration of the annual payout distribution preferable to conventional commercial casualty frequency-severity modelling. The deterministic Python Actuarial Service's exact Binomial results are the primary quantitative basis, with seeded aggregate simulation used for corroboration, tail diagnostics and scenario analysis. The selected model assumes independently payable qualifying occurrences; confirmation of the contractual limit structure is a prerequisite to underwriting reliance.",
+    "selectedFrequencyModel": "Exact Binomial distribution with 2,000 eligible annual trials and a provisional constant qualifying-event probability of 0.00008 per trial. Individual attempts follow Bernoulli distributions, with annual qualifying occurrences represented by their aggregate count. The authoritative service reports expected annual occurrences of 0.16 and a standard deviation of 0.399984. The probability parameter is an AI_HYPOTHESIS, not an empirically calibrated rate or verified external benchmark. The deterministic service parameterization supersedes the illustrative research assumptions for this quantitative analysis.",
+    "selectedSeverityModel": "Deterministic fixed-benefit severity of $50,000 per independently payable qualifying occurrence. The model assumes full contractual payment without deductible, coinsurance, prize sharing, valuation adjustment or aggregate exhaustion. A continuous severity distribution is inappropriate unless subsequent contractual review identifies genuine variability in covered settlement amounts. Cash and vehicle prize settlement provisions require separate verification.",
+    "alternativeModelsConsidered": [
+      "Exact Bernoulli annual payout model: Appropriate if the contract terminates after the first qualifying occurrence or provides a single annual aggregate prize. Requires a revised deterministic service calculation.",
+      "Tournament-level Bernoulli aggregation: Appropriate if each tournament has a separately resetting prize limit. Requires actual eligible exposure counts by tournament and confirmation of multiple-winner provisions.",
+      "Poisson-Binomial model: Appropriate when qualifying probabilities differ materially across golfers, handicap classifications, tee distances, courses or tournament conditions, provided credible segment-specific probabilities become available.",
+      "Beta-Binomial or hierarchical event-level model: Appropriate for shared tournament risk factors, latent probability variation and positive within-event dependence. Calibration requires credible event-level observations.",
+      "Poisson frequency approximation: Potentially useful for independent rare events, but unnecessarily approximate given the availability of exact Binomial calculations and a defined exposure count.",
+      "Negative Binomial frequency model: Potential alternative if credible experience establishes material overdispersion, although a bounded trial-based hierarchical model would better preserve the underlying exposure structure.",
+      "Compound frequency-severity models with Lognormal or Gamma severity: Not selected because the proposed contractual benefit is fixed rather than continuously distributed.",
+      "Development-triangle reserving methods: Not selected for prospective frequency estimation because no historical development triangles or sufficiently mature claims history have been supplied."
+    ],
+    "diagnosticInterpretation": "The exact Binomial service reports a zero-occurrence probability of 0.852138 and an at-least-one-occurrence probability of 0.147862. The annual loss standard deviation is $19,999.20 and the loss coefficient of variation is 2.4999, indicating substantial volatility relative to expected indemnity. The exact distribution assigns probability 0.136353 to a $50,000 loss, 0.010904 to a $100,000 loss and 0.000581 to a $150,000 loss. The seeded Monte Carlo simulation used 20,000 trials and produced a mean of $8,270, standard deviation of $20,202.17 and zero-loss probability of 0.8465. Its reported loss percentiles agree with the corresponding exact Binomial percentiles. Differences between exact and simulated means are consistent with simulation variability; the exact expectation remains the preferred central estimate. This agreement supports computational consistency under the selected assumptions, but does not validate the underlying probability assumption, exposure quality or independence assumption. No empirical goodness-of-fit test, dispersion test, back-test or credibility calibration is possible from the supplied experience. The adverse scenario labelled severity_shock requires implementation review because its reported loss quantiles retain the original fixed-benefit increments; the supplied output does not establish how the severity shock was implemented.",
+    "prospectiveLossSummary": "Under the authoritative exact Binomial base case, expected annual gross indemnity is $8,000 and pure premium per eligible trial is $4. The deterministic service reports an indicated gross premium with load of $10,666.67 using an expense-and-margin load parameter of 0.25. This loaded result is illustrative and is not a validated commercial premium recommendation. Exact annual loss percentiles are P50 = $0, P75 = $0, P90 = $50,000, P95 = $50,000, P99 = $100,000 and P99.5 = $100,000. The independently payable occurrence interpretation permits annual losses above the individual prize amount. If the proposed policy limit instead applies across the entire season or separately by tournament, these projections must be replaced with deterministic calculations reflecting the actual contractual payout mechanism. The preliminary research projections are not substituted for the authoritative service results.",
+    "uncertaintyAndTailAssessment": "Parameter uncertainty is material because no verified insured experience or comparable external statistical dataset supports the selected qualifying-event probability. The exact service's parameter uncertainty band reports expected annual losses of $5,000 at p = 0.00005, $8,000 at p = 0.00008 and $12,500 at p = 0.000125. These are judgmental sensitivity scenarios, not confidence intervals or empirically established bounds. The separate simulated sensitivity sweep reports expected gross losses of $4,995, $8,145, $12,700 and $16,355 at probabilities of 0.00005, 0.00008, 0.000125 and 0.00016 respectively. Simulated retained P95 remains $50,000 throughout this sweep, while retained P99 ranges from $50,000 to $100,000. The aggregate simulation reports TVaR95 of $53,876.22, TVaR99 of $103,125 and maximum simulated loss of $150,000. The simulated maximum is not a contractual or theoretical maximum. The exact probability mass table includes higher payout amounts. Because the distribution is discrete, the service's TVaR treatment of probability mass at the percentile threshold should be confirmed before capital reliance. Adverse scenario expected gross losses are $8,270 for the simulated baseline, $12,402.50 for the frequency shock, $16,462.50 for the severity shock and $20,347.50 for the combined adverse shock. The combined adverse scenario reports retained P95 of $100,000 and retained TVaR95 of $106,869.01. Severity-labelled and combined stress results should remain exploratory pending verification of shock definitions and contractual consistency. Shared weather, course conditions, pin placement and participant selection could introduce dependence or heterogeneity not captured by the base distribution. The reported conditional percentiles do not incorporate a calibrated distribution of parameter uncertainty.",
+    "retentionComparisonInsights": "The supplied adverse-scenario service models full retention, reporting retained_share_pct of 100 and theoretical expected transferred loss of $0 across all scenarios. Simulated baseline expected retained loss is $8,270, retained P95 is $50,000, retained P99 is $100,000 and retained TVaR95 is $53,876.22. Under the combined adverse scenario, expected retained loss is $20,347.50, retained P95 is $100,000, retained P99 is $100,000 and retained TVaR95 is $106,869.01. The full-retention structure therefore exposes the captive to concentrated, discrete prize payments, including multiple payable occurrences. No alternative attachment points, aggregate protections, quota shares or excess structures have been evaluated by the supplied service. Aggregate-cap breach probability is reported as null, not zero. A meaningful retention comparison requires deterministic reruns of candidate contractual structures, incorporating transferred-loss calculations, applicable limits, reinstatements, expenses, counterparty considerations and the captive's liquidity and capital constraints. No conclusion is made regarding the availability, pricing or placement of reinsurance.",
+    "materialAssumptions": [
+      {
+        "category": "Exposure",
+        "title": "Annual eligible exposure volume",
+        "valueText": "2,000 eligible amateur tee-shot trials annually.",
+        "provenanceType": "CLIENT_ESTIMATE",
+        "rationale": "The proposed annual exposure was supplied in the product specification and adopted by the deterministic service. It has not been reconciled to completed, eligible and independently witnessed attempts.",
+        "sensitivityRange": "No authoritative exposure-volume sensitivity was supplied. Test lower and higher eligible attendance using reconciled tournament-level exposure estimates."
+      },
+      {
+        "category": "Exposure",
+        "title": "Definition of a covered trial",
+        "valueText": "An authorized, independently witnessed, first-attempt amateur tee shot satisfying the contractual minimum distance and competition eligibility requirements.",
+        "provenanceType": "CLIENT_ESTIMATE",
+        "rationale": "The definition reflects proposed client eligibility conditions. Registration counts and total golf participation are not sufficient substitutes for insured attempts.",
+        "sensitivityRange": "Evaluate alternative eligibility treatments for additional attempts, shortened holes, incomplete rounds, unauthorized tees and verification failures."
+      },
+      {
+        "category": "Frequency",
+        "title": "Base qualifying-event probability",
+        "valueText": "0.00008 per eligible trial.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "This is the provisional probability used by the authoritative deterministic service. No verified external study or complete insured experience establishes its applicability to the proposed tournament population.",
+        "sensitivityRange": "Exact service band: 0.00005 to 0.000125. Extended simulated stress: 0.00016."
+      },
+      {
+        "category": "Frequency",
+        "title": "Independent and identically distributed eligible trials",
+        "valueText": "The base model assumes independent attempts with a common qualifying-event probability.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "This assumption enables exact homogeneous Binomial modelling but has not been statistically tested. Shared conditions, repeat participants and differences in amateur ability may invalidate it.",
+        "sensitivityRange": "Compare against heterogeneous Poisson-Binomial and event-level hierarchical or Beta-Binomial specifications when supporting data become available."
+      },
+      {
+        "category": "Severity",
+        "title": "Nominal insured prize amount",
+        "valueText": "$50,000.",
+        "provenanceType": "CLIENT_ESTIMATE",
+        "rationale": "The prize amount is supplied in the proposed product terms and reproduced in the deterministic service parameters. It is not an estimate derived from historical claim severity.",
+        "sensitivityRange": "Hold fixed under the stated prize structure. Reassess if vehicle valuation, cash substitution or covered ancillary costs alter the contractual obligation."
+      },
+      {
+        "category": "Severity",
+        "title": "Full fixed-benefit payment mechanism",
+        "valueText": "$50,000 payable for each independently covered qualifying occurrence.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The deterministic model assumes that a valid qualifying occurrence produces the entire nominal benefit without deductible, partial settlement, coinsurance or prize sharing. Executed policy wording has not been provided.",
+        "sensitivityRange": "Test actual acquisition cost, contractual cash value, shared prizes and other settlement mechanisms if supported by final wording."
+      },
+      {
+        "category": "Coverage structure",
+        "title": "Independently payable occurrences without aggregate exhaustion",
+        "valueText": "The base calculation permits separate full payments for multiple qualifying occurrences.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "This interpretation is embedded in the supplied fixed-payout Binomial model. The proposed policy limit does not establish whether the limit applies per winner, per tournament or across the insured season.",
+        "sensitivityRange": "Rerun under separate per-occurrence, per-tournament aggregate and annual aggregate structures, including applicable termination and reinstatement provisions."
+      },
+      {
+        "category": "Pricing",
+        "title": "Expense and margin load",
+        "valueText": "0.25, as parameterized in the deterministic service.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The load is a supplied modelling parameter without documented expense studies, commission schedules, capital charges or consultant approval. It should not be treated as a verified expense provision.",
+        "sensitivityRange": "No authoritative loading sensitivity was supplied. Replace with a documented program-specific expense, risk and margin budget."
+      },
+      {
+        "category": "Risk transfer",
+        "title": "Full retention in supplied adverse scenarios",
+        "valueText": "Retained share of 100% with theoretical expected transferred loss of $0.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "The adverse-scenario outputs reflect a full-retention modelling configuration rather than an executed risk-transfer arrangement or approved captive retention strategy.",
+        "sensitivityRange": "Evaluate candidate occurrence and aggregate retention structures through additional deterministic service runs."
+      },
+      {
+        "category": "Claims and data quality",
+        "title": "No explicit claim denial, reporting failure or fraud adjustment",
+        "valueText": "The model treats each qualifying covered outcome as payable under the assumed benefit mechanism.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "No adjudication history, witness-failure records, fraud studies, denied-claim experience or reporting completeness assessment was supplied.",
+        "sensitivityRange": "Investigate separate physical occurrence, eligibility, reporting, verification and payment probabilities when credible observations are available."
+      },
+      {
+        "category": "Uncertainty",
+        "title": "Frequency sensitivity scenarios",
+        "valueText": "Exact parameter band of 0.00005, 0.00008 and 0.000125, supplemented by a simulated stress at 0.00016.",
+        "provenanceType": "AI_HYPOTHESIS",
+        "rationale": "These values are deterministic-service scenario inputs rather than statistically estimated confidence limits. Their use provides provisional decision support without establishing empirical credibility.",
+        "sensitivityRange": "The true risk may fall outside the supplied scenarios. Extend stresses after obtaining comparable experience and evaluating event-level dependence."
+      }
+    ],
+    "limitationsRequiringActuarialJudgment": [
+      "No material statistical assumption currently qualifies as OBSERVED_EMPIRICAL or EXTERNAL_BENCHMARK. The supplied research references remain unverified leads. No documented CONSULTANT_ASSUMPTION has been identified. Client-supplied proposed terms are distinguished from AI_HYPOTHESIS modelling interpretations.",
+      "Frequency credibility is exceptionally limited. No complete subject exposure or occurrence history is available, and a claim-free season would provide limited evidence against the selected rare-event probability.",
+      "Censoring: Historical paid-claim records, if subsequently provided, may omit pending, disputed, unreported or unresolved occurrences at the valuation date. Aggregate exhaustion may also censor the financial observation of subsequent physical occurrences. These mechanisms must be identified before frequency calibration.",
+      "Truncation and selection bias: Successful-shot registries omit the unsuccessful exposure denominator. Claims-only datasets may exclude ineligible, denied or post-exhaustion occurrences. Professional exclusions, distance restrictions and participant selection also prevent unadjusted application of broad recreational golf statistics.",
+      "Missing development triangles: No paid, incurred, reported-count or exposure-development triangles were supplied. Historical reporting and settlement patterns cannot be independently established, and conventional development factors should not be inferred.",
+      "Open-reserve immaturity: No open-claim inventory, case reserves, settlement dates or outstanding disputes were supplied. Outstanding liabilities and incurred-but-not-reported exposure cannot be quantified. A fixed benefit does not eliminate verification delays or coverage disputes.",
+      "The exact Binomial model assumes homogeneous independent trials. Participant skill heterogeneity and shared event conditions may materially change the annual loss distribution, particularly the likelihood of multiple qualifying events.",
+      "The contractual limit interpretation is unresolved and could materially change expected indemnity, tail exposure and the appropriate mathematical model.",
+      "The probability sensitivity band is not a statistical confidence interval. Sampling uncertainty, model uncertainty and uncertainty regarding the insured population have not been jointly quantified.",
+      "The adverse scenario tool does not disclose the complete shock parameterization. Severity-related scenarios require validation against the fixed-benefit contract before use in pricing or capital decisions.",
+      "The simulated TVaR convention should be independently reconciled to the discrete loss distribution, particularly where substantial probability mass occurs at a percentile threshold.",
+      "The gross premium illustration is not evidence of rate adequacy. Program-specific expenses, claims handling, acquisition costs, taxes, capital requirements, risk margins and any actual risk-transfer costs remain unverified.",
+      "The analysis relies on the supplied completed deterministic service outputs; no additional service executions or independent empirical calibrations were performed.",
+      "This preliminary new-program modelling assessment is not a signed actuarial opinion, certification of rate adequacy, binding recommendation or representation of reinsurance market availability."
+    ],
+    "additionalResearchOrDataNeeded": [
+      "Obtain final policy wording specifying the insured prize, multiple-winner treatment, occurrence definition, aggregate limits, tournament resets, reinstatements, prize sharing and termination following a qualifying occurrence.",
+      "Obtain a complete event-level exposure register covering successful and unsuccessful attempts, participant eligibility, handicap classification, repeat participation, actual tee-to-pin distance, course, hole, tournament, witness status and shot outcome.",
+      "Reconcile projected annual eligible attempts against tournament attendance, completed rounds, competition format, authorized tee positions and exclusions.",
+      "Independently retrieve and verify the primary statistical sources underlying amateur hole-in-one odds, including publication dates, sample populations, unsuccessful-shot denominators, observation periods, hole distances and reporting methodology.",
+      "Seek credible comparable prize indemnity portfolio experience with matching eligibility conditions, distance restrictions, claims verification practices, coverage limits and independently documented exposure counts.",
+      "Collect historical qualifying occurrences, reported claims, denied claims, pending investigations, settlement amounts, reporting dates, payment dates and case-reserve movements. Develop appropriate reporting and settlement analyses when experience permits.",
+      "Obtain tournament-level information on weather, elevation, green characteristics, pin location, course difficulty and participant skill mix to assess heterogeneity and within-event dependence.",
+      "Verify current applicable amateur-status and prize eligibility requirements, professional exclusions, distance-measurement protocols, witnessing requirements and evidence retention procedures.",
+      "Establish whether vehicle indemnification reflects contractual cash value, retail value, acquisition cost or replacement cost, including the treatment of taxes, delivery charges and sponsor obligations.",
+      "Request additional deterministic exact calculations for annual aggregate and tournament-level aggregate coverage, using actual event exposure distributions rather than assumed uniform tournament sizes.",
+      "Request deterministic dependence and heterogeneity sensitivities, including event-level probability variation, and evaluate their impact on discrete tail probabilities and aggregate losses.",
+      "Obtain complete adverse-shock specifications and reproduce the severity and combined scenarios with explicit frequency and contractual payout parameters. Confirm the service's discrete TVaR definition.",
+      "Request comparative deterministic retention and transfer scenarios covering proposed attachment points, limits, aggregate protections and reinstatement provisions, without assuming that any structure is commercially available.",
+      "Develop a documented operating expense, claims administration, acquisition, capital and risk-margin budget before considering a commercial premium indication.",
+      "Obtain qualified actuarial review of assumption credibility, coverage interpretation, parameter uncertainty, captive liquidity requirements and prospective capital adequacy before underwriting reliance."
+    ]
+  },
+  "methodologyReview": {
+    "verdict": "REVISIONS_REQUIRED",
+    "executiveAuditSummary": "The exact Binomial frequency model with deterministic $50,000 severity is mathematically appropriate as a conditional, preliminary model for independently payable qualifying occurrences. Independent analytical recalculation confirms the principal exact Python outputs, including the $8,000 expected annual indemnity, $4.00 pure premium per eligible shot, approximately 14.7862% annual occurrence probability, and reported loss percentiles. However, computational correctness does not establish actuarial adequacy. The principal frequency assumption is unsupported by verified empirical evidence, the contractual limit structure is unresolved, annual exposure has not been reconciled, and dependence and parameter uncertainty have not been adequately quantified. More seriously, the reported simulated TVaR95 appears to use a threshold-conditional definition that materially understates conventional worst-5% expected shortfall, while the severity-labelled adverse scenario is inconsistent with a severity-only shock to the stated fixed-benefit model. The gross premium loading and full-retention configuration also lack independent justification. The modelling agent appropriately acknowledges many of these limitations, including censoring and claims immaturity, but disclosure does not substitute for corrective calculations. A mandatory revision cycle is required before underwriting, pricing, retention selection, or capital reliance. The methodology remains suitable for exploratory scenario analysis subject to the qualifications detailed below.",
+    "auditDimensions": {
+      "dataCompleteness": "MATERIAL DEFICIENCY. No complete historical exposure register, qualifying occurrence history, claims inventory, reporting history, participant skill distribution, tournament-level exposure allocation, or executed coverage wording has been supplied. All cited external references use verification placeholders rather than independently retrievable evidence. The research appropriately identifies these limitations, but the deterministic calculations provide no additional empirical support. The engine's empty assumption_versions fields and inconsistent dataset identifiers ('prize-indemnity-v1' versus 'v1') weaken assumption lineage and reproducibility controls. Reproducibility hashes demonstrate neither input validity nor independent verification. Obtain source-level data, documented reconciliation procedures, data-quality results, observation periods, and version-controlled assumption records.",
+      "exposureDefinitions": "CONDITIONALLY ACCEPTABLE, SUBJECT TO VALIDATION. An eligible, independently witnessed first-attempt amateur tee shot is an appropriate exposure unit because it represents the opportunity for a covered occurrence. Registrations, golfers, rounds, and tournament counts are not interchangeable with eligible attempts. The assumed 2,000 annual trials remain an unreconciled client estimate. The proposed minimum distance of 165 yards must not be treated as an observed average or uniform playing distance. The treatment of scramble formats, multiple tee positions, incomplete rounds, additional purchased attempts, replacement shots, repeated participants, and witness failures requires explicit contractual and operational rules. If coverage terminates following a successful shot, distinguish potential scheduled opportunities from actual covered attempts; the resulting payout process is no longer an unrestricted 2,000-trial payment model.",
+      "claimFrequencyMethodology": "MATERIAL REVISION REQUIRED. The Binomial formulation is correct conditional on fixed exposure, homogeneous probability, and independent trials. Independent recalculation gives E[N] = 2,000 × 0.00008 = 0.16 and SD[N] = sqrt(2,000 × 0.00008 × 0.99992) = 0.399984. However, p = 0.00008 represents one occurrence per 12,500 attempts, not the research hypothesis of one per 12,000 attempts. The resulting $8,000 expected loss is 4% below the research central projection of $8,333.33. No empirical or actuarial justification establishes why the service parameter should supersede the research assumption. The model also conflates qualifying physical occurrence probability with ultimate payable claim probability unless eligibility, verification, and adjudication are perfectly aligned. Retain the selected probability only as an explicit scenario pending evidence-based calibration.",
+      "severityMethodology": "CONDITIONALLY ACCEPTABLE. A deterministic $50,000 severity is preferable to an unsupported continuous severity distribution if the contract guarantees a full fixed payment for each qualifying occurrence. The nominal prize amount is supplied, but the payment mechanism is not established. Vehicle acquisition cost, retail valuation, cash substitution, taxes, delivery charges, deductible provisions, prize sharing, and ancillary claim expenses may change insurer liability. The distinction between a prize's advertised value and the indemnifiable financial loss is material. The adverse severity scenario is particularly problematic because its reported quantiles remain on the original $50,000 payment grid while its zero-loss behavior appears to change. Severity-only stresses must preserve the occurrence distribution unless an explicitly documented coverage mechanism explains otherwise.",
+      "distributionSelection": "APPROPRIATE BASELINE, INSUFFICIENT ALTERNATIVE TESTING. Exact Binomial enumeration is preferable to a Poisson approximation for a known finite number of Bernoulli opportunities. Fixed severity produces a discrete aggregate loss distribution and does not require Gamma or Lognormal fitting. Nevertheless, the contract may require an annual Bernoulli payout model or a sum of tournament-level Bernoulli payouts instead. Independent heterogeneous probabilities imply a Poisson-Binomial distribution; shared latent tournament probabilities imply a hierarchical or tournament-level Beta-Binomial structure. The modelling agent identifies these alternatives correctly but does not quantify them. Fixed heterogeneous probabilities alone do not necessarily create overdispersion: for independent trials with a fixed average probability, the Poisson-Binomial variance is no greater than the corresponding homogeneous Binomial variance. Positive dependence and random shared probabilities are distinct mechanisms and must be tested separately.",
+      "censoringAndTruncation": "MATERIAL DATA LIMITATION, APPROPRIATELY IDENTIFIED BUT UNRESOLVED. The modelling agent correctly recognizes that successful-shot registries cannot establish per-attempt frequency without unsuccessful attempts and that paid claims may exclude pending, disputed, denied, unreported, or post-exhaustion occurrences. Further distinctions are required between right-censoring of unresolved claims, selection or truncation of incomplete historical records, and contractual termination of coverage. Once an aggregate is exhausted, later physical occurrences may remain observable but no longer generate payable claims. They must not automatically be coded as unsuccessful insured trials or omitted from a physical-frequency study without documenting the observation mechanism. Require separately maintained records of physical outcomes, eligibility, verification, claim reporting, adjudication, and payment.",
+      "lossDevelopment": "INSUFFICIENT EXPERIENCE; NO UNSUPPORTED DEVELOPMENT FACTORS SHOULD BE INTRODUCED. The absence of historical development triangles does not invalidate prospective new-program modelling, and conventional triangle methods are not automatically appropriate for this short-duration, discrete prize exposure. Nevertheless, fixed prize severity does not establish that ultimate claims are immediately known. Witness verification, eligibility disputes, fraud investigations, reporting delays, and vehicle settlement issues may produce outstanding liabilities and IBNR. The agent appropriately acknowledges immaturity but supplies no operational reporting-lag analysis or maturity standard. Establish accident, notification, verification, acceptance, denial, payment, and closure dates; reconcile case reserves and outstanding claims at each valuation date. Do not assume zero IBNR merely because the underlying sporting event is immediately observable.",
+      "trendAssumptions": "MATERIAL OMISSION. The analysis contains no explicit prospective trend framework or documented rationale for assuming a stationary occurrence probability. A fixed nominal $50,000 contractual cash benefit may reasonably have zero indemnity severity trend during a defined policy period, but this does not imply zero trend in vehicle costs, claim handling expenses, participation, amateur skill mix, course setup, equipment, tournament format, or verification practices. No historical experience exists from which to estimate statistical trend. Document the applicable exposure and pricing periods, distinguish contractual severity trend from operational expense inflation, and evaluate plausible changes in frequency and participant composition through prospective scenarios rather than unsupported fitted trend factors.",
+      "credibility": "CRITICAL DEFICIENCY. There is no verified subject experience or independently documented comparable exposure denominator supporting the selected probability. The frequently circulated recreational golf odds are an unverified research lead and cannot be treated as credible external experience for witnessed 165-yard-or-longer amateur tournament shots. At the selected probability, a season without an occurrence has probability approximately 85.21%, and six consecutive claim-free seasons at constant exposure have probability approximately 38.29%. Consequently, even multiple claim-free seasons would provide limited evidence against the assumption. As an illustration, the conventional approximate full-credibility standard for a Poisson frequency within 10% of its mean with 95% probability requires approximately 384 expected events, equivalent to roughly 4.8 million eligible attempts at the selected probability. This illustration is not a prescribed credibility requirement, but demonstrates the inadequacy of relying on this program alone. Comparable portfolio experience and a documented credibility or hierarchical framework are required.",
+      "parameterUncertainty": "MATERIAL REVISION REQUIRED. The reported parameter_uncertainty_band is a deterministic scenario range, not a statistical uncertainty distribution. Its endpoints of 0.00005 and 0.000125 lack documented selection criteria and are narrower than the research range of approximately 0.000041667 to 0.000166667. The extended simulated high stress of 0.00016 still does not fully reproduce the research high hypothesis. Neither range captures a defensible probability distribution for the true frequency, annual exposure uncertainty, structural uncertainty in policy limits, or dependence uncertainty. The reported Binomial variance reflects process risk conditional on known parameters. For a shared uncertain annual probability P with fixed n, total count variance is n × E[P] × (1 − E[P]) + n × (n − 1) × Var(P). The additional term is unmeasured. Use transparent scenario analysis until a defensible predictive distribution can be developed, and avoid double-counting uncertainty when combining hierarchical event effects with parameter uncertainty.",
+      "tailRisk": "MATERIAL NUMERICAL AND DEFINITIONAL ISSUE. The exact model supports P95 = $50,000 and P99 = P99.5 = $100,000 under independently payable occurrences. Independent calculation gives P(N ≥ 2) approximately 1.15086%, P(N ≥ 3) approximately 0.06050%, and P(N ≥ 4) approximately 0.00240%. The reported simulated TVaR95 of $53,876.22 equals $8,270 divided by 0.1535, demonstrating consistency with E[L | L ≥ $50,000] rather than the conventional average of the worst 5% of outcomes with fractional allocation of probability mass at VaR. Under the exact Binomial distribution, conventional expected shortfall is approximately $62,138.33 at 95% and $103,148.56 at 99%. The 95% discrepancy is material for capital analysis. The maximum simulated loss of $150,000 is not a loss bound. The unrestricted fixed-2,000-trial model has a mathematical maximum of $100 million, compared with $1 million under 20 separately resetting single-prize tournament limits or $50,000 under a single annual aggregate. These mathematical maxima are not estimates of probable loss, but demonstrate why contractual structure must be resolved before tail reliance.",
+      "dependenceBetweenRisks": "MATERIAL UNMODELED RISK. Shared weather, green and pin conditions, tournament selection, repeat participants, common course design, and skill clustering may introduce within-event or cross-event dependence. Independence is unnecessary for the expected count if marginal probabilities are correct but is material for aggregate probabilities, multiple winners, expected capped losses, and tail capital. For illustration, 20 independent tournaments of 100 shots each with a common marginal probability and within-tournament pairwise correlation rho would have a count variance multiplier of 1 + 99 × rho relative to the independent Binomial model. A hypothetical rho of 0.001 increases variance by 9.9%, while rho of 0.01 increases it by 99%. These are sensitivity illustrations, not empirical estimates. Test event-level random effects, repeat-player effects, and shared annual uncertainty separately. Positive clustering may increase multiple-payment tails while reducing the probability of at least one occurrence at a fixed mean; it must not be represented as uniformly increasing every risk metric.",
+      "retentionCalculations": "ARITHMETICALLY CONSISTENT BUT NOT A RETENTION COMPARISON. With 100% retention, gross and retained loss are identical and transferred loss is zero by construction. The exact expected retained loss under that assumption is $8,000, rather than the simulated estimate of $8,270. No actual captive retention mandate, available capital, liquidity threshold, transfer agreement, or reinsurance terms have been supplied. The identification of a captive is itself unconfirmed by the product specification. As an illustrative analytical check, applying a $50,000 annual retained-loss cap to the unrestricted base gross loss produces expected retained loss of approximately $7,393.08 and expected excess loss of $606.92, assuming unlimited recovery above the attachment and no exclusions. The probability of strictly exceeding that cap is approximately 1.15086%, whereas the probability of reaching it is approximately 14.78617%. These are distinct measures. A primary policy aggregate limit must also be distinguished from a separate risk-transfer arrangement. Null aggregate-cap breach output means not calculated or not applicable, not zero.",
+      "simulationResults": "PARTIALLY CONSISTENT, WITH MATERIAL VALIDATION GAPS. The simulation mean of $8,270 exceeds the analytical mean by $270, or 3.375%. The analytical Monte Carlo standard error of the mean for 20,000 independent simulations is approximately $141.42, making the difference approximately 1.91 standard errors. This is plausible sampling variability. The simulated zero-loss probability of 0.8465 differs from the exact 0.852138 by approximately 2.25 standard errors, warranting additional replication but not independently establishing a code defect. Matching reported quantiles are weak corroboration because the distribution has large discrete probability masses. The aggregate simulation, adverse baseline, and sensitivity baseline do not all return the same mean despite sharing stated base parameters and seed; different random-stream consumption or run configurations may explain this, but those details are undocumented. The reported TVaR95 has a demonstrable definition issue. The adverse tool omits shock magnitudes, complete model parameters, and simulation configuration. Obtain code or calculation specifications, random-stream details, full loss histograms, convergence diagnostics, and independently reproduced analytical benchmarks.",
+      "sensitivityAnalysis": "MATERIAL REVISION REQUIRED. The supplied one-way probability sweep is useful but unnecessarily introduces Monte Carlo noise into a model with an exact linear expectation. For probabilities 0.00005, 0.00008, 0.000125, and 0.00016, exact expected losses are $5,000, $8,000, $12,500, and $16,000, respectively, rather than the simulated $4,995, $8,145, $12,700, and $16,355. The original research low, central, and high hypotheses should also be calculated consistently, producing $4,166.67, $8,333.33, and $16,666.67 under the unrestricted structure. Exposure volume, event-size concentration, distance mix, participant skill, dependence, cap structure, settlement valuation, loading, and risk transfer remain untested. The severity-labelled stress changes P75 from zero to $50,000, which cannot be explained by a positive severity multiplier alone when the occurrence distribution is unchanged. The combined stress is similarly uninterpretable without shock details. Require deterministic multidimensional stress testing and reconciled scenario specifications."
+    },
+    "specificFindings": [
+      "F01 — Exact calculation verification: With n = 2,000, p = 0.00008, and benefit B = $50,000, independent analytical calculations confirm E[N] = 0.16, Var[N] = 0.1599872, SD[N] approximately 0.399984, E[L] = $8,000, SD[L] approximately $19,999.20, CV[L] approximately 2.4999, and expected indemnity per eligible shot of $4.00.",
+      "F02 — Exact probability verification: P(N = 0) = (0.99992)^2000 approximately 0.852138335; P(N ≥ 1) approximately 0.147861665; P(N = 1) approximately 0.136353042; P(N = 2) approximately 0.010903662. The Python probability mass table is consistent with these values after rounding.",
+      "F03 — Frequency assumption substitution: The selected service rate of one in 12,500 is 4% below the unverified research reference of one in 12,000. This reduces expected annual unrestricted loss by $333.33. Neither assumption is independently calibrated, and software parameter selection is not an actuarial selection rationale.",
+      "F04 — Contractual limit comparison: At the service probability of 0.00008, expected annual indemnity is $8,000.00 with independent full payments, approximately $7,968.40 with 20 separately resetting single-prize tournament limits and exactly 100 shots per tournament, and approximately $7,393.08 with a single annual $50,000 aggregate. The annual aggregate reduces expected indemnity by approximately $606.92, or 7.59%, relative to unrestricted payments.",
+      "F05 — Tournament concentration effect: For a common independent probability p and tournament sizes n_j, the expected single-prize-per-tournament payout is $50,000 × sum_j[1 − (1 − p)^(n_j)]. This function is concave in event size. Equal allocation across 20 tournaments maximizes this expected payout for a fixed total exposure under homogeneous p; actual unequal tournament sizes generally reduce it. The equal-size result is therefore not a neutral substitute for observed event counts.",
+      "F06 — Discrete expected shortfall: For loss L and quantile q_alpha, conventional expected shortfall is q_alpha + E[(L − q_alpha)+] / (1 − alpha). Using the exact Binomial model produces ES95 approximately $62,138.33 and ES99 approximately $103,148.56. The convention must be stated explicitly whenever TVaR or expected shortfall is reported.",
+      "F07 — Simulated TVaR discrepancy: The reported TVaR95 of $53,876.22 is exactly reproduced to rounding by $8,270 / (1 − 0.8465). This indicates averaging all positive simulated losses, approximately 15.35% of scenarios, rather than only the worst 5%. Using the reported simulated mean and zero-loss proportion, conventional empirical ES95 is approximately $61,900. The issue is definitional, not merely ordinary Monte Carlo error.",
+      "F08 — Adverse severity inconsistency: The baseline has P75 = $0, while the severity-labelled shock has P75 = $50,000. A positive severity-only rescaling preserves the probability of zero loss and therefore cannot produce this population quantile change. The stress must have altered frequency, exposure, coverage mechanics, or another undisclosed model component, or the scenario label or implementation is incorrect.",
+      "F09 — Additional adverse stress concern: An actual doubling of deterministic severity from $50,000 to $100,000 would double positive loss quantiles under unchanged frequency, producing a baseline P90 of $100,000 and P99 of $200,000. The reported severity shock instead retains P90 = $50,000 and P99 = $100,000. The supplied output does not support interpreting it as a doubling of the prize benefit.",
+      "F10 — Simulation reconciliation: The aggregate simulation mean of $8,270 lies approximately 1.91 analytical standard errors above $8,000. Its simulated zero-loss probability is approximately 2.25 standard errors below the exact value. Additional independently seeded replications and reproducibility checks are warranted, although these discrepancies alone do not demonstrate model failure.",
+      "F11 — Exact versus simulated sensitivity: The sensitivity sweep's $16,355 expectation at p = 0.00016 is $355 higher than the exact $16,000 expectation. The $8,145 simulated base sensitivity result differs from both the $8,270 aggregate simulation result and the $8,000 exact calculation. Exact values should govern decision tables wherever analytically available.",
+      "F12 — Loading interpretation: The reported $10,666.67 gross premium equals $8,000 / (1 − 0.25), implying a load equal to 25% of gross premium. A 25% markup on expected loss would instead produce $10,000. The $666.67 difference is material, and the parameter name does not establish the intended denominator or justify the actual expense and margin provision.",
+      "F13 — Rare-event credibility: At the selected probability, approximately 85.21% of seasons have no qualifying occurrence under the independent model. Even six consecutive claim-free seasons have approximately 38.29% probability. Short claim-free experience must not be treated as strong evidence of a low or declining underlying frequency.",
+      "F14 — Full retention is an identity, not an optimization: With no transfer, retained loss necessarily equals gross loss, and expected transferred loss is zero. The supplied analysis contains no comparison capable of establishing the economic or capital efficiency of the assumed retention.",
+      "F15 — Tail reporting precision: The probability mass table displays zero probability for some higher counts because of rounding. This does not establish impossibility. Tail metrics should be computed from full-precision probabilities rather than the rounded displayed PMF.",
+      "F16 — Assumption governance: Empty assumption version records, differing dataset labels, incomplete scenario parameters, and empty limitations arrays in the Python outputs prevent full audit reproduction. The narrative limitations partly compensate for disclosure deficiencies but do not establish engine-level validation.",
+      "F17 — Provenance distinction: The $50,000 nominal prize and 2,000 projected shots are proposed client inputs. Independent full payout, unrestricted multiple winners, homogeneous frequency, full retention, and the 25% gross loading are separate modelling assumptions and must not inherit the evidentiary status of the client inputs.",
+      "F18 — Trend omission: The absence of an explicit effective-period and trend analysis leaves uncertainty about whether prospective exposure, participant composition, prize settlement cost, and operating expenses are represented on a consistent time basis."
+    ],
+    "objections": [
+      "O01 — CRITICAL: I object to treating the deterministic service probability as authoritative for actuarial selection. A calculation engine can validate arithmetic conditional on inputs but cannot establish that an undocumented or unverified probability is appropriate for the insured population.",
+      "O02 — CRITICAL: I object to using the independently payable occurrence model as the operative coverage model before resolving whether the $50,000 limit applies per winner, per tournament, or per season. These structures have materially different expected losses and fundamentally different tail limits.",
+      "O03 — HIGH: I object to using the reported TVaR95 for capital adequacy or retention decisions without correcting or explicitly redefining the treatment of probability mass at the quantile threshold. The identified difference is material.",
+      "O04 — HIGH: I object to relying on the severity-labelled and combined adverse scenarios. The reported severity stress does not preserve the zero-loss distribution and does not demonstrate the expected change in the fixed-benefit payment grid. Complete shock specifications are missing.",
+      "O05 — HIGH: I object to characterizing the supplied probability band as quantified parameter uncertainty beyond a judgmental scenario range. No empirical sampling information, posterior distribution, credibility weighting, or supported uncertainty model has been developed.",
+      "O06 — HIGH: I object to assuming independent homogeneous shots are adequate for tail or aggregate-limit evaluation without testing plausible tournament-level clustering and participant heterogeneity. Listing alternative models without evaluating their financial consequences is insufficient.",
+      "O07 — HIGH: I object to any commercial use of the $10,666.67 loaded indication. The loading is mechanically reproducible but lacks an expense study, margin methodology, capital basis, loss adjustment expense provision, and documented denominator convention.",
+      "O08 — HIGH: I object to interpreting the full-retention scenario as evidence that a captive or other risk-bearing entity should retain the entire loss distribution. Neither an actual captive arrangement nor its risk tolerance, liquidity, or capital resources has been established.",
+      "O09 — MODERATE: I object to presenting simulated expectations as primary sensitivity values when exact calculations are available. Simulation noise obscures the underlying linear relationship between frequency, exposure, and expected unrestricted indemnity.",
+      "O10 — MODERATE: I object to any implicit assumption that a witnessed sporting occurrence is immediately equivalent to a fully mature payable claim. Reporting, investigation, eligibility, valuation, and settlement delays require separate treatment.",
+      "O11 — MODERATE: I object to the absence of a documented prospective trend assumption. A fixed contractual benefit may justify stable nominal indemnity severity but does not establish stable exposure, skill mix, occurrence probability, claim expenses, or vehicle settlement cost.",
+      "O12 — MODERATE: I object to describing reproducibility hashes and completed engine statuses as sufficient evidence of reproducibility when material scenario parameters, assumption versions, stochastic stream behavior, and calculation conventions are missing."
+    ],
+    "recommendedCorrectiveActions": [
+      "A01 — PRIORITY 1: Obtain and review final proposed policy wording. Establish the occurrence definition, eligible shot definition, prize ownership and valuation, multiple-winner treatment, prize sharing, deductibles, aggregate limits, tournament resets, reinstatements, coverage termination, witnessing requirements, and claim verification procedures. Document the selected payout function before selecting the final aggregate distribution.",
+      "A02 — PRIORITY 1: Rebuild the deterministic base comparison on a common probability and exposure basis. At p = 0.00008, reproduce expected indemnity of $8,000.00 for independently payable occurrences, approximately $7,968.40 for 20 equal-sized separately capped tournaments, and approximately $7,393.08 for one annual aggregate. Replace equal tournament sizes with actual projected counts when available. Report expected losses, probability of exhaustion, probability of strictly exceeding relevant thresholds, VaR, and expected shortfall under each structure.",
+      "A03 — PRIORITY 1: Obtain independently verifiable empirical frequency evidence containing both successful and unsuccessful attempts, relevant observation periods, hole lengths, participant classifications, geographic applicability, competition conditions, reporting procedures, and eligibility rules. Investigate specialty insurer or comparable prize-indemnity portfolios. Do not promote any current probability assumption to external benchmark status without this evidence.",
+      "A04 — PRIORITY 1: Produce a documented frequency selection memorandum reconciling 1 in 12,000 with 1 in 12,500 and explaining the selection or rejection of each. Pending credible evidence, preserve both as unverified scenarios and include the full research range from 1 in 24,000 to 1 in 6,000. Do not present the resulting range as a statistical confidence interval.",
+      "A05 — PRIORITY 1: Correct the discrete tail-risk calculation. Implement expected shortfall using ES_alpha = VaR_alpha + E[(L − VaR_alpha)+] / (1 − alpha), or its equivalent fractional-tail probability formulation. Independently reproduce exact unrestricted ES95 of approximately $62,138.33 and ES99 of approximately $103,148.56. If the existing conditional-threshold mean is retained as a separate diagnostic, label it unambiguously and disclose the probability mass included.",
+      "A06 — PRIORITY 1: Suspend reliance on the adverse severity and combined scenarios until the engine supplies complete input parameters and scenario definitions. Introduce unit tests requiring a positive severity-only multiplier to preserve zero-loss probability and scale all positive loss quantiles appropriately in the unrestricted fixed-benefit model. Verify that the frequency-only shock preserves individual benefit size. Apply coverage limits after calculating gross losses according to the actual contractual sequence.",
+      "A07 — PRIORITY 1: Establish a reconciled event-level exposure register containing tournament identifiers, participant identifiers, repeat participation, amateur eligibility, handicap bands when available, authorized tee positions, measured tee-to-pin distance, competition format, witness status, attempted shots, physical outcomes, and coverage eligibility. Reconcile scheduled, completed, eligible, witnessed, and insured attempts separately.",
+      "A08 — PRIORITY 2: Implement deterministic exposure sensitivity at a minimum of 1,600, 2,000, and 2,400 eligible shots, explicitly labelled as illustrative ±20% stresses unless justified by attendance data. At p = 0.00008 and $50,000 unrestricted severity, the corresponding exact expected losses are $6,400, $8,000, and $9,600. Combine exposure stresses with the probability scenarios and alternative limit structures.",
+      "A09 — PRIORITY 2: Test independent heterogeneous shot probabilities using Poisson-Binomial calculations and clustered risks using tournament-specific latent probabilities or a Beta-Binomial model. Preserve marginal expected frequency when isolating dependence effects. Evaluate multiple-winner probabilities, aggregate exhaustion, variance, VaR, and expected shortfall across explicitly hypothetical correlation or heterogeneity stresses. Do not describe unsupported correlations as fitted parameters.",
+      "A10 — PRIORITY 2: Separate process risk, probability-estimation uncertainty, annual exposure uncertainty, structural coverage uncertainty, and shared event risk. Develop a credibility-weighted or hierarchical predictive model only once adequate relevant evidence or a defensible expert-elicitation framework exists. Until then, use transparent deterministic scenarios and identify the absence of a calibrated predictive distribution.",
+      "A11 — PRIORITY 2: Establish claims maturity and censoring controls. Capture occurrence, notification, verification, decision, settlement, and closure dates, including denied, unresolved, disputed, and post-exhaustion physical occurrences. Define maturity thresholds and investigate reporting completeness. Evaluate outstanding claims and IBNR through individual claim review and reporting-lag analysis when data become available rather than imposing unsupported development factors.",
+      "A12 — PRIORITY 2: Document prospective trend and effective-period assumptions. Specify whether nominal cash indemnity is contractually fixed, how vehicle settlement and administrative costs might change, and how participant mix, tee configuration, tournament design, or other operating changes could affect prospective frequency. Apply explicit scenario stresses where statistical trend estimation is infeasible.",
+      "A13 — PRIORITY 2: Replace simulated expected-loss sensitivities with exact analytical calculations wherever available. Retain simulation only as an independently controlled corroboration or for genuinely more complex dependence and coverage structures. Report simulation standard errors, multiple independent seeds, full loss histograms, quantile definitions, expected shortfall conventions, and reconciliation tolerances.",
+      "A14 — PRIORITY 2: Produce a genuine retention comparison distinguishing primary contract limits from risk-transfer arrangements. Evaluate full retention, candidate occurrence attachments, annual aggregate stop-loss structures, and quota shares where relevant. For each structure, reconcile gross loss = retained loss + transferred loss on every scenario before expenses and counterparty adjustments. Include transfer pricing, recoverability, reinstatement provisions, liquidity requirements, and entity-specific capital constraints when available.",
+      "A15 — PRIORITY 2: Replace the unsupported 25% loading with a documented expense and margin budget separating fixed expenses, variable expenses, acquisition costs, commissions, claim handling, taxes, risk margin, cost of capital, risk-transfer costs, and underwriting profit. State whether each provision is expressed as a percentage of premium, expected loss, or another base. Reconcile the resulting gross indication independently.",
+      "A16 — PRIORITY 3: Strengthen calculation governance by recording consistent dataset identifiers, assumption versions, source provenance, effective dates, full engine parameters, code versions, random number generator specifications, scenario shock definitions, calculation conventions, and independent test results. Require automated checks for PMF normalization, analytical moments, payout caps, probability bounds, and discrete tail calculations.",
+      "A17 — RELEASE CONDITION: Return the revised analysis for independent methodology review with the contractual interpretation, reconciled exposures, frequency selection rationale, corrected tail metrics, validated adverse stresses, alternative model results, and an explicit list of residual unsupported assumptions. If comparable empirical evidence remains unavailable, restrict the model to clearly disclosed exploratory or judgmental underwriting scenarios and require a credentialed human actuary to determine whether any reliance is professionally supportable."
+    ],
+    "requiresRevisionCycle": true,
+    "nonActuarialApprovalNotice": "This AI methodology review is NOT formal professional actuarial approval. Formal professional actuarial approval requires a verified credentialed human actuary with appropriate subject-matter expertise, access to the underlying data, calculation specifications, and contractual documents, and responsibility for applying applicable professional and jurisdictional standards. This review does not constitute a signed actuarial opinion, certification of rate adequacy, authorization to bind coverage, approval of a captive retention strategy, or confirmation of capital or reserve adequacy."
+  }
+}

@@ -5,6 +5,9 @@ import {
 	runStructuredCompletion,
 	selectModelRoute,
 	type AgentTaskTier,
+	type DataProcessingPolicy,
+	type FallbackEvent,
+	type FallbackPolicy,
 	type FileAttachmentInput,
 	type ModelProvider,
 	type ModelRouteSelection,
@@ -75,12 +78,12 @@ export const AGENT_CATALOG: Record<AgentId, AgentDefinition> = {
 		agentId: 'insurance_coverage',
 		displayName: 'Insurance Coverage Agent',
 		phase: 'Phase 1 (Active)',
-		taskTier: 'orchestrator',
-		defaultProvider: 'openai',
-		defaultModel: 'gpt-6.3-astra',
+		taskTier: 'document_extraction',
+		defaultProvider: 'ollama',
+		defaultModel: 'qwen2.5:14b',
 		defaultReasoningEffort: 'medium',
 		description:
-			'Analyzes policies, schedules, endorsements, exclusions, limits, deductibles/SIRs, overlaps, and gaps with page citations.',
+			'Analyzes policies, schedules, endorsements, exclusions, limits, deductibles/SIRs, overlaps, and gaps with page citations. Provisional default: local Qwen 14B with authorized GPT-6.3 Astra fallback.',
 		defaultSystemPrompt: [
 			'You are the CaptiveStack Insurance Coverage Agent.',
 			'Extract structured policy provisions, limits, sublimits, deductibles, SIRs, exclusions, endorsements, coverage triggers, and gaps/overlaps.',
@@ -92,11 +95,11 @@ export const AGENT_CATALOG: Record<AgentId, AgentDefinition> = {
 		displayName: 'Claims Analysis Agent',
 		phase: 'Phase 2 (Active)',
 		taskTier: 'document_extraction',
-		defaultProvider: 'openai',
-		defaultModel: 'gpt-6.1-terra',
+		defaultProvider: 'ollama',
+		defaultModel: 'qwen2.5:14b',
 		defaultReasoningEffort: 'medium',
 		description:
-			'Extracts and normalizes loss runs across formats and carriers, flags anomalies and data deficiencies, and feeds the deterministic claims engine.',
+			'Extracts and normalizes PDF loss runs when needed (CSV loss runs use deterministic code), flags anomalies and data deficiencies, and feeds the deterministic claims engine.',
 		defaultSystemPrompt: [
 			'You are the CaptiveStack Claims Analysis Agent.',
 			'Extract individual claim-level records from the provided loss run document.',
@@ -108,10 +111,10 @@ export const AGENT_CATALOG: Record<AgentId, AgentDefinition> = {
 		agentId: 'captive_structuring',
 		displayName: 'Captive Structuring Agent',
 		phase: 'Phase 2 (Active)',
-		taskTier: 'specialist',
+		taskTier: 'orchestrator',
 		defaultProvider: 'openai',
-		defaultModel: 'gpt-6.2-sol',
-		defaultReasoningEffort: 'medium',
+		defaultModel: 'gpt-6.3-astra',
+		defaultReasoningEffort: 'high',
 		description:
 			'Evaluates group captive, single-parent, protected cell, higher-deductible, and hybrid retention layers against risk predictability and capacity.',
 		defaultSystemPrompt: [
@@ -123,11 +126,11 @@ export const AGENT_CATALOG: Record<AgentId, AgentDefinition> = {
 	},
 	actuarial_research: {
 		agentId: 'actuarial_research',
-		displayName: 'Actuarial Research Agent',
-		phase: 'Phase 4 (Planned)',
-		taskTier: 'specialist',
+		displayName: 'Actuarial Research & Modelling Agent',
+		phase: 'Phase 5 (Active)',
+		taskTier: 'orchestrator',
 		defaultProvider: 'openai',
-		defaultModel: 'gpt-6.2-sol',
+		defaultModel: 'gpt-6.3-astra',
 		defaultReasoningEffort: 'high',
 		description:
 			'Evaluates credibility, loss development, inflation, candidate distributions, and invokes validated Python statistical tools (never a signed actuarial opinion).',
@@ -202,13 +205,13 @@ export const AGENT_CATALOG: Record<AgentId, AgentDefinition> = {
 	independent_review: {
 		agentId: 'independent_review',
 		displayName: 'Independent Review Agent',
-		phase: 'Phase 4 (Planned)',
+		phase: 'Phase 3 (Active)',
 		taskTier: 'independent_review',
-		defaultProvider: 'openai',
-		defaultModel: 'gpt-6.3-astra',
+		defaultProvider: 'gemini',
+		defaultModel: 'gemini-3.8-flash',
 		defaultReasoningEffort: 'high',
 		description:
-			'Independently challenges unsupported assumptions, contradictions, weak evidence, and missing calculations across the study.',
+			'Cross-provider independent AI reviewer (Gemini) that challenges unsupported assumptions, contradictions, weak evidence, and missing calculations across the study.',
 		defaultSystemPrompt:
 			'You are the Independent Review Agent. Challenge unsupported assumptions, identify contradictions, audit evidence quality, and flag material unmodeled risks.'
 	},
@@ -298,12 +301,18 @@ export async function executeAgentTask<T>(options: {
 		schema: Record<string, unknown>;
 	};
 	attachments?: FileAttachmentInput[];
+	validate?: (data: unknown) => { valid: boolean; errors: string[] };
+	maxRepairRetries?: number;
+	dataProcessingPolicy?: DataProcessingPolicy;
+	fallbackPolicy?: FallbackPolicy;
 }): Promise<{
 	data: T;
 	config: ResolvedAgentConfig;
 	inputTokens: number;
 	outputTokens: number;
 	latencyMs: number;
+	estimatedCostUsd: number;
+	fallbackEvent: FallbackEvent;
 }> {
 	const config = await resolveAgentConfig(options.db, options.agentId, options.env);
 	if (!config.enabled) {
@@ -329,7 +338,11 @@ export async function executeAgentTask<T>(options: {
 			routeOverride,
 			env: options.env,
 			db: options.db,
-			engagementId: options.engagementId
+			engagementId: options.engagementId,
+			validate: options.validate,
+			maxRepairRetries: options.maxRepairRetries,
+			dataProcessingPolicy: options.dataProcessingPolicy,
+			fallbackPolicy: options.fallbackPolicy
 		});
 
 		if (options.db) {
@@ -355,7 +368,9 @@ export async function executeAgentTask<T>(options: {
 			config,
 			inputTokens: res.inputTokens,
 			outputTokens: res.outputTokens,
-			latencyMs: res.latencyMs
+			latencyMs: res.latencyMs,
+			estimatedCostUsd: res.estimatedCostUsd,
+			fallbackEvent: res.fallbackEvent
 		};
 	} catch (err: any) {
 		if (options.db) {

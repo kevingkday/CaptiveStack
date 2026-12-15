@@ -1,0 +1,43 @@
+{
+  "executedAt": "2026-12-15T03:47:33.427Z",
+  "serviceUrl": "http://127.0.0.1:8090",
+  "tests": {
+    "testA": {
+      "durationMs": 235888,
+      "totalCostUsd": 0.747018,
+      "toolCallsCount": 11,
+      "verdict": "REVISIONS_REQUIRED",
+      "revisionRequested": true,
+      "expectedRetainedLoss": 138447.67,
+      "retainedP95": 245717.21,
+      "lossDevBlockedAsExpected": true
+    },
+    "testB": {
+      "durationMs": 329793,
+      "totalCostUsd": 0.95103,
+      "toolCallsCount": 4,
+      "verdict": "REVISIONS_REQUIRED",
+      "revisionRequested": true,
+      "exactExpectedLoss": 8000,
+      "probAtLeastOneEvent": 0.147862,
+      "p99Loss": 100000
+    },
+    "testC": {
+      "durationMs": 34,
+      "missingExposureBlocked": true,
+      "insufficientSeverityFitBlocked": true,
+      "missingTriangleBlocked": true,
+      "censoredWarningsCount": 2
+    },
+    "testD": {
+      "durationMs": 147177,
+      "totalCostUsd": 0.294323,
+      "toolCallsCount": 5,
+      "verdict": "REVISIONS_REQUIRED",
+      "revisionRequested": true,
+      "claimCount": 128,
+      "expectedRetainedLoss": 535806.42,
+      "retainedP95": 716312.3
+    }
+  }
+}

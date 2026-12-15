@@ -1,0 +1,97 @@
+{
+  "executedAt": "2026-12-15T08:47:42.158Z",
+  "studyRunId": "3e86b4c9-1d78-4c37-862c-32fb49922ec2",
+  "serpApiResults": {
+    "golfQuery": "amateur golfer hole in one probability 12500 to 1 National Hole in One Registry",
+    "golfCount": 5,
+    "golfTopUrls": [
+      {
+        "title": "Hole in One Facts & Feats | Golf Records and History",
+        "url": "https://www.nationalholeinoneregistry.com/facts-and-feats/"
+      },
+      {
+        "title": "Odds of a Hole-in One, Albatross, Condor and Golf's ... - PGA",
+        "url": "https://www.pga.com/story/odds-of-a-hole-in-one-albatross-condor-and-golfs-unlikely-shots?srsltid=AY6E963_tMRn4y5mZCD1eaph46C5iBGzoOii_cLkzfV4JSQ6na5MyOf-"
+      },
+      {
+        "title": "I'm curious. How rare is a hole in one In golf plus compared ...",
+        "url": "https://www.facebook.com/groups/golfplusvr/posts/1533479680874199/"
+      }
+    ],
+    "autoQuery": "commercial auto insurance loss ratio construction fleet captive benchmark Canada",
+    "autoCount": 5,
+    "autoTopUrls": [
+      {
+        "title": "2025 Commercial Auto Study",
+        "url": "https://www.conning.com/about-us/news/ir-pr---2025-commercial-auto"
+      },
+      {
+        "title": "Commercial Auto Insurance Canada: 10 Essential Answers",
+        "url": "https://stanhopesimpson.com/insurance/commercial-auto-insurance/"
+      },
+      {
+        "title": "Alternative risk solutions for the commercial automobile ...",
+        "url": "https://www.captiveinternational.com/alternative-risk-solutions-for-the-commercial-automobile-market"
+      }
+    ]
+  },
+  "firecrawlRetrievedPages": [
+    {
+      "url": "https://www.nationalholeinoneregistry.com/facts-and-feats/",
+      "title": "Hole in One Facts & Feats | Golf Records and History",
+      "charCount": 3104,
+      "credibilityRating": "High",
+      "excerpt": "![](https://www.nationalholeinoneregistry.com/_gatsby/file/898e361f2b5de3b470726d5e1f1c9769/Isolation_Mode_facts.png?u=https%3A%2F%2Fadmin.nationalholeinoneregistry.com%2Fwp-content%2Fuploads%2F2023%2F05%2FIsolation_Mode_facts.png)\n\n# Facts and Feats\n\nEnjoy our fascinating hole-in-one facts.\n\nDiscov"
+    },
+    {
+      "url": "https://www.pga.com/story/odds-of-a-hole-in-one-albatross-condor-and-golfs-unlikely-shots?srsltid=AY6E963_tMRn4y5mZCD1eaph46C5iBGzoOii_cLkzfV4JSQ6na5MyOf-",
+      "title": "Odds of a Hole-in One, Albatross, Condor and Golf's Other Unlikely Shots",
+      "charCount": 5556,
+      "credibilityRating": "High",
+      "excerpt": "###### Hot Takes\n\n# Odds of a Hole-in One, Albatross, Condor and Golf's Other Unlikely Shots\n\nPublished on Saturday, March 20, 2021\n\n![](https://images.ctfassets.net/56u5qdsjym8c/KQy6BjlLmdPsWIE7NF5Mz/ec2eba41b324b328ac6300a1218e9ed4/Thompson-Par-3-Aronimink-Slide-Hero.png?fl=progressive&q=80)\n\nWhen"
+    },
+    {
+      "url": "https://www.conning.com/about-us/news/ir-pr---2025-commercial-auto",
+      "title": "2025 Commercial Auto Study",
+      "charCount": 3911,
+      "credibilityRating": "High",
+      "excerpt": "[MyConning Client Portal](https://my.conning.com/)\n\n[Conning Research Library](https://library.conning.com/)\n\n[Conning Software Library](https://softwaredoclibrary.conning.com/login.aspx)\n\n**September 23, 2025**\n\n## Conning Releases 2025 Commercial Auto Study: Industry Faces Persistent Losses, Risin"
+    }
+  ],
+  "correctedPythonMetrics": {
+    "exactExpectedLoss": 8000,
+    "correctedTvar95": 61900,
+    "correctedTvar99": 103500,
+    "adverseBaselineMean": 8270,
+    "adverseSeverityShockMean": 11164.5
+  },
+  "autonomousRevisionLoop": {
+    "determination": "QUALIFIED_UNRESOLVED_OBJECTIONS",
+    "cyclesExecuted": 2,
+    "softwareDefectsDetected": [],
+    "cycleHistory": [
+      {
+        "cycle": 1,
+        "verdict": "REVISIONS_REQUIRED",
+        "requiresRevision": true,
+        "objectionsCount": 13,
+        "correctiveActionSummary": "Executed corrective Python recalculations (4 tool outputs refreshed) and passed objections to revision cycle #2."
+      },
+      {
+        "cycle": 2,
+        "verdict": "REVISIONS_REQUIRED",
+        "requiresRevision": true,
+        "objectionsCount": 14,
+        "correctiveActionSummary": "Queued corrective recalculations for 14 objection(s)."
+      }
+    ],
+    "finalReviewVerdict": "REVISIONS_REQUIRED"
+  },
+  "isolatedLabRun": {
+    "agentId": "captive_structuring",
+    "model": "openai/gpt-6.3-astra",
+    "durationMs": 11700,
+    "costUsd": 0.027522,
+    "summary": "The synthetic Hole-in-One Prize Indemnity program has an expected loss of 8,000, a 95% Expected Shortfall (ES95) of 61,900, and a 99th-percentile loss (P99) of 100,000. These deterministic outputs indicate substantial tail exposure relative to expected loss. Full Retention preserves all underwriting risk, while Aggregate Stop-Loss could reduce tail exposure. However, a definitive economic comparison requires stop-loss terms and pricing that were not provided."
+  }
+}
